@@ -289,7 +289,7 @@ section.projects-section {
   background: transparent !important;
 }
 
-#root,
+.page,
 .App,
 main,
 .layout-root {
@@ -375,63 +375,7 @@ html.light .divide-white\/\[0\.07\] > :not([hidden]) ~ :not([hidden]) {
   border-color: rgba(25, 95, 193, 0.1) !important;
 }
 
-/* Navbar/GalleryNavbar are now token-based flat bars (see Navbar.tsx, GalleryNavbar.tsx) — no light-theme override needed. */
-
-/* Light Gallery Overlay and Modals */
-html.light #gallery-scroll,
-html.light .fixed.inset-0.z-\[150\] {
-  background-color: #F5F7FB !important;
-}
-
-html.light .detail-modal-card {
-  background: #FFFFFF !important;
-  border-color: rgba(25, 95, 193, 0.15) !important;
-  box-shadow: 0 25px 70px rgba(25, 95, 193, 0.14) !important;
-}
-
-html.light .detail-modal-card h3 {
-  color: #0B132B !important;
-}
-
-html.light .detail-modal-card p {
-  color: #475569 !important;
-}
-
-/* ContactModal and Footer's privacy/terms modal (.modal-*) are now token-based
-   (see ContactModal.tsx, Footer.tsx) — no light-theme override needed. */
-
-/* Chat widget tooltip is now token-based (see ChatWidget.tsx) — no light-theme override needed. */
-
-/* Footer is now fully token-based (see Footer.tsx) — no light-theme override needed. */
-
-/* Team header, institutions vitrine, workflow spine and members block are
-   now token-based (see TeamSection.tsx, ProjectWorkflow.tsx) — no
-   light-theme override needed. */
-
-/* Light Projects Section */
-html.light #projects:not(.work) h2,
-html.light #projects:not(.work) article h3 {
-  color: #0B132B !important;
-}
-
-html.light #projects:not(.work) h2 .count-highlight {
-  color: #195fc1 !important;
-}
-
-html.light #projects:not(.work) > div > div p,
-html.light #projects:not(.work) article p {
-  color: #475569 !important;
-}
-
-html.light #projects:not(.work) article:hover h3,
-html.light #projects:not(.work) article:hover h4,
-html.light #projects:not(.work) .group:hover h3,
-html.light #projects:not(.work) .group:hover h4,
-html.light #gallery-scroll article:hover h4 {
-  color: #195fc1 !important;
-}
-
-/* Self-hosted tech-logo marks (src/data/techLogos.tsx) that render as pure
+/* Self-hosted tech-logo marks (src/data/techLogos.ts) that render as pure
    black/near-black SVGs with no built-in light variant (Vercel, Next.js,
    GitHub, OpenAI, Express, Three.js) — invert them in dark mode so they stay
    visible against the dark background. Untouched in light mode, where black

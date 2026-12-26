@@ -1,0 +1,91 @@
+.footer {
+  border-top: 1px solid var(--line);
+  padding-top: 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding-bottom: 32px;
+}
+@media (min-width: 640px) {
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: auto minmax(0, 1.15fr) minmax(0, 1fr) auto;
+    gap: 56px;
+    align-items: start;
+  }
+}
+.footer-brand { display: flex; align-items: flex-start; }
+
+.footer-heading {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-blue-text);
+  margin-bottom: 18px;
+}
+.footer-contact-text { font-size: 13px; font-weight: 500; color: var(--text); }
+.footer-contact-link:hover,
+.footer-contact-link:focus-visible { color: var(--brand-blue-text); }
+
+.footer-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.footer-copy:hover { color: var(--text); border-color: var(--line-2); }
+.footer-copy.is-copied { color: var(--brand-blue-text); border-color: var(--brand-blue); }
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  background: var(--surface, transparent);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.footer-social:hover,
+.footer-social:focus-visible { border-color: var(--line-2); transform: translateY(-2px); }
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.footer-link { color: var(--muted); transition: color 0.18s ease; }
+.footer-link:hover,
+.footer-link:focus-visible,
+.footer-link[aria-current='page'] { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-copy, .footer-social, .footer-link { transition: none; }
+  .footer-social:hover { transform: none; }
+}
+
+.footer-copy .footer-copy__done,
+.footer-copy.is-copied .footer-copy__idle {
+  display: none;
+}
+
+.footer-copy.is-copied .footer-copy__done {
+  display: block;
+}

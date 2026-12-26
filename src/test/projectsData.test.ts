@@ -10,7 +10,7 @@ describe('project data', () => {
   it.each(projects.map((project) => [project.title, project] as const))(
     '%s only references images that exist, with their 640px version',
     (_title, project) => {
-      const images = [project.ogImageUrl, project.cover, ...project.galleryImages].filter(
+      const images = [project.ogImageUrl, project.cover, ...(project.galleryImages ?? [])].filter(
         (path): path is string => Boolean(path),
       );
       const missing = images

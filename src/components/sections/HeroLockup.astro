@@ -1,0 +1,23 @@
+---
+import { CODE, SYMMETRICAL, WORDMARK_CAP, WORDMARK_WIDTH } from '../../data/wordmark';
+
+/**
+ * Logo and name on one axis: it runs through the T, the logo and the gap between O and D.
+ * Both words measure the same, and both come out of the logo in opposite directions.
+ */
+
+/** Round letters reach a little past the cap height and the baseline. */
+const OVERSHOOT = 2;
+const viewBox = `${-WORDMARK_WIDTH / 2} ${-OVERSHOOT} ${WORDMARK_WIDTH} ${WORDMARK_CAP + 2 * OVERSHOOT}`;
+---
+
+<div class="lockup" aria-hidden="true">
+  <svg class="lockup__row lockup__row--top" viewBox={viewBox}>
+    {SYMMETRICAL.map(({ d, order, closed }) => <path d={d} style={`--order:${order};--closed:${closed}`} />)}
+  </svg>
+  {/* Same file as brand/logo-mark.svg. */}
+  <img class="hero__mark" src="/favicon.svg" alt="" width="512" height="512" />
+  <svg class="lockup__row lockup__row--bottom" viewBox={viewBox}>
+    {CODE.map(({ d, order, closed }) => <path d={d} style={`--order:${order};--closed:${closed}`} />)}
+  </svg>
+</div>

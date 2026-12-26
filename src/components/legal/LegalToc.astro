@@ -1,0 +1,32 @@
+---
+interface Props {
+  label: string;
+  items: { id: string; number: string; title: string }[];
+  class?: string;
+}
+
+/**
+ * Numbered table of contents. LegalView renders it twice (sidebar on desktop, plain list
+ * on phones) and CSS leaves only one of them in the layout and the accessibility tree.
+ */
+const { label, items, class: className } = Astro.props;
+---
+
+<nav aria-label={label} class={className}>
+  <span class="block font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-4">{label}</span>
+  <ol class="flex flex-col gap-0.5">
+    {
+      items.map(({ id, number, title }) => (
+        <li>
+          <a
+            href={`#${id}`}
+            class="flex items-baseline gap-3 py-1.5 text-sm text-muted hover:text-text transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]"
+          >
+            <span class="font-mono text-[11px] text-accent-cyan shrink-0 w-5">{number}</span>
+            <span class="leading-snug">{title}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

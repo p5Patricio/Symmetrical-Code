@@ -1,0 +1,18 @@
+---
+import { CONTACT_EMAIL } from '../../data/contact';
+import { fill } from '../../i18n';
+import Button from '../ui/Button.astro';
+
+/** A legal text where every `{{email}}` becomes a real mailto link. */
+const { text } = Astro.props as { text: string };
+const parts = text.split('{{email}}');
+---
+
+{
+  parts.map((part, i) => (
+    <>
+      {i > 0 && <Button variant="link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</Button>}
+      {fill(part, {})}
+    </>
+  ))
+}

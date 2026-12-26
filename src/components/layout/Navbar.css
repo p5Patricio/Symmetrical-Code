@@ -1,0 +1,43 @@
+.nav-link {
+  position: relative;
+  padding-block: 8px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+/* Over the moving light of a hero the links keep full contrast; on the solid bar they step back. */
+[data-bar][data-scrolled='true'] .nav-link:not([aria-current], :hover) {
+  color: var(--muted);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--brand-blue);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.nav-link[aria-current]::after {
+  opacity: 1;
+}
+
+.nav-sheet[hidden] {
+  display: none;
+}
+
+.nav-sheet [aria-current] {
+  color: var(--brand-blue-text);
+}
+
+/* The icon shows what a press does. */
+html.light .nav-icon--sun,
+html:not(.light) .nav-icon--moon,
+[aria-expanded='true'] .nav-icon--menu,
+[aria-expanded='false'] .nav-icon--close {
+  display: none;
+}

@@ -1,0 +1,109 @@
+---
+import '@fontsource-variable/syne';
+import '@fontsource-variable/mona-sans/wdth.css';
+import '@fontsource-variable/geist-mono';
+import 'lenis/dist/lenis.css';
+import '../index.css';
+import '../components/sections/landing.css';
+import ChatWidget from '../components/chat/ChatWidget.astro';
+import Footer from '../components/layout/Footer.astro';
+import Navbar from '../components/layout/Navbar.astro';
+import { seoOf } from '../data/seo';
+import { LANGS, LOCALE, copyOf, otherLang, type Lang } from '../i18n';
+import { pathOf, type PageKey } from '../i18n/routes';
+import { inlineScripts } from './inlineScripts';
+import structuredData from './structuredData.json';
+
+interface Props {
+  lang: Lang;
+  /** Missing on pages without an address of their own (404). */
+  page?: PageKey;
+  title?: string;
+  description?: string;
+}
+
+const { lang, page } = Astro.props;
+const copy = copyOf(lang);
+const { title, description } = page ? seoOf(page, lang) : { title: Astro.props.title, description: Astro.props.description };
+const urlOf = (path: string) => new URL(path, Astro.site).href;
+const url = page && urlOf(pathOf(page, lang));
+const image = urlOf('/og-image.jpg');
+const speculation = { prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] };
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <script is:inline set:html={inlineScripts.theme} />
+    {page === 'home' && <script is:inline set:html={inlineScripts.language} />}
+    <meta name="google-site-verification" content="AfP4JqvqnFu3QM1rdYC7LZzCGo9RDrYExVA7mJaqQRI" />
+    <meta name="msvalidate.01" content="8961588B657CEC3689129FF8909767BF" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#040810" />
+    {
+      page && url ? (
+        <>
+          <link rel="canonical" href={url} />
+          {LANGS.map((other) => (
+            <link rel="alternate" hreflang={other} href={urlOf(pathOf(page, other))} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={urlOf(pathOf(page, 'es'))} />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    {url && <meta property="og:url" content={url} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Symmetrical Code" />
+    <meta property="og:site_name" content="Symmetrical Code" />
+    <meta property="og:locale" content={LOCALE[lang]} />
+    <meta property="og:locale:alternate" content={LOCALE[otherLang(lang)]} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content="Symmetrical Code" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script is:inline type="speculationrules" set:html={JSON.stringify(speculation)} />
+  </head>
+  <body>
+    <div class="page relative z-10 min-h-screen bg-transparent">
+      <a href="#main" class="skip-link">{copy.a11y.skip}</a>
+      <Navbar lang={lang} page={page} />
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+      <Footer lang={lang} page={page} />
+      <ChatWidget lang={lang} />
+    </div>
+    <script>
+      import { inject } from '@vercel/analytics';
+      import { injectSpeedInsights } from '@vercel/speed-insights';
+      import { startSmoothScroll } from '../scripts/smoothScroll';
+
+      startSmoothScroll();
+      inject();
+      injectSpeedInsights();
+    </script>
+  </body>
+</html>

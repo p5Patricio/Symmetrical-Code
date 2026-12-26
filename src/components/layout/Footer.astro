@@ -1,0 +1,129 @@
+---
+import IconCheck from '~icons/lucide/check';
+import IconClock from '~icons/lucide/clock';
+import IconCopy from '~icons/lucide/copy';
+import IconMail from '~icons/lucide/mail';
+import IconMapPin from '~icons/lucide/map-pin';
+import { CONTACT_EMAIL, WHATSAPP_URL } from '../../data/contact';
+import { copyOf, type Lang } from '../../i18n';
+import { pathOf, type PageKey } from '../../i18n/routes';
+import Button from '../ui/Button.astro';
+import Logo3D from '../ui/Logo3D.astro';
+import './Footer.css';
+
+interface Props {
+  lang: Lang;
+  page?: PageKey;
+}
+
+/** Brand icons from svgl.app, self-hosted in public/icons/social (strict CSP). */
+const SOCIAL_LINKS = [
+  { label: 'Instagram', href: 'https://www.instagram.com/symmetrical.code', icon: '/icons/social/instagram-icon.svg' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/symmetrical-code', icon: '/icons/social/linkedin.svg' },
+  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61591503452553', icon: '/icons/social/facebook-icon.svg' },
+  { label: 'WhatsApp', href: WHATSAPP_URL, icon: '/icons/social/whatsapp-icon.svg' },
+];
+
+const { lang, page } = Astro.props;
+const { footer } = copyOf(lang);
+const icon = { width: 16, height: 16, class: 'text-accent-blue shrink-0', 'aria-hidden': 'true' } as const;
+---
+
+<footer id="footer" class="footer">
+  <div class="mx-auto max-w-6xl px-4 sm:px-8">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" data-to-top><Logo3D alt="Symmetrical Code" size={96} /></a>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">{footer.contact_title}</h2>
+        <ul class="flex flex-col gap-4">
+          <li class="flex items-center gap-3">
+            <IconMail {...icon} />
+            <a href={`mailto:${CONTACT_EMAIL}`} class="footer-contact-text footer-contact-link">{CONTACT_EMAIL}</a>
+            <button
+              type="button"
+              class="footer-copy"
+              data-copy={CONTACT_EMAIL}
+              aria-label={footer.contact_copy_email}
+              title={footer.contact_copy_email}
+            >
+              <IconCopy width={11} height={11} class="footer-copy__idle" />
+              <IconCheck width={11} height={11} class="footer-copy__done" />
+            </button>
+            <span class="sr-only" aria-live="polite" data-copy-status data-message={footer.email_copied}></span>
+          </li>
+          <li class="flex items-center gap-3">
+            <IconClock {...icon} />
+            <span class="footer-contact-text">{footer.schedule}</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <IconMapPin {...icon} />
+            <span class="footer-contact-text">{footer.location}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col">
+        <h2 class="footer-heading">{footer.project_title}</h2>
+        <p class="text-lg font-bold text-text tracking-tight mb-1">{footer.project_headline}</p>
+        <p class="text-[15px] font-semibold text-accent-blue mb-2">{footer.project_sub}</p>
+        <p class="text-[13px] text-muted leading-relaxed mb-4">{footer.project_desc}</p>
+        <Button variant="primary" size="md" href={WHATSAPP_URL} external class="w-full mt-auto">
+          <img slot="icon" src="/icons/social/whatsapp-icon.svg" alt="" width="16" height="16" />
+          {footer.cta}
+        </Button>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">{footer.follow}</h2>
+        <ul class="flex flex-wrap gap-2.5">
+          {
+            SOCIAL_LINKS.map(({ label, href, icon }) => (
+              <li>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  class="footer-social"
+                >
+                  <img src={icon} alt="" width="20" height="20" loading="lazy" decoding="async" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} Symmetrical Code</span>
+      <div class="flex items-center gap-5">
+        {
+          (['terms', 'privacy'] as const).map((key) => (
+            <a href={pathOf(key, lang)} class="footer-link" aria-current={page === key ? 'page' : undefined}>
+              {footer[key]}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  import { startCopyButton } from '../../scripts/copyEmail';
+  import { pageScroll } from '../../scripts/pageScroll';
+
+  startCopyButton(
+    document.querySelector<HTMLButtonElement>('[data-copy]')!,
+    document.querySelector<HTMLElement>('[data-copy-status]')!,
+  );
+  document.querySelector('[data-to-top]')!.addEventListener('click', (event) => {
+    event.preventDefault();
+    pageScroll('home');
+  });
+</script>

@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import './Button.css';
+
+type Attributes = Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'href' | 'class' | 'type'>;
+
+interface Props extends Attributes {
+  /** Visual role. Only one `primary` per view, see DESIGN.md. */
+  variant?: 'primary' | 'secondary' | 'link' | 'icon';
+  size?: 'sm' | 'md' | 'lg';
+  /** Renders an `<a>`; without it, a `<button>`. */
+  href?: string;
+  external?: boolean;
+  /** Square button without text (implied by `icon`). Always pair it with `aria-label`. */
+  iconOnly?: boolean;
+  class?: string;
+  [data: `data-${string}`]: unknown;
+}
+
+const { variant = 'primary', size = 'md', href, external, iconOnly, class: className, ...rest } = Astro.props;
+const square = iconOnly || variant === 'icon';
+const classes = [
+  ...(variant === 'link'
+    ? ['sc-link']
+    : ['sc-btn', `sc-btn--${variant === 'icon' ? 'secondary' : variant}`, `sc-btn--${size}`]),
+  square && 'sc-btn--icon-only',
+  variant === 'icon' && 'sc-btn--icon',
+  className,
+];
+const target = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const icon = Astro.slots.has('icon');
+---
+
+{
+  href ? (
+    <a href={href} {...target} class:list={classes} {...rest}>
+      {icon && <span class="sc-btn__icon" aria-hidden="true"><slot name="icon" /></span>}<slot />
+    </a>
+  ) : (
+    <button type="button" class:list={classes} {...rest}>
+      {icon && <span class="sc-btn__icon" aria-hidden="true"><slot name="icon" /></span>}<slot />
+    </button>
+  )
+}

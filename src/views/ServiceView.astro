@@ -1,0 +1,100 @@
+---
+import ClosingSection from '../components/sections/ClosingSection.astro';
+import AccentField from '../components/service/AccentField.astro';
+import ServiceGarden from '../components/service/ServiceGarden.astro';
+import ServiceHero from '../components/service/ServiceHero.astro';
+import { whatsappUrl } from '../data/contact';
+import { servicesData } from '../data/services';
+import { getServiceTechLogo, isMonoDarkLogo } from '../data/techLogos';
+import { copyOf, fill, type Lang } from '../i18n';
+import { servicePage } from '../i18n/routes';
+import Base from '../layouts/Base.astro';
+import './ServiceView.css';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const { serviceDetail: copy } = copyOf(lang);
+const es = lang === 'es';
+const index = servicesData.findIndex((entry) => entry.slug === slug);
+const service = servicesData[index];
+const title = es ? service.titleEs : service.titleEn;
+const whatsapp = whatsappUrl(fill(copy.whatsapp_quote_message, { title }));
+// The next service comes first, cycling back to the start of the list.
+const others = [...servicesData.slice(index + 1), ...servicesData.slice(0, index)];
+---
+
+<Base lang={lang} page={servicePage(slug)}>
+  <div class="sv" style={`--a-dark:${service.accentColor};--a-light:${service.accentColorLight}`}>
+    <ServiceHero service={service} lang={lang} whatsapp={whatsapp} />
+
+    <section class="sv-split sv-solve">
+      <h2 class="lp-title">{copy.solutions_title}</h2>
+      <ul>
+        {
+          service.practicalSolutions.map((solution) => (
+            <li class="sv-solve__item">
+              <h3>{es ? solution.titleEs : solution.titleEn}</h3>
+              <p>{es ? solution.descriptionEs : solution.descriptionEn}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <AccentField id="deliverables">
+      <h2 class="lp-title">{copy.deliverables_title}</h2>
+      <ul class="field__list">
+        {(es ? service.deliverablesEs : service.deliverablesEn).map((item) => <li>{item}</li>)}
+      </ul>
+    </AccentField>
+
+    <section class="sv-split">
+      <h2 class="lp-title">{copy.for_title}</h2>
+      <ul class="sv-for">
+        {(es ? service.whoIsItForEs : service.whoIsItForEn).map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section class="sv-stack">
+      <h2 class="lp-title">{copy.stack_title}</h2>
+      <ul>
+        {
+          service.techStack.map(({ name }) => {
+            const Logo = getServiceTechLogo(name);
+            return (
+              <li>
+                {Logo && <Logo aria-hidden="true" class={isMonoDarkLogo(Logo) ? 'logo--mono' : undefined} />}
+                {name}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    <section class="sv-split">
+      <h2 class="lp-title">{copy.faq_title}</h2>
+      <div>
+        {
+          service.faqs.map((faq) => (
+            <details class="sv-faq">
+              <summary>{es ? faq.questionEs : faq.questionEn}</summary>
+              <p>{es ? faq.answerEs : faq.answerEn}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="sv-others">
+      <h2 class="lp-title">{copy.others_title}</h2>
+      <ServiceGarden services={others} lang={lang} />
+    </section>
+
+    <ClosingSection lang={lang} whatsapp={whatsapp} />
+  </div>
+</Base>

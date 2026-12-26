@@ -271,9 +271,6 @@
   },
   "serviceDetail": {
     "flower_alt": "{{name}}, the flower that represents this service",
-    "not_found_title": "Service not found",
-    "not_found_desc": "The service you are looking for does not exist or was moved.",
-    "not_found_cta": "Back to services",
     "cta_whatsapp": "Quote via WhatsApp",
     "cta_deliverables": "What's included",
     "whatsapp_quote_message": "Hello, I would like to request a quote for {{title}}.",
@@ -282,8 +279,7 @@
     "stack_title": "What we build it with",
     "for_title": "Who it’s for",
     "faq_title": "Before we start",
-    "others_title": "Other services",
-    "all_services": "See all services"
+    "others_title": "Other services"
   },
   "legal": {
     "eyebrow": "Legal",
@@ -291,7 +287,6 @@
     "back_home": "Back to home",
     "view_privacy": "View privacy notice",
     "view_terms": "View terms and conditions",
-    "email": "contacto@symmetricalcode.com",
     "last_updated": "Last updated: September 2026",
     "privacy": {
       "title": "Comprehensive privacy notice",
@@ -494,7 +489,7 @@
               "type": "p-link",
               "before": "The processing of your data is described in our ",
               "linkLabel": "Privacy Notice",
-              "to": "/privacidad",
+              "to": "privacy",
               "after": "."
             }
           ]
@@ -532,11 +527,6 @@
     "cta": "Request a Quote",
     "privacy": "Privacy",
     "terms": "Terms",
-    "modal_understood": "Got it",
-    "contact_subtitle": "We're here to help",
-    "contact_email_label": "Email",
-    "contact_schedule_label": "Hours",
-    "contact_location_label": "Location",
     "contact_copy_email": "Copy email",
     "email_copied": "Email copied"
   },
@@ -553,5 +543,10 @@
   },
   "a11y": {
     "skip": "Skip to content"
+  },
+  "notFound": {
+    "title": "Nothing here",
+    "desc": "The page you are looking for does not exist or has moved.",
+    "home": "Go to the home page"
   }
 }

@@ -1,0 +1,45 @@
+---
+import { projects } from '../../data/projects';
+import { thumbOf } from '../../lib/projectImage';
+
+/** The landing hero's glass composition, built from slices of the projects themselves. */
+
+/** Height of the column that hangs from the top; the ones below are this list turned 180°. */
+const TOP = [0, 0, 0, 0, 0.1, 0.2, 0.3, 0.38, 0.44, 0.48, 0.5, 0.51];
+/** Narrow screens: one diagonal band, also equal to itself turned 180°. */
+const BAND = [0.52, 0.5, 0.47, 0.43, 0.37, 0.33];
+
+const wide = [
+  ...TOP.map((height, column) => ({ column, top: 0, height, from: '-101%' })),
+  ...TOP.toReversed().map((height, column) => ({ column, top: 1 - height, height, from: '101%' })),
+].filter((cell) => cell.height > 0);
+
+const narrow = BAND.map((top, column) => ({
+  column,
+  top,
+  height: 1 - BAND[BAND.length - 1 - column] - top,
+  from: column % 2 ? '60%' : '-60%',
+}));
+
+const walls = [
+  { name: 'wall--wide', columns: TOP.length, cells: wide },
+  { name: 'wall--narrow', columns: BAND.length, cells: narrow },
+];
+---
+
+<div aria-hidden="true">
+  {
+    walls.map(({ name, columns, cells }) => (
+      <div class:list={['wall', name]} style={`--columns:${columns}`}>
+        {cells.map(({ column, top, height, from }, i) => (
+          <div
+            class="wall__cell"
+            style={`--column:${column};--top:${top * 100}%;--height:${height * 100}%;--from:${from};--side:${top === 0 ? -1 : 1}`}
+          >
+            <img src={thumbOf(projects[i % projects.length].ogImageUrl)} alt="" loading="lazy" decoding="async" />
+          </div>
+        ))}
+      </div>
+    ))
+  }
+</div>

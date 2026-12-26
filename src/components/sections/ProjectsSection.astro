@@ -1,0 +1,95 @@
+---
+import { FEATURED_PROJECTS } from '../../data/featuredProjects';
+import { projects } from '../../data/projects';
+import { copyOf, fill, type Lang } from '../../i18n';
+import { pathOf } from '../../i18n/routes';
+import { srcSetOf } from '../../lib/projectImage';
+import Button from '../ui/Button.astro';
+import './ProjectsSection.css';
+
+const STRIPS = 8;
+const SIZES = '(min-width: 1024px) 58vw, 100vw';
+
+const { lang } = Astro.props as { lang: Lang };
+const copy = copyOf(lang).projects;
+const es = lang === 'es';
+const featured = FEATURED_PROJECTS.map(({ title, image }) => ({
+  image,
+  project: projects.find((project) => project.title === title)!,
+}));
+
+/** Strips move from the centre outwards, both halves in step. */
+const strips = Array.from({ length: STRIPS }, (_, i) => ({
+  from: i < STRIPS / 2 ? '100%' : '-100%',
+  delay: (Math.abs(i - (STRIPS - 1) / 2) - 0.5) * 55,
+  i,
+}));
+---
+
+<section id="projects" class="work">
+  <div class="lp-head">
+    <h2 class="lp-title">{copy.landing_title}</h2>
+    <p class="lp-sub">{copy.landing_subtitle}</p>
+  </div>
+
+  <div class="work__grid">
+    <div class="work__stage" aria-hidden="true">
+      <div class="work__strips" data-moving="false">
+        {
+          strips.map(({ i, from, delay }) => (
+            <div class="work__strip">
+              <img
+                src={featured[0].image}
+                srcset={srcSetOf(featured[0].image)}
+                sizes={SIZES}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                style={`--i:${i};--from:${from};--delay:${delay}ms`}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <ol class="work__list">
+      {
+        featured.map(({ project, image }, i) => {
+          const name = es ? project.titleEs : project.titleEn;
+          return (
+            <li class="work__item" data-active={String(i === 0)} data-image={image} data-srcset={srcSetOf(image)}>
+              <h3 class="work__name">{name}</h3>
+              <p class="work__desc">{es ? project.summaryEs : project.summaryEn}</p>
+              <p class="work__tags">{project.tags.slice(0, 4).join(', ')}</p>
+              <div class="work__links">
+                {project.demoUrl && (
+                  <a class="lp-link" href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                    {copy.visit}<span class="sr-only">: {name}</span>
+                  </a>
+                )}
+                {project.githubUrl.trim() && (
+                  <a class="lp-link" href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                    {copy.source}<span class="sr-only">: {name}</span>
+                  </a>
+                )}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+
+  <div class="work__more">
+    <Button variant="secondary" size="lg" href={pathOf('projects', lang)}>
+      {fill(copy.view_all_count, { count: projects.length })}
+    </Button>
+  </div>
+</section>
+
+<script>
+  import { startProjectsStage } from '../../scripts/projectsStage';
+
+  startProjectsStage(document.querySelector<HTMLElement>('.work')!);
+</script>

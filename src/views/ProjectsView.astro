@@ -1,0 +1,114 @@
+---
+import ProjectViewer from '../components/projects/ProjectViewer.astro';
+import ProjectWall from '../components/projects/ProjectWall.astro';
+import StripImage from '../components/projects/StripImage.astro';
+import ClosingSection from '../components/sections/ClosingSection.astro';
+import { projects, type Project } from '../data/projects';
+import { copyOf, fill, type Lang } from '../i18n';
+import Base from '../layouts/Base.astro';
+import { screensOf, thumbOf } from '../lib/projectImage';
+import './ProjectsView.css';
+
+const FILTERS = ['all', 'web', 'mobile', 'system', 'ai', 'game'] as const;
+
+const { lang } = Astro.props as { lang: Lang };
+const copy = copyOf(lang).projects;
+const idOf = (project: Project) => `project-${projects.indexOf(project)}`;
+const summaryOf = (project: Project) => (lang === 'es' ? project.summaryEs : project.summaryEn);
+const withScreens = projects.filter((project) => project.cover);
+const illustrated = projects.filter((project) => !project.cover);
+---
+
+<Base lang={lang} page="projects">
+  <header class="pj-hero">
+    <ProjectWall />
+    <h1 class="pj-hero__title">
+      <span class="pj-hero__half pj-hero__half--in">{copy.page_line_in}</span>{' '}
+      <span class="pj-hero__half pj-hero__half--out">{copy.page_line_out}</span>
+    </h1>
+    <p class="pj-hero__lead">{fill(copy.page_lead, { count: projects.length })}</p>
+  </header>
+
+  <section class="pj">
+    <div class="pj__filters" role="group" aria-label={copy.filter_aria}>
+      {
+        FILTERS.map((key) => (
+          <button type="button" class="pj__filter" data-filter={key} aria-pressed={key === 'all' ? 'true' : 'false'}>
+            {copy.category[key]}{' '}
+            <span class="pj__count">
+              {key === 'all' ? projects.length : projects.filter(({ category }) => category === key).length}
+            </span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div data-block>
+      <ul class="pj__grid" data-list>
+        {
+          withScreens.map((project, i) => (
+            <li class="pj-card" data-category={project.category}>
+              <StripImage src={project.cover!} sizes="(min-width: 900px) 56vw, 100vw" eager={i < 2} />
+              <h2 class="pj-card__name">
+                <button type="button" class="pj__open" data-open={idOf(project)}>
+                  {project.title}
+                </button>
+              </h2>
+              <p class="pj-card__text">{summaryOf(project)}</p>
+              <p class="pj-card__meta">
+                {project.tags.slice(0, 3).join(', ')}
+                <span>{fill(copy.screens, { count: screensOf(project).length })}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="pj-more" data-block>
+      <div class="pj-more__head">
+        <h2 class="lp-title">{copy.more_title}</h2>
+        <p class="lp-sub">{copy.more_note}</p>
+      </div>
+      <ul data-list>
+        {
+          illustrated.map((project) => (
+            <li class="pj-row" data-category={project.category}>
+              <img
+                src={thumbOf(project.ogImageUrl)}
+                alt=""
+                width="640"
+                height="366"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 class="pj-row__name">
+                <button type="button" class="pj__open" data-open={idOf(project)}>
+                  {project.title}
+                </button>
+              </h3>
+              <p class="pj-row__text">{summaryOf(project)}</p>
+              <p class="pj-row__tags">{project.tags.slice(0, 3).join(', ')}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <ClosingSection lang={lang} />
+  {projects.map((project) => <ProjectViewer id={idOf(project)} project={project} lang={lang} />)}
+</Base>
+
+<script>
+  import { startProjectFilters } from '../scripts/projectFilters';
+  import { startProjectsHero } from '../scripts/projectsHero';
+  import { startProjectViewer } from '../scripts/projectViewer';
+  import { startStripImage } from '../scripts/stripImages';
+
+  const section = document.querySelector<HTMLElement>('.pj')!;
+  startProjectsHero(document.querySelector<HTMLElement>('.pj-hero')!);
+  document.querySelectorAll<HTMLElement>('.strips').forEach(startStripImage);
+  startProjectFilters(section);
+  startProjectViewer(() => Array.from(section.querySelectorAll<HTMLElement>('.pj__open')));
+</script>

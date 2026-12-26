@@ -271,9 +271,6 @@
   },
   "serviceDetail": {
     "flower_alt": "{{name}}, la flor que representa este servicio",
-    "not_found_title": "Servicio no encontrado",
-    "not_found_desc": "El servicio que buscas no existe o fue reubicado.",
-    "not_found_cta": "Volver a servicios",
     "cta_whatsapp": "Cotizar por WhatsApp",
     "cta_deliverables": "Qué incluye",
     "whatsapp_quote_message": "Hola, me interesa cotizar el servicio de {{title}}.",
@@ -282,8 +279,7 @@
     "stack_title": "Con qué lo construimos",
     "for_title": "Para quién es",
     "faq_title": "Antes de empezar",
-    "others_title": "Otros servicios",
-    "all_services": "Ver todos los servicios"
+    "others_title": "Otros servicios"
   },
   "legal": {
     "eyebrow": "Legal",
@@ -291,7 +287,6 @@
     "back_home": "Volver al inicio",
     "view_privacy": "Ver aviso de privacidad",
     "view_terms": "Ver términos y condiciones",
-    "email": "contacto@symmetricalcode.com",
     "last_updated": "Última actualización: septiembre de 2026",
     "privacy": {
       "title": "Aviso de privacidad integral",
@@ -494,7 +489,7 @@
               "type": "p-link",
               "before": "El tratamiento de tus datos se describe en nuestro ",
               "linkLabel": "Aviso de privacidad",
-              "to": "/privacidad",
+              "to": "privacy",
               "after": "."
             }
           ]
@@ -532,11 +527,6 @@
     "cta": "Cotizar Proyecto",
     "privacy": "Privacidad",
     "terms": "Términos",
-    "modal_understood": "Entendido",
-    "contact_subtitle": "Estamos aquí para ayudarte",
-    "contact_email_label": "Email",
-    "contact_schedule_label": "Horario",
-    "contact_location_label": "Ubicación",
     "contact_copy_email": "Copiar email",
     "email_copied": "Correo copiado"
   },
@@ -553,5 +543,10 @@
   },
   "a11y": {
     "skip": "Saltar al contenido"
+  },
+  "notFound": {
+    "title": "Aquí no hay nada",
+    "desc": "La página que buscas no existe o cambió de lugar.",
+    "home": "Ir al inicio"
   }
 }

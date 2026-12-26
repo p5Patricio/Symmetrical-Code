@@ -1,0 +1,34 @@
+---
+import { getServiceFlower } from '../../data/flowers';
+import type { ServiceDetail } from '../../data/services';
+import type { Lang } from '../../i18n';
+import { pathOf, servicePage } from '../../i18n/routes';
+
+interface Props {
+  services: ServiceDetail[];
+  lang: Lang;
+}
+
+/** The other services: each flower stands on a column of its own colour. */
+const { services, lang } = Astro.props;
+---
+
+<ul class="garden">
+  {
+    services.map((service, i) => (
+      <li style={`--a-dark:${service.accentColor};--rise:${i / (services.length - 1)}`}>
+        <a href={pathOf(servicePage(service.slug), lang)} class="garden__link">
+          <img
+            src={`${getServiceFlower(service.slug)!.still}-640w.webp`}
+            alt=""
+            width="640"
+            height="640"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="garden__name">{lang === 'es' ? service.titleEs : service.titleEn}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

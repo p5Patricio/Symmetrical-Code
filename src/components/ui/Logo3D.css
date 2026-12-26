@@ -1,0 +1,22 @@
+.logo3d {
+  position: relative;
+  display: block;
+}
+
+.logo3d > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.5s ease;
+}
+
+.logo3d > canvas,
+.logo3d[data-ready='true'] > img {
+  opacity: 0;
+}
+
+.logo3d[data-ready='true'] > canvas {
+  opacity: 1;
+}

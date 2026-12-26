@@ -1,0 +1,9 @@
+---
+import './Flute.css';
+
+const { class: className } = Astro.props as { class?: string };
+---
+
+<div class:list={['flute', className]} data-flute data-ready="false" aria-hidden="true">
+  <canvas class="flute__canvas"></canvas>
+</div>

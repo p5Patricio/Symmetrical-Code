@@ -1,0 +1,94 @@
+---
+import IconLeft from '~icons/lucide/chevron-left';
+import IconRight from '~icons/lucide/chevron-right';
+import IconX from '~icons/lucide/x';
+import type { Project } from '../../data/projects';
+import { copyOf, fill, type Lang } from '../../i18n';
+import { screensOf, srcSetOf, thumbOf } from '../../lib/projectImage';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  id: string;
+  project: Project;
+  lang: Lang;
+}
+
+/** Full-screen view of one project. The native dialog handles focus, Escape and the backdrop. */
+const { id, project, lang } = Astro.props;
+const copy = copyOf(lang).projects;
+const { title } = project;
+const screens = screensOf(project);
+const altOf = (i: number) =>
+  project.cover
+    ? fill(copy.screen_alt, { title, n: i + 1, total: screens.length })
+    : fill(copy.art_alt, { title });
+const links = [
+  { href: project.demoUrl, label: copy.visit },
+  { href: project.githubUrl, label: copy.source },
+  { href: project.backendUrl, label: copy.source_backend },
+].filter(({ href }) => href?.trim());
+---
+
+<dialog id={id} class="viewer" aria-labelledby={`${id}-title`} data-lenis-prevent>
+  <Button variant="icon" class="viewer__close" data-close aria-label={copy.viewer_close}>
+    <IconX width={18} height={18} />
+  </Button>
+
+  <div class="viewer__stage">
+    {/* Lazy: nothing downloads until the dialog opens. */}
+    <img
+      class="viewer__image"
+      sizes="(min-width: 1024px) 70vw, 100vw"
+      srcset={srcSetOf(screens[0])}
+      src={screens[0]}
+      alt={altOf(0)}
+      loading="lazy"
+      decoding="async"
+    />
+    {
+      screens.length > 1 && (
+        <div class="viewer__screens">
+          <Button variant="icon" data-move="-1" aria-label={copy.prev_screen}>
+            <IconLeft width={18} height={18} />
+          </Button>
+          <div class="viewer__thumbs">
+            {screens.map((src, i) => (
+              <button
+                type="button"
+                class="viewer__thumb"
+                aria-label={altOf(i)}
+                aria-current={i === 0 ? 'true' : 'false'}
+                data-src={src}
+                data-srcset={srcSetOf(src)}
+              >
+                <img src={thumbOf(src)} alt="" loading="lazy" decoding="async" />
+              </button>
+            ))}
+          </div>
+          <Button variant="icon" data-move="1" aria-label={copy.next_screen}>
+            <IconRight width={18} height={18} />
+          </Button>
+        </div>
+      )
+    }
+  </div>
+
+  <div class="viewer__info">
+    <h2 id={`${id}-title`} class="viewer__title">{title}</h2>
+    <p class="viewer__text">{lang === 'es' ? project.descriptionEs : project.descriptionEn}</p>
+    <p class="viewer__tags">{project.tags.join(', ')}</p>
+    <div class="viewer__links">
+      {
+        links.map(({ href, label }) => (
+          <a class="lp-link" href={href} target="_blank" rel="noopener noreferrer">
+            {label}
+          </a>
+        ))
+      }
+    </div>
+    <div class="viewer__step">
+      <Button variant="secondary" size="sm" data-step="-1">{copy.prev_project}</Button>
+      <Button variant="secondary" size="sm" data-step="1">{copy.next_project}</Button>
+    </div>
+  </div>
+</dialog>

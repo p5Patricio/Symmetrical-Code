@@ -1,0 +1,21 @@
+---
+import ClosingSection from '../components/sections/ClosingSection.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import ProjectWorkflow from '../components/sections/ProjectWorkflow.astro';
+import ProjectsSection from '../components/sections/ProjectsSection.astro';
+import ServicesSection from '../components/sections/ServicesSection.astro';
+import TeamSection from '../components/sections/TeamSection.astro';
+import type { Lang } from '../i18n';
+import Base from '../layouts/Base.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<Base lang={lang} page="home">
+  <HeroSection lang={lang} />
+  <ServicesSection lang={lang} />
+  <ProjectsSection lang={lang} />
+  <ProjectWorkflow lang={lang} />
+  <TeamSection lang={lang} />
+  <ClosingSection lang={lang} />
+</Base>

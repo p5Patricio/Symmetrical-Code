@@ -1,0 +1,72 @@
+---
+import { copyOf, fill, type Lang } from '../../i18n';
+import ProximityText from '../ui/ProximityText.astro';
+import './TeamSection.css';
+
+/** `scale` balances the ink of each logo, since every file carries different padding. */
+const LOGOS: Record<string, { src: string; darkSrc?: string; scale: number }> = {
+  ugto: { src: '/images/institutions/ugto.webp', scale: 0.92 },
+  santander: {
+    src: '/images/institutions/santander.webp',
+    darkSrc: '/images/institutions/santander-dark.webp',
+    scale: 0.95,
+  },
+  aws: { src: '/images/institutions/aws.webp', scale: 0.62 },
+  udemy: { src: '/images/institutions/udemy.webp', darkSrc: '/images/institutions/udemy-dark.webp', scale: 0.46 },
+};
+
+const { lang } = Astro.props as { lang: Lang };
+const { team } = copyOf(lang);
+const schools = team.institutions.map(({ id, name }) => ({ name, logo: LOGOS[id] }));
+---
+
+<section id="team" class="crew">
+  <div class="lp-head">
+    <h2 class="lp-title">{team.title}</h2>
+    <p class="lp-sub">{team.subtitle}</p>
+  </div>
+
+  <ul class="crew__list">
+    {
+      team.members.map((member: { name: string; role?: string; url: string; domain: string }) => (
+        <li>
+          <a
+            class="crew__member"
+            href={member.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={fill(team.members_link_aria, { name: member.name })}
+          >
+            <ProximityText text={member.name} class="crew__name" />
+            <span class="crew__meta">
+              {member.role && <span class="crew__role">{member.role}</span>}
+              <span class="crew__domain">{member.domain}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="crew__schools">
+    <h3>{team.institutions_title}</h3>
+    <ul>
+      {
+        schools.map(({ name, logo }) => (
+          <li style={`--logo-scale:${logo.scale}`}>
+            <img
+              class={logo.darkSrc && 'crew__logo--light'}
+              src={logo.src}
+              alt={name}
+              loading="lazy"
+              decoding="async"
+            />
+            {logo.darkSrc && (
+              <img class="crew__logo--dark" src={logo.darkSrc} alt={name} loading="lazy" decoding="async" />
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

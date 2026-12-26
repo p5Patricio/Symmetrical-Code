@@ -1,0 +1,29 @@
+---
+import Button from '../components/ui/Button.astro';
+import { LANGS, copyOf } from '../i18n';
+import { pathOf } from '../i18n/routes';
+import Base from '../layouts/Base.astro';
+
+const { notFound } = copyOf('es');
+---
+
+{/* One file answers every unknown address, so it speaks both languages. */}
+<Base lang="es" title={`${notFound.title} | Symmetrical Code`} description={notFound.desc}>
+  <div class="min-h-[80svh] px-[var(--gutter)] pt-24 pb-16 grid content-center gap-16 text-text">
+    {
+      LANGS.map((lang, i) => {
+        const copy = copyOf(lang).notFound;
+        const Heading = i === 0 ? 'h1' : 'h2';
+        return (
+          <div lang={lang}>
+            <Heading class="lp-title">{copy.title}</Heading>
+            <p class="lp-sub mb-6">{copy.desc}</p>
+            <Button variant={i === 0 ? 'primary' : 'secondary'} size="lg" href={pathOf('home', lang)}>
+              {copy.home}
+            </Button>
+          </div>
+        );
+      })
+    }
+  </div>
+</Base>

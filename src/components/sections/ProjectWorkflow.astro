@@ -1,0 +1,45 @@
+---
+import { copyOf, type Lang } from '../../i18n';
+import './ProjectWorkflow.css';
+
+/**
+ * Four phases around one axis. The last two mirror the first two, so the whole block
+ * reads the same when turned 180°.
+ */
+const { lang } = Astro.props as { lang: Lang };
+const { team } = copyOf(lang);
+const steps = team.workflow_steps;
+---
+
+<section id="process" class="flow">
+  <div class="lp-head">
+    <h2 class="lp-title">{team.workflow_title}</h2>
+    <p class="lp-sub">{team.workflow_subtitle}</p>
+  </div>
+
+  <ol class="flow__list">
+    {
+      steps.map((step, i) => (
+        <li class="flow__step" data-side={i < steps.length / 2 ? 'a' : 'b'}>
+          <div class="flow__what">
+            <span class="flow__phase">{`${team.workflow_phase_label} 0${i + 1}`}</span>
+            <h3 class="flow__name">{step.title}</h3>
+            <p class="flow__desc">{step.description}</p>
+          </div>
+          <dl class="flow__share">
+            <div>
+              <dt>{team.workflow_touchpoint_label}</dt>
+              <dd>{step.touchpoint}</dd>
+            </div>
+            <div>
+              <dt>{team.workflow_deliverables_label}</dt>
+              {step.deliverables.map((item) => (
+                <dd>{item}</dd>
+              ))}
+            </div>
+          </dl>
+        </li>
+      ))
+    }
+  </ol>
+</section>

@@ -1,0 +1,22 @@
+---
+import { LOGO_3D_IMAGE } from '../../lib/logo3d/assets';
+import './Logo3D.css';
+
+interface Props {
+  alt: string;
+  size: number;
+}
+
+const { alt, size } = Astro.props;
+---
+
+<span class="logo3d" style={`width:${size}px;height:${size}px`} data-logo3d>
+  <img src={LOGO_3D_IMAGE} alt={alt} width="512" height="512" loading="lazy" decoding="async" />
+  <canvas aria-hidden="true"></canvas>
+</span>
+
+<script>
+  import { startLogo3D } from '../../scripts/logo3d';
+
+  startLogo3D(document.querySelector<HTMLElement>('[data-logo3d]')!);
+</script>

@@ -1,0 +1,33 @@
+---
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+const words = text.split(' ');
+---
+
+<span class={className} data-proximity>
+  <span class="sr-only">{text}</span>
+  <span aria-hidden="true"
+    >{
+      words.map((word, w) => (
+        <>
+          {w > 0 && ' '}
+          <span style="display:inline-block;white-space:nowrap">
+            {Array.from(word).map((letter) => (
+              <span data-letter style="display:inline-block">{letter}</span>
+            ))}
+          </span>
+        </>
+      ))
+    }</span
+  >
+</span>
+
+<script>
+  import { startProximityText } from '../../scripts/proximityText';
+
+  document.querySelectorAll<HTMLElement>('[data-proximity]').forEach(startProximityText);
+</script>

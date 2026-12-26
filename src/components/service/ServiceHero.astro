@@ -1,0 +1,53 @@
+---
+import { flowerSrcSet, getServiceFlower } from '../../data/flowers';
+import type { ServiceDetail } from '../../data/services';
+import { copyOf, fill, type Lang } from '../../i18n';
+import Flute from '../flute/Flute.astro';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  service: ServiceDetail;
+  lang: Lang;
+  whatsapp: string;
+}
+
+/** The flower grows as the page scrolls, and the text scrolls over the pinned scene. */
+const { service, lang, whatsapp } = Astro.props;
+const { serviceDetail: copy } = copyOf(lang);
+const es = lang === 'es';
+const flower = getServiceFlower(service.slug)!;
+---
+
+<header class="sv-hero" data-accent={service.accentColor} data-accent-deep={service.accentColorLight}>
+  <div class="sv-hero__stage">
+    <Flute />
+    <img
+      class="sv-hero__flower"
+      src={`${flower.still}.webp`}
+      srcset={flowerSrcSet(flower)}
+      sizes="(min-width: 1024px) min(44vw, 82vh), min(76vw, 44vh)"
+      alt={fill(copy.flower_alt, { name: es ? flower.nameEs : flower.nameEn })}
+      width="1024"
+      height="1024"
+      decoding="async"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="sv-hero__text">
+    <div class="sv-hero__intro">
+      <h1 class="sv-hero__title">{es ? service.titleEs : service.titleEn}</h1>
+      <p class="sv-hero__lead">{es ? service.shortDescEs : service.shortDescEn}</p>
+      <div class="sv-hero__actions">
+        <Button variant="primary" size="lg" href={whatsapp} external>{copy.cta_whatsapp}</Button>
+        <Button variant="secondary" size="lg" href="#deliverables">{copy.cta_deliverables}</Button>
+      </div>
+    </div>
+    <p class="sv-hero__statement">{es ? service.taglineEs : service.taglineEn}</p>
+  </div>
+</header>
+
+<script>
+  import { startServiceHero } from '../../scripts/serviceHero';
+
+  startServiceHero(document.querySelector<HTMLElement>('.sv-hero')!);
+</script>

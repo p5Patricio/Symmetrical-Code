@@ -1,0 +1,34 @@
+---
+import { CONTACT_EMAIL, WHATSAPP_URL } from '../../data/contact';
+import { copyOf, type Lang } from '../../i18n';
+import Flute from '../flute/Flute.astro';
+import Button from '../ui/Button.astro';
+import './ClosingSection.css';
+
+interface Props {
+  lang: Lang;
+  /** WhatsApp link; service pages bring theirs with a message already written. */
+  whatsapp?: string;
+}
+
+const { lang, whatsapp = WHATSAPP_URL } = Astro.props;
+const { closing } = copyOf(lang);
+---
+
+<section id="contact" class="end">
+  <Flute />
+  <h2 class="end__title">
+    <span class="end__half end__half--in">{closing.line_in}</span>{' '}
+    <span class="end__half end__half--out">{closing.line_out}</span>
+  </h2>
+  <div class="end__actions">
+    <Button variant="primary" size="lg" href={whatsapp} external>{closing.cta}</Button>
+    <p>{closing.email}{' '}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+  </div>
+</section>
+
+<script>
+  import { startClosing } from '../../scripts/closing';
+
+  startClosing(document.querySelector<HTMLElement>('.end')!);
+</script>

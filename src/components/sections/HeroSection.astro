@@ -1,0 +1,48 @@
+---
+import { WHATSAPP_URL } from '../../data/contact';
+import { copyOf, type Lang } from '../../i18n';
+import Flute from '../flute/Flute.astro';
+import Button from '../ui/Button.astro';
+import HeroLockup from './HeroLockup.astro';
+import './HeroSection.css';
+
+/**
+ * The studio's name taken literally: the whole composition is identical after a 180°
+ * turn. Glass hangs on one side and rises on the other; the two halves of the headline
+ * sit in the space left between them.
+ */
+const { lang } = Astro.props as { lang: Lang };
+const { hero } = copyOf(lang);
+---
+
+<section id="home" class="hero">
+  <div class="hero__stage">
+    <Flute />
+
+    <h1 class="hero__title">
+      <span class="hero__half hero__half--in">{hero.line_in}</span>{' '}
+      <span class="hero__half hero__half--out">{hero.line_out}</span>
+    </h1>
+
+    <p class="hero__lead">{hero.lead}</p>
+
+    <div class="hero__actions">
+      <Button variant="primary" size="lg" href={WHATSAPP_URL} external>{hero.cta_primary}</Button>
+      <Button variant="secondary" size="lg" href="#projects" data-scroll-to="projects">{hero.cta_projects}</Button>
+    </div>
+
+    <HeroLockup />
+  </div>
+</section>
+
+<script>
+  import { startHero } from '../../scripts/hero';
+  import { pageScroll } from '../../scripts/pageScroll';
+
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  startHero(hero);
+  hero.querySelector('[data-scroll-to]')!.addEventListener('click', (event) => {
+    event.preventDefault();
+    pageScroll('projects');
+  });
+</script>

@@ -1,0 +1,18 @@
+---
+/** Full-bleed block of the service's colour, cut in columns like the glass. */
+
+/** Column heights of the upper edge; the lower edge is the same list turned 180°. */
+const STEPS = [1, 0.94, 0.84, 0.7, 0.55, 0.42, 0.31, 0.22, 0.15, 0.09, 0.05, 0.02];
+
+const { id } = Astro.props as { id?: string };
+---
+
+<section id={id} class="field">
+  <div class="field__edge field__edge--top" aria-hidden="true">
+    {STEPS.map((height) => <span style={`--height:${height * 100}%`} />)}
+  </div>
+  <div class="field__body"><slot /></div>
+  <div class="field__edge field__edge--bottom" aria-hidden="true">
+    {STEPS.toReversed().map((height) => <span style={`--height:${height * 100}%`} />)}
+  </div>
+</section>

@@ -1,0 +1,66 @@
+---
+import { flowerSrcSet, getServiceFlower } from '../../data/flowers';
+import { servicesData } from '../../data/services';
+import { copyOf, type Lang } from '../../i18n';
+import { pathOf, servicePage } from '../../i18n/routes';
+import Flute from '../flute/Flute.astro';
+import './ServicesSection.css';
+
+const { lang } = Astro.props as { lang: Lang };
+const { services } = copyOf(lang);
+const items = services.items.map((item) => {
+  const data = servicesData.find(({ slug }) => slug === item.slug)!;
+  return { ...item, data, flower: getServiceFlower(item.slug)! };
+});
+---
+
+<section id="services" class="svc">
+  <div class="svc__head">
+    <h2 class="lp-title">{services.title}</h2>
+    <p class="lp-sub">{services.subtitle}</p>
+  </div>
+
+  <div class="svc__track">
+    <div class="svc__stage">
+      <ul class="svc__list">
+        {
+          items.map(({ data, flower, short, title, description }, i) => (
+            <li
+              class="svc__item"
+              data-active={i === 0 ? '' : undefined}
+              data-accent={data.accentColor}
+              data-accent-deep={data.accentColorLight}
+              style={`--i:${i};--a-dark:${data.accentColor};--a-light:${data.accentColorLight}`}
+            >
+              <img
+                class="svc__flower"
+                src={`${flower.still}.webp`}
+                srcset={flowerSrcSet(flower)}
+                sizes="(min-width: 900px) 40vw, 50vw"
+                width="1024"
+                height="1024"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 class="svc__name">{short ?? title}</h3>
+              <div class="svc__text">
+                <p class="svc__desc">{description}</p>
+                <a class="lp-link svc__link" href={pathOf(servicePage(data.slug), lang)}>
+                  {services.view_detail}<span class="sr-only">: {title}</span>
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <template><Flute class="svc__glass" /></template>
+</section>
+
+<script>
+  import { startServicesStage } from '../../scripts/servicesStage';
+
+  startServicesStage(document.querySelector<HTMLElement>('.svc')!);
+</script>

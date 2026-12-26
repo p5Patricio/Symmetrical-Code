@@ -1,7 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 import 'vitest-canvas-mock';
 import { afterEach, vi } from 'vitest';
-import { cleanup } from '@testing-library/react';
 
 // Mock de ResizeObserver para el entorno de tests (JSDOM no lo incluye)
 // Usamos una clase tradicional para que 'new ResizeObserver' funcione
@@ -11,7 +10,7 @@ globalThis.ResizeObserver = class ResizeObserver {
   disconnect = vi.fn();
 };
 
-// Mock de IntersectionObserver para useInView en JSDOM
+// Mock de IntersectionObserver (JSDOM no lo incluye)
 globalThis.IntersectionObserver = class IntersectionObserver {
   root = null;
   rootMargin = '';
@@ -22,7 +21,7 @@ globalThis.IntersectionObserver = class IntersectionObserver {
   takeRecords = vi.fn(() => []);
 };
 
-// Mock de window.matchMedia para GSAP y animaciones en JSDOM
+// Mock de window.matchMedia (JSDOM no lo incluye)
 if (typeof window !== 'undefined') {
   Object.defineProperty(window, 'matchMedia', {
     writable: true,
@@ -41,5 +40,5 @@ if (typeof window !== 'undefined') {
 
 // Limpia el DOM después de cada test
 afterEach(() => {
-  cleanup();
+  document.body.innerHTML = '';
 });

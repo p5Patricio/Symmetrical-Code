@@ -1,0 +1,35 @@
+.chat {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s;
+}
+
+.chat[data-hidden='true'] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+}
+
+.chat__hint {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(1rem);
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out,
+    visibility 0.3s;
+}
+
+.chat[data-open='true'] .chat__hint {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat,
+  .chat__hint {
+    transition: none;
+  }
+}

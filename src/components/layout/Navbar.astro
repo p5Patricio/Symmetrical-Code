@@ -1,0 +1,120 @@
+---
+import IconMenu from '~icons/lucide/menu';
+import IconMoon from '~icons/lucide/moon';
+import IconSun from '~icons/lucide/sun';
+import IconX from '~icons/lucide/x';
+import { WHATSAPP_URL } from '../../data/contact';
+import { copyOf, otherLang, type Lang } from '../../i18n';
+import { pathOf, sectionPath, type PageKey } from '../../i18n/routes';
+import Button from '../ui/Button.astro';
+import './Navbar.css';
+
+interface Props {
+  lang: Lang;
+  page?: PageKey;
+}
+
+const { lang, page } = Astro.props;
+const copy = copyOf(lang);
+const { nav } = copy;
+const other = otherLang(lang);
+const home = pathOf('home', lang);
+const links = (['home', 'services', 'projects', 'team', 'contact'] as const).map((id) => ({
+  id,
+  label: nav[id],
+  href: id === 'home' ? home : sectionPath(id, lang),
+}));
+---
+
+<header
+  data-bar
+  data-home={page === 'home' ? '' : undefined}
+  class="fixed top-0 left-0 w-full z-50 h-16 flex items-center transition-colors duration-300 border-b border-transparent data-[scrolled=true]:border-line"
+>
+  <div class="w-full px-[var(--gutter)] flex items-center justify-between gap-4">
+    <a href={home} data-top class="flex items-center gap-2.5 shrink-0">
+      <img src="/logo-mark-3d.webp" alt="Symmetrical Code" class="h-7 w-auto" width="512" height="512" />
+      <span class="hidden sm:inline font-syne font-bold text-sm tracking-tight text-text" aria-hidden="true"
+        >Symmetrical<span class="text-accent-blue">Code</span></span
+      >
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-6">
+      {links.map(({ id, label, href }) => <a class="nav-link" href={href} data-section={id}>{label}</a>)}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <Button
+        variant="icon"
+        size="sm"
+        data-theme-toggle
+        data-to-light={nav.theme_to_light}
+        data-to-dark={nav.theme_to_dark}
+        aria-label={nav.theme_to_light}
+        title={nav.theme_to_light}
+      >
+        <IconSun width={15} height={15} class="nav-icon--sun" />
+        <IconMoon width={15} height={15} class="nav-icon--moon" />
+      </Button>
+
+      <Button
+        variant="icon"
+        size="sm"
+        href={pathOf(page ?? 'home', other)}
+        hreflang={other}
+        data-lang={other}
+        aria-label={nav.language_toggle}
+        title={nav.language_toggle}
+      >
+        <span class="font-mono text-[11px] font-semibold">{other.toUpperCase()}</span>
+      </Button>
+
+      <div class="hidden lg:block">
+        <Button variant="primary" size="sm" href={WHATSAPP_URL} external>{copy.hero.cta_primary}</Button>
+      </div>
+
+      {/* Wrapped: `.sc-btn { display: inline-flex }` would win over `lg:hidden` on the button itself. */}
+      <div class="lg:hidden">
+        <Button
+          variant="icon"
+          size="sm"
+          id="nav-menu-toggle"
+          data-open={nav.menu_open}
+          data-close={nav.menu_close}
+          aria-label={nav.menu_open}
+          aria-expanded="false"
+          aria-controls="nav-mobile-sheet"
+        >
+          <IconMenu width={16} height={16} class="nav-icon--menu" />
+          <IconX width={16} height={16} class="nav-icon--close" />
+        </Button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div
+  id="nav-mobile-sheet"
+  role="dialog"
+  aria-modal="true"
+  aria-label={nav.menu_label}
+  hidden
+  class="nav-sheet fixed inset-0 z-40 bg-ink lg:hidden flex flex-col items-center justify-center gap-3 px-6"
+>
+  {
+    links.map(({ id, label, href }) => (
+      <a class="font-sans text-2xl py-2 text-text" href={href} data-section={id}>
+        {label}
+      </a>
+    ))
+  }
+  <div class="mt-6">
+    <Button variant="primary" size="md" href={WHATSAPP_URL} external>{copy.hero.cta_primary}</Button>
+  </div>
+</div>
+
+<script>
+  import { startNavbar } from '../../scripts/navbar';
+
+  startNavbar(document.querySelector<HTMLElement>('[data-bar]')!, document.getElementById('nav-mobile-sheet')!);
+</script>
