@@ -25,7 +25,7 @@
         {
           "type": "header",
           "key": "referer",
-          "value": "https://www\\.symmetricalcode\\.com/.*"
+          "value": "https://([^/]+\\.)?(symmetricalcode\\.com|vercel\\.app)/.*"
         }
       ],
       "destination": "/en",

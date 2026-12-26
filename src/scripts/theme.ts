@@ -51,3 +51,16 @@ export function toggleTheme(origin: Element): void {
       // Transition skipped: the theme is already applied, nothing to animate.
     });
 }
+
+/** Back can show a page exactly as it was left, so it takes the theme chosen since then. */
+export function keepThemeOnReturn(): void {
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    try {
+      const stored: Theme = localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark';
+      if (stored !== currentTheme()) setTheme(stored);
+    } catch {
+      // Storage unavailable: the page keeps the theme it had.
+    }
+  });
+}

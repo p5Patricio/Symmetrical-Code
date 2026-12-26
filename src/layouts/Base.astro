@@ -99,7 +99,9 @@ const image = urlOf('/og-image.jpg');
       import { inject } from '@vercel/analytics';
       import { injectSpeedInsights } from '@vercel/speed-insights';
       import { startSmoothScroll } from '../scripts/smoothScroll';
+      import { keepThemeOnReturn } from '../scripts/theme';
 
+      keepThemeOnReturn();
       startSmoothScroll();
       inject();
       injectSpeedInsights();

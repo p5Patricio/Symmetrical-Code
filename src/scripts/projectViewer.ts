@@ -41,7 +41,8 @@ export function startProjectViewer(openers: () => HTMLElement[]): void {
 
   const step = (by: number) => {
     const ids = openers().map((el) => el.dataset.open!);
-    show(ids[(ids.indexOf(open!.id) + by + ids.length) % ids.length]);
+    const next = ids[(ids.indexOf(open!.id) + by + ids.length) % ids.length];
+    if (next !== open!.id) show(next); // A filter can leave a single project.
   };
 
   document.addEventListener('click', (event) => {

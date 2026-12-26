@@ -20,9 +20,10 @@ describe('project viewer', () => {
     HTMLDialogElement.prototype.showModal = function () {
       this.open = true;
     };
+    // Like the browser, it tells about the closing a moment later.
     HTMLDialogElement.prototype.close = function () {
       this.open = false;
-      this.dispatchEvent(new Event('close'));
+      queueMicrotask(() => this.dispatchEvent(new Event('close')));
     };
     page = document.createElement('div');
     page.innerHTML = await htmlOf(ProjectsView, { lang: 'es' });
@@ -40,16 +41,17 @@ describe('project viewer', () => {
     if (screen.queryByRole('dialog')) press('Cerrar proyecto');
   });
 
-  it('opens the project, locks the page, and closing gives everything back', () => {
+  it('opens the project, locks the page, and closing gives everything back', async () => {
     expect(title()).toBe('TravelApp');
     expect(document.body.style.overflow).toBe('hidden');
     press('Cerrar proyecto');
+    await Promise.resolve();
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(document.body.style.overflow).toBe('');
     expect(screen.getByRole('button', { name: 'TravelApp' })).toHaveFocus();
   });
 
-  it('steps through the projects on the page, keeping it locked', () => {
+  it('steps through the projects on the page, keeping it locked', async () => {
     const names = openers().map((el) => el.textContent!.trim());
     const at = names.indexOf('TravelApp');
     press('Proyecto siguiente');
@@ -57,7 +59,20 @@ describe('project viewer', () => {
     press('Proyecto anterior');
     press('Proyecto anterior');
     expect(title()).toBe(names[(at - 1 + names.length) % names.length]);
+    await Promise.resolve();
     expect(document.body.style.overflow).toBe('hidden');
+  });
+
+  it('stays usable when a filter leaves only this project', async () => {
+    const others = openers().filter((el) => el.textContent!.trim() !== 'TravelApp');
+    others.forEach((el) => el.classList.remove('pj__open'));
+    press('Proyecto siguiente');
+    await Promise.resolve();
+    others.forEach((el) => el.classList.add('pj__open'));
+    expect(title()).toBe('TravelApp');
+    expect(document.body.style.overflow).toBe('hidden');
+    press('Cerrar proyecto');
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('shows every screen with its buttons, its thumbnails and the arrow keys', () => {

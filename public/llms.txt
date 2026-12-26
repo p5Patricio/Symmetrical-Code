@@ -14,3 +14,6 @@
 - [Proyectos](https://www.symmetricalcode.com/proyectos): Galería de soluciones digitales y sistemas desarrollados por el equipo.
 - [Términos del Servicio](https://www.symmetricalcode.com/terminos): Condiciones de servicio y marcos contractuales.
 - [Aviso de Privacidad](https://www.symmetricalcode.com/privacidad): Política de tratamiento de datos personales y seguridad.
+
+## English
+- [English version](https://www.symmetricalcode.com/en): The same pages in English, with their own addresses under /en.

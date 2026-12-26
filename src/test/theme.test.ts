@@ -1,4 +1,4 @@
-import { THEME_EVENT, currentTheme, toggleTheme } from '../scripts/theme';
+import { THEME_EVENT, currentTheme, keepThemeOnReturn, toggleTheme } from '../scripts/theme';
 import { inlineScripts } from '../layouts/inlineScripts';
 import { answerMedia } from './render';
 
@@ -60,6 +60,16 @@ describe('theme', () => {
     const start = installTransition();
     toggleTheme(document.body);
     expect(start).not.toHaveBeenCalled();
+    expect(root).toHaveClass('light');
+  });
+
+  it('catches up when Back shows a page kept from before the change', () => {
+    keepThemeOnReturn();
+    localStorage.setItem('sc-theme', 'light'); // changed on another page
+    window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: false }));
+    expect(currentTheme()).toBe('dark');
+    window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted: true }));
+    expect(currentTheme()).toBe('light');
     expect(root).toHaveClass('light');
   });
 });

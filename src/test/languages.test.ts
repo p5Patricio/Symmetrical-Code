@@ -78,6 +78,10 @@ describe('hosting rules', () => {
     expect(language.test('en-US,en;q=0.9,es;q=0.8')).toBe(true);
     expect(language.test('es-MX,es;q=0.9,en;q=0.8')).toBe(false);
     expect(inside.test('https://www.symmetricalcode.com/en')).toBe(true);
+    // Prefetches do not say they come from the same origin, so the referrer decides.
+    expect(inside.test('https://symmetricalcode.com/en/projects')).toBe(true);
+    expect(inside.test('https://symmetrical-code-git-feat-astro.vercel.app/en')).toBe(true);
     expect(inside.test('https://www.google.com/')).toBe(false);
+    expect(inside.test('https://evil.example/?www.symmetricalcode.com/')).toBe(false);
   });
 });
