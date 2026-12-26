@@ -1,5 +1,7 @@
 # Service flowers 3D
 
+> Superseded on 2026-12-25: the user replaced the 3D models with photographs and the lotus with a blue poppy. See "Service flowers" in `DESIGN.md`.
+
 Objective: replace each service's accent color with a real-life flower (image on landing cards, detailed scroll-following 3D model on the service page) and turn the automation service into AWS cloud implementations.
 Branch: feat/theme-wave-smooth-scroll (local only, no commits until the user asks) · Delivery: ask-on-risk · Test runner: Vitest (`pnpm test -- --run`), plus `pnpm lint` and `pnpm build`.
 

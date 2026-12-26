@@ -1,14 +1,22 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { servicesData } from '../data/services';
 import { FLOWER_BY_SERVICE, getServiceFlower } from '../data/flowers';
-import FlowerStage from '../components/service/FlowerStage';
-import { poseAt, shouldLoadLiveFlower } from '../lib/flora/pose';
+import ServiceHero from '../components/service/ServiceHero';
 
-// Vite lists the files without loading them; keys look like "/public/flora/lotus.glb".
-const shipped = new Set(
-  Object.keys(import.meta.glob('/public/flora/*', { query: '?url' })).map((key) => key.replace('/public', '')),
+// Vite lists the files without loading them; keys look like "/public/flora/rose.webp".
+const shipped = Object.keys(import.meta.glob('/public/flora/*', { query: '?url' })).map((key) =>
+  key.replace('/public', ''),
 );
+
+const hue = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+  const max = Math.max(r, g, b);
+  const span = max - Math.min(r, g, b);
+  const turn = max === r ? (g - b) / span : max === g ? (b - r) / span + 2 : (r - g) / span + 4;
+  return (turn * 60 + 360) % 360;
+};
 
 describe('service flowers', () => {
   it('gives every service its own flower', () => {
@@ -18,39 +26,43 @@ describe('service flowers', () => {
     expect(Object.keys(FLOWER_BY_SERVICE).sort()).toEqual(servicesData.map((s) => s.slug).sort());
   });
 
-  it('ships the model and both still sizes for every flower', () => {
-    for (const flower of Object.values(FLOWER_BY_SERVICE)) {
-      expect(shipped.has(flower.model), flower.model).toBe(true);
-      expect(shipped.has(`${flower.still}.webp`), flower.still).toBe(true);
-      expect(shipped.has(`${flower.still}-640w.webp`), flower.still).toBe(true);
-      expect(shipped.has(`${flower.still}-160w.webp`), flower.still).toBe(true);
-    }
+  it('ships exactly two sizes of every flower and no 3D models', () => {
+    const expected = Object.values(FLOWER_BY_SERVICE).flatMap(({ still }) => [`${still}.webp`, `${still}-640w.webp`]);
+    expect([...shipped].sort()).toEqual(expected.sort());
   });
 
-  it('maps the automation service to AWS with the lotus', () => {
-    expect(servicesData.some((s) => s.slug === 'automatizacion-analitica')).toBe(false);
-    expect(getServiceFlower('nube-aws')?.species).toBe('lotus');
+  it('gives AWS the blue poppy and a blue accent, far from the pink of design', () => {
+    const aws = servicesData.find((s) => s.slug === 'nube-aws')!;
+    expect(getServiceFlower(aws.slug)?.species).toBe('poppy');
+    for (const colour of [aws.accentColor, aws.accentColorLight]) {
+      expect(hue(colour)).toBeGreaterThan(195);
+      expect(hue(colour)).toBeLessThan(225);
+    }
   });
 });
 
-describe('FlowerStage', () => {
-  it('opens the bud while the hero is pinned', () => {
-    expect(poseAt(0).bud).toBeGreaterThan(0.5);
-    expect(poseAt(1).bud).toBe(0);
-    expect(poseAt(1).scale).toBeGreaterThan(poseAt(0).scale);
-    // Out-of-range progress (overscroll) is clamped.
-    expect(poseAt(-0.5)).toEqual(poseAt(0));
-    expect(poseAt(1.5)).toEqual(poseAt(1));
-  });
-
-  it('keeps the static render when the live model is not allowed', () => {
-    // The global matchMedia mock reports no match, so (min-width: 1024px) fails.
-    expect(shouldLoadLiveFlower()).toBe(false);
+describe('ServiceHero', () => {
+  it('shows the flower as a described image that loads first', () => {
     const flower = getServiceFlower('nube-aws')!;
-    const { container } = render(<FlowerStage flower={flower} alt="Lotus in 3D" progress={() => 0} />);
-    const img = screen.getByRole('img', { name: 'Lotus in 3D' });
-    expect(img).toHaveAttribute('src', '/flora/lotus.webp');
-    expect(img.getAttribute('srcset')).toContain('/flora/lotus-640w.webp 640w');
-    expect(container.querySelector('.flower-stage')).toHaveAttribute('data-live', 'false');
+    const { container } = render(
+      <MemoryRouter>
+        <ServiceHero
+          title="AWS"
+          lead=""
+          statement=""
+          whatsapp="https://wa.me/1"
+          flower={flower}
+          flowerAlt="Blue poppy"
+          accent="#55aaff"
+          accentDeep="#0b5fb0"
+        />
+      </MemoryRouter>,
+    );
+    const img = screen.getByRole('img', { name: 'Blue poppy' });
+    expect(img).toHaveAttribute('src', '/flora/poppy.webp');
+    expect(img).toHaveAttribute('srcset', '/flora/poppy-640w.webp 640w, /flora/poppy.webp 1024w');
+    expect(img).toHaveAttribute('fetchpriority', 'high');
+    expect(img).not.toHaveAttribute('loading');
+    expect(container.querySelectorAll('.sv-hero__flower')).toHaveLength(1);
   });
 });

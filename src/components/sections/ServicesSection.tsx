@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import FluteCanvas, { type FluteTick } from '../flute/FluteCanvas';
 import { getLenis } from '../layout/SmoothScroll';
-import { getServiceFlower } from '../../data/flowers';
+import { flowerSrcSet, getServiceFlower } from '../../data/flowers';
 import { servicesData } from '../../data/services';
 import { blendTones, tonesOf } from '../../lib/flute/accent';
 import { createFollower } from '../../lib/flute/follow';
@@ -147,10 +147,10 @@ export default function ServicesSection() {
                     <img
                       className="svc__flower"
                       src={`${flower.still}.webp`}
-                      srcSet={`${flower.still}-640w.webp 640w, ${flower.still}.webp 900w`}
+                      srcSet={flowerSrcSet(flower)}
                       sizes="(min-width: 900px) 40vw, 50vw"
-                      width={900}
-                      height={900}
+                      width={1024}
+                      height={1024}
                       alt=""
                       loading="lazy"
                       decoding="async"

@@ -77,7 +77,7 @@ const BLOOM_VALLEY = [0.56, 0.68, 0.82, 0.82, 0.68, 0.56];
 export interface BloomOptions {
   width: number;
   height: number;
-  /** 0 = bud, 1 = the flower has pushed the glass open. */
+  /** 0 = on arrival, 1 = the flower has pushed the glass open. */
   open: number;
   enter?: number;
 }

@@ -2,8 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Button from '../ui/Button';
 import FluteCanvas, { type FluteTick } from '../flute/FluteCanvas';
-import FlowerStage from './FlowerStage';
-import type { Flower } from '../../data/flowers';
+import { flowerSrcSet, type Flower } from '../../data/flowers';
 import { tonesOf } from '../../lib/flute/accent';
 import { createFollower } from '../../lib/flute/follow';
 import { BLOOM, IN_VIEW, bloomProfile, releaseBorders, smooth } from '../../lib/flute/profiles';
@@ -21,7 +20,7 @@ interface ServiceHeroProps {
 }
 
 /**
- * The flower opens and pushes the glass aside as the page scrolls, and lends its colour
+ * The flower grows and pushes the glass aside as the page scrolls, and lends its colour
  * to the columns around it. The text scrolls over the pinned scene.
  */
 export default function ServiceHero(props: ServiceHeroProps) {
@@ -66,7 +65,17 @@ export default function ServiceHero(props: ServiceHeroProps) {
     <header ref={ref} className="sv-hero">
       <div className="sv-hero__stage">
         <FluteCanvas driver={driver} />
-        <FlowerStage flower={flower} alt={flowerAlt} progress={progress} />
+        <img
+          className="sv-hero__flower"
+          src={`${flower.still}.webp`}
+          srcSet={flowerSrcSet(flower)}
+          sizes="(min-width: 1024px) min(44vw, 82vh), min(76vw, 44vh)"
+          alt={flowerAlt}
+          width={1024}
+          height={1024}
+          decoding="async"
+          {...{ fetchpriority: 'high' }}
+        />
       </div>
       <div className="sv-hero__text">
         <div className="sv-hero__intro">

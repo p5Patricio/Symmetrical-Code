@@ -270,7 +270,7 @@
     ]
   },
   "serviceDetail": {
-    "flower_alt": "{{name}} en 3D, la flor que representa este servicio",
+    "flower_alt": "{{name}}, la flor que representa este servicio",
     "not_found_title": "Servicio no encontrado",
     "not_found_desc": "El servicio que buscas no existe o fue reubicado.",
     "not_found_cta": "Volver a servicios",

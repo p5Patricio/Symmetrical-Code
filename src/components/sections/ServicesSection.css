@@ -97,7 +97,7 @@ html.light .svc__item {
     margin: 0 calc(-1 * var(--gutter)) var(--air);
   }
 
-  /* The still only stands in for the live flower until the glass can show it. */
+  /* The image only stands in until the glass can draw the flower itself. */
   .svc__flower {
     z-index: 1;
     grid-area: 1 / 1;

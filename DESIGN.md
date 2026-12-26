@@ -88,9 +88,10 @@ On service pages `--accent` is the vivid tone (with black text on it, in both th
 
 `services.ts` is the single source for these colors: the landing service cards and the service pages both read `accentColor`/`accentColorLight`, so a change there updates both.
 
-**Service flowers.** Each service is identified by a real-life flower, not by a color (`src/data/flowers.ts`): lily (enterprise software), Phalaenopsis orchid (AI), sunflower (web & mobile), rose (cybersecurity), cherry blossom (UI/UX), lotus (AWS cloud). The accents above are sampled from each flower's palette (anthers, petals) and kept at ≥ 4.5:1 on both themes.
-- Models are procedural Blender scenes in `scripts/flora` (`species/<name>.py` on the shared `flora.py` toolkit). `blender -b --factory-startup --python-exit-code 1 -P scripts/flora/build.py -- <name>` writes `public/flora/<name>.glb` (with a "Bud" morph target) and a Cycles still; `node scripts/flora/stills.mjs` converts the stills to `public/flora/<name>{,-640w}.webp`.
-- Service pages mount `FlowerStage` inside the pinned hero: on ≥1024px with motion allowed it lazy-loads three.js and the model when idle, and the scroll opens the bud. It renders only while the scroll moves it and ignores the cursor. Smaller screens and reduced motion get the static still.
+**Service flowers.** Each service is identified by a real-life flower, not by a color (`src/data/flowers.ts`): lily (enterprise software), Phalaenopsis orchid (AI), sunflower (web & mobile), rose (cybersecurity), cherry blossom (UI/UX), Himalayan blue poppy (AWS cloud). The accents above are sampled from each flower's palette (anthers, petals) and kept at ≥ 4.5:1 on both themes.
+- The flowers are cut-out photographs, generated with Nano Banana (through Antigravity) on a flat backdrop: blue `#0047FF` for all of them, orange `#FF6A00` for the poppy. Masters live in `brand/flora/photo`. `node scripts/flora/stills.mjs` cuts them out (`cutout.py`) and writes `public/flora/<name>.webp` (1024px) and `-640w.webp`.
+- One look for all six: focus-stacked studio macro, dew droplets, soft backlight, bloom filling about 80% of the frame, short stem that ends inside the picture. Keep it when replacing one.
+- On the service hero the flower grows and turns slightly with the scroll (CSS `view-timeline`, ≥1024px with motion allowed); elsewhere it stands still. No 3D model is loaded. The earlier Blender models stay archived in `brand/flora` and `scripts/flora`.
 
 ### 3.4 Dark-mode logo inversion
 
@@ -225,7 +226,7 @@ Verified patterns already in the codebase — reuse them, don't reinvent:
 
 **Don't**
 - No glassmorphism beyond the one place it already exists in source (`orbit-card` light-mode `backdrop-filter: blur(20px) saturate(180%)` in `src/index.css`) — don't add new blur/glass treatments elsewhere.
-- No WebGL/canvas backgrounds — the only WebGL is `FluteCanvas`, `Logo3D` and the service `FlowerStage`, both lazy-loaded, on-demand, with static fallbacks.
+- No WebGL/canvas backgrounds — the only WebGL is `FluteCanvas` and `Logo3D`, both lazy-loaded, on-demand, with static fallbacks.
 - No rainbow/multi-accent treatments outside a service-detail page's single `--svc-accent` override.
 - No uppercase section titles as authored copy (uppercase is a display-only CSS transform on eyebrows/labels, never the `SectionHeading` title).
 - No borrowed brand logos — a tech without its own mark in `techLogos.tsx` renders as text, never a look-alike icon.

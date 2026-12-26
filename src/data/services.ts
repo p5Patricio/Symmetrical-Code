@@ -595,8 +595,8 @@ export const servicesData: ServiceDetail[] = [
     shortDescEn: 'Architecture, security, reporting, AI development and deployment, and automation on Amazon Web Services, built with infrastructure as code and cost-aware design.',
     longDescEs: 'En AWS puedes centralizar gran parte de tu operación técnica sin cargar con servidores físicos ni arquitecturas improvisadas. Te ayudamos a decidir qué conviene mover a la nube y hasta dónde llevarlo: desde migrar sistemas existentes y blindar accesos hasta montar tableros analíticos, flujos automáticos sin servidor o soluciones de inteligencia artificial listas para producción, siempre en tu propia cuenta de AWS.',
     longDescEn: 'On AWS you can centralize much of your technical operation without managing physical servers or improvised setups. We help you decide what makes sense to move to the cloud and how far to take it: from migrating existing workloads and hardening access to building analytics dashboards, serverless automation workflows, or production AI deployments — always inside your own AWS account.',
-    accentColor: '#ee5f98',
-    accentColorLight: '#c2185b',
+    accentColor: '#55aaff',
+    accentColorLight: '#0b5fb0',
     glowColor: 'rgba(249, 115, 22, 0.25)',
     practicalSolutions: [
       {
