@@ -69,7 +69,11 @@ describe('hosting rules', () => {
   it('sends English browsers from the home page to /en, unless they come from inside the site', () => {
     const rule = vercel.redirects.find(({ source }) => source === '/')!;
     const language = new RegExp(`^${rule.has![0].value}$`);
-    const inside = new RegExp(`^${rule.missing![0].value}$`);
+    // Either signal keeps the visitor here: some browsers hide the referrer, old ones lack the other.
+    const [fetchSite, referer] = rule.missing!;
+    const inside = new RegExp(`^${referer.value}$`);
+    expect(fetchSite).toEqual({ type: 'header', key: 'sec-fetch-site', value: 'same-origin' });
+    expect(referer.key).toBe('referer');
     expect(rule).toMatchObject({ destination: '/en', permanent: false });
     expect(language.test('en-US,en;q=0.9,es;q=0.8')).toBe(true);
     expect(language.test('es-MX,es;q=0.9,en;q=0.8')).toBe(false);

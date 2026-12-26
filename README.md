@@ -7,6 +7,8 @@ Sitio web oficial de **Symmetrical Code**, un Software Studio en etapa inicial. 
 > **Package manager obligatorio:** `pnpm`  
 > **No usar:** `npm install`, `npm run`, `package-lock.json` ni `yarn.lock` en este frontend.
 
+El sitio está hecho con [Astro](https://astro.build): cada página es HTML estático y solo carga el JavaScript que usa.
+
 ## Quick path para colaboradores
 
 ```bash
@@ -35,17 +37,16 @@ La app local normalmente abre en:
 http://localhost:5173
 ```
 
-Si ese puerto está ocupado, Vite usará el siguiente disponible y lo mostrará en la terminal.
+Si ese puerto está ocupado, Astro usará el siguiente disponible y lo mostrará en la terminal.
 
 ## Sistema de marca actual
 
 | Área | Decisión actual |
 | --- | --- |
-| Concepto | Simetría, geometría precisa, un solo color de acento (`--brand-blue`). Diseño moderno y minimal — sin glassmorphism, sin efectos WebGL. |
-| Tokens de color | Custom properties en `src/index.css` (`--bg`, `--surface`, `--text`, `--muted`, `--brand-blue`, `--brand-cyan`, etc.), con overrides para tema claro bajo `html.light`. |
-| Tipografía | Dos familias autoalojadas vía `@fontsource-variable`: **Syne** (`font-syne`, solo H1/H2 de sección) y **Geist** (`font-sans`, cuerpo/labels) + **Geist Mono** (`font-mono`, eyebrows/números). |
-| Encabezados de sección | `src/components/ui/SectionHeading.tsx` centraliza el estilo estándar de H2/H3 (eyebrow + título + descripción opcional). |
-| Botones | Familia única `src/components/ui/Button.tsx` ("symmetric cut": dos esquinas cortadas a 45°), variantes `primary` / `secondary` / `link` / `icon`. |
+| Concepto | Simetría: las composiciones se ven igual giradas 180°. Vidrio estriado que se mueve con el scroll. |
+| Tokens de color | Custom properties en `src/index.css`, con overrides para tema claro bajo `html.light`. |
+| Tipografía | Autoalojada vía `@fontsource-variable`: **Mona Sans** (títulos y cuerpo), **Syne** (nombre de la marca y páginas legales) y **Geist Mono** (detalles). |
+| Botones | Familia única `src/components/ui/Button.astro` (dos esquinas cortadas a 45°), variantes `primary` / `secondary` / `link` / `icon`. |
 | Package manager | El frontend usa exclusivamente PNPM. |
 | Idiomas | Todo texto visible debe existir en español e inglés dentro de `src/i18n/locales/`. |
 
@@ -55,20 +56,26 @@ La landing está pensada como una página pública para explicar qué ofrece Sym
 
 | Sección | Propósito | Archivo principal |
 | --- | --- | --- |
-| Inicio | Presenta el slogan, propuesta de valor y animación visual. | `src/components/sections/HeroSection.tsx` |
-| Servicios | Explica las soluciones digitales ofrecidas. | `src/components/sections/ServicesSection.tsx` |
-| Proyectos | Muestra la galería y casos disponibles. | `src/pages/ProjectsPage.tsx` |
-| Equipo / Estudio | Comunica pilares de trabajo del estudio. | `src/components/sections/TeamSection.tsx` |
-| Footer | Contacto, redes y modales legales. | `src/components/layout/Footer.tsx` |
-| WhatsApp | Botón flotante de contacto directo. | `src/components/chat/ChatWidget.tsx` |
+| Inicio | Presenta el estudio y forma el logo con el scroll. | `src/components/sections/HeroSection.astro` |
+| Servicios | Los seis servicios, cada uno con su color y su flor. | `src/components/sections/ServicesSection.astro` |
+| Proyectos | Proyectos destacados. | `src/components/sections/ProjectsSection.astro` |
+| Proceso | Las cuatro fases de trabajo. | `src/components/sections/ProjectWorkflow.astro` |
+| Equipo | Quiénes construyen el software. | `src/components/sections/TeamSection.astro` |
+| Contacto | Cierre con WhatsApp y correo. | `src/components/sections/ClosingSection.astro` |
 
 ### Navegación
 
-- `/` muestra la landing completa.
-- `/proyectos` muestra la galería de proyectos en página completa.
-- `/servicios/:slug` muestra el detalle de un servicio (`src/pages/ServiceDetailPage.tsx`).
-- `/privacidad` y `/terminos` muestran el aviso de privacidad y los términos de uso (`src/pages/LegalPage.tsx`).
-- El botón flotante de WhatsApp queda visible sobre la página para contacto rápido.
+El español vive en la raíz y el inglés en `/en`. Todas las rutas están en `src/i18n/routes.ts`.
+
+| Página | Español | Inglés |
+| --- | --- | --- |
+| Inicio | `/` | `/en` |
+| Proyectos | `/proyectos` | `/en/projects` |
+| Servicio | `/servicios/:slug` | `/en/services/:slug` |
+| Privacidad | `/privacidad` | `/en/privacy` |
+| Términos | `/terminos` | `/en/terms` |
+
+Cualquier otra dirección muestra la página 404.
 
 ## Reglas de contenido
 
@@ -99,15 +106,15 @@ Para mantener la comunicación coherente con la etapa actual del estudio:
 
 ```txt
 src/
-├── components/
-│   ├── chat/                  # WhatsApp flotante
-│   ├── layout/                # Navbar, GalleryNavbar, Footer
-│   └── sections/              # Secciones de la landing
-├── i18n/
-│   ├── index.ts               # Configuración i18n
-│   └── locales/               # Textos ES/EN
-├── pages/                     # Rutas principales
-└── test/                      # Setup y pruebas Vitest
+├── pages/         # Una ruta por archivo (inglés en pages/en)
+├── views/         # Contenido de cada página, compartido por los dos idiomas
+├── layouts/       # <head>, menú, footer y chat
+├── components/    # HTML y CSS de cada pieza (.astro)
+├── scripts/       # Comportamiento en el navegador (TypeScript)
+├── lib/           # Motor del vidrio y logo 3D
+├── data/          # Proyectos, servicios, SEO, contacto
+├── i18n/          # Rutas y textos ES/EN
+└── test/          # Pruebas Vitest
 ```
 
 ## Scripts disponibles
@@ -117,7 +124,7 @@ src/
 | `pnpm dev` | Levanta el servidor local de desarrollo. |
 | `pnpm lint` | Revisa reglas de ESLint. |
 | `pnpm test -- --run` | Ejecuta pruebas una sola vez. |
-| `pnpm build` | Compila TypeScript y genera build de producción. |
+| `pnpm build` | Revisa tipos y genera el sitio estático en `dist/`. |
 | `pnpm preview` | Sirve el build generado localmente. |
 
 ## Checklist antes de entregar

@@ -28,7 +28,6 @@ const { title, description } = page ? seoOf(page, lang) : { title: Astro.props.t
 const urlOf = (path: string) => new URL(path, Astro.site).href;
 const url = page && urlOf(pathOf(page, lang));
 const image = urlOf('/og-image.jpg');
-const speculation = { prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] };
 ---
 
 <!doctype html>
@@ -84,7 +83,7 @@ const speculation = { prefetch: [{ where: { href_matches: '/*' }, eagerness: 'mo
     <meta name="twitter:image:alt" content="Symmetrical Code" />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-    <script is:inline type="speculationrules" set:html={JSON.stringify(speculation)} />
+    <script is:inline type="speculationrules" set:html={inlineScripts.prefetch} />
   </head>
   <body>
     <div class="page relative z-10 min-h-screen bg-transparent">
