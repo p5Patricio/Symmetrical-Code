@@ -7,8 +7,7 @@ import IconMenu from '~icons/lucide/menu';
 import IconX from '~icons/lucide/x';
 import { useTheme } from '../../context/ThemeContext';
 import Button from '../ui/Button';
-
-const whatsappUrl = 'https://wa.me/524737374224';
+import { WHATSAPP_URL } from '../../data/contact';
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
@@ -26,9 +25,9 @@ export default function Navbar() {
       setScrolled(window.scrollY > 8);
 
       if (isHome) {
-        const sections = ['footer', 'team', 'projects', 'services', 'home'];
+        const sections = ['contact', 'team', 'process', 'projects', 'services', 'home'];
         for (const id of sections) {
-          const el = document.getElementById(id) || (id === 'footer' ? document.querySelector('footer') : null);
+          const el = document.getElementById(id);
           if (el && window.scrollY >= el.offsetTop - 180) {
             setActiveSection(id);
             return;
@@ -103,8 +102,8 @@ export default function Navbar() {
     const scrollTarget = () => {
       if (id === 'home') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (id === 'footer') {
-        const el = document.getElementById('footer') || document.querySelector('footer');
+      } else if (id === 'contact') {
+        const el = document.getElementById('contact') || document.querySelector('footer');
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
         } else {
@@ -141,24 +140,24 @@ export default function Navbar() {
     { key: 'nav.services', id: 'services' },
     { key: 'nav.projects', id: 'projects' },
     { key: 'nav.team', id: 'team' },
-    { key: 'nav.contact', id: 'footer' },
+    { key: 'nav.contact', id: 'contact' },
   ];
 
   return (
     <>
       {/* ─── Clean top bar — flat surface, hairline border after scroll ─── */}
-      <header
-        className={`fixed top-0 left-0 w-full z-50 h-16 flex items-center transition-[border-color] duration-300 bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] backdrop-blur-[8px] border-b ${
-          scrolled ? 'border-line' : 'border-transparent'
+      <header data-bar
+        className={`fixed top-0 left-0 w-full z-50 h-16 flex items-center transition-colors duration-300 border-b ${
+          scrolled ? 'bg-ink border-line' : 'bg-transparent border-transparent'
         }`}
       >
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div className="w-full px-[var(--gutter)] flex items-center justify-between gap-4">
           {/* Logo (left) */}
           <button
             onClick={handleLogoClick}
             className="flex items-center gap-2.5 shrink-0 cursor-pointer bg-transparent border-0 p-0"
           >
-            <img src="/favicon.svg" alt="Symmetrical Code" className="h-7 w-auto" />
+            <img src="/logo-mark-3d.webp" alt="Symmetrical Code" className="h-7 w-auto" />
             <span className="hidden sm:inline font-syne font-bold text-sm tracking-tight text-text">
               Symmetrical<span className="text-accent-blue">Code</span>
             </span>
@@ -174,7 +173,7 @@ export default function Navbar() {
                   onClick={() => handleNavClick(link.id)}
                   aria-current={isActive ? 'page' : undefined}
                   className={`relative font-sans text-sm py-2 transition-colors duration-200 cursor-pointer ${
-                    isActive ? 'text-text' : 'text-muted hover:text-text'
+                    isActive || !scrolled ? 'text-text' : 'text-muted hover:text-text'
                   }`}
                 >
                   {t(link.key)}
@@ -194,7 +193,7 @@ export default function Navbar() {
             <Button
               variant="icon"
               size="sm"
-              onClick={toggleTheme}
+              onClick={(e) => toggleTheme(e.currentTarget)}
               aria-label={theme === 'dark' ? t('nav.theme_to_light') : t('nav.theme_to_dark')}
               title={theme === 'dark' ? t('nav.theme_to_light') : t('nav.theme_to_dark')}
             >
@@ -212,7 +211,7 @@ export default function Navbar() {
             </Button>
 
             <div className="hidden lg:block">
-              <Button variant="primary" size="sm" href={whatsappUrl} external>
+              <Button variant="primary" size="sm" href={WHATSAPP_URL} external>
                 {t('hero.cta_primary')}
               </Button>
             </div>
@@ -266,7 +265,7 @@ export default function Navbar() {
           })}
 
           <div className="mt-6">
-            <Button variant="primary" size="md" href={whatsappUrl} external onClick={() => setMenuOpen(false)}>
+            <Button variant="primary" size="md" href={WHATSAPP_URL} external onClick={() => setMenuOpen(false)}>
               {t('hero.cta_primary')}
             </Button>
           </div>

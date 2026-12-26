@@ -5,8 +5,8 @@ This document lets a designer or developer recreate the brand and UI exactly as 
 ## Quick path
 
 1. Colors, fonts, and spacing are CSS custom properties in `src/index.css`, switched by `html.dark` / `html.light` (toggled in `src/context/ThemeContext.tsx`).
-2. Shape language is one idea, two components: `Button.tsx`/`.css` and `CutCard.tsx`/`.css` — both cut the top-left and bottom-right corner at 45°.
-3. Section titles always go through `SectionHeading.tsx` (Syne 800). Everything else is Geist.
+2. Shape language is one idea, one component: `Button.tsx`/`.css` — it cuts the top-left and bottom-right corner at 45°.
+3. Section titles use the `.lp-title` class (Mona Sans, wide). The rebuilt pages are described at the end of this file; where an earlier section disagrees with that one, the end of the file wins.
 4. New external assets (icons, fonts, images, scripts) must be self-hostable under the CSP in `vercel.json` — see §9.
 
 ---
@@ -19,10 +19,10 @@ This document lets a designer or developer recreate the brand and UI exactly as 
 
 ## 2. Logo usage
 
-Source: `public/logo.webp`, `public/favicon.svg`, `public/apple-touch-icon.png`, `public/android-chrome-*.png`, `public/og-image.jpg`.
+Source: `brand/logo-mark.svg` (master), `brand/symmetrical-code-logo.glb` (3D model), `public/logo-mark-3d.webp`, `public/logo.webp`, `public/favicon.ico`, `public/favicon-*.png`, `public/apple-touch-icon.png`, `public/android-chrome-*.png`, `public/og-image.jpg`.
 
-- **Mark**: the favicon SVG (`/favicon.svg`) is the mark used everywhere in the UI — Navbar (`Navbar.tsx`), Footer, HeroSection. It is never re-colored or re-drawn inline; it's always `<img>`.
-- **Wordmark**: `Symmetrical` + `Code` set in Syne, weight 700–800, tracking tight (`tracking-tight` / `-0.02em`). The second word ("Code") is always colored `--accent-blue` / `var(--brand-blue)`, the first stays `--text`. Seen in `Navbar.tsx` and `Footer.tsx`:
+- **Mark**: the 3D mark is built from `brand/logo-mark.svg` in `src/lib/logo3d/scene.ts` (each face extruded, the SVG mapped on the front). The hero shows it live with `Logo3D.tsx` (three.js, lazy-loaded, tilts toward the mouse, no idle loop, static under reduced motion or without WebGL). Everywhere else (Navbar, Footer, device mockups, favicons) uses the static render `/logo-mark-3d.webp` as an `<img>`. After changing the SVG or the model, regenerate every render and the `.glb` with `node scripts/render-logo.mjs` (needs puppeteer's Chrome; set `PUPPETEER_EXECUTABLE_PATH` to reuse an installed one). Never re-color or re-draw it inline.
+- **Wordmark**: `Symmetrical` + `Code` set in Syne, weight 700–800, tracking tight (`tracking-tight` / `-0.02em`). The second word ("Code") is always colored with `text-accent-blue` (`--brand-blue-text`), the first stays `--text`. Seen in `Navbar.tsx` and `Footer.tsx`:
   ```tsx
   <span className="font-syne font-bold ... text-text">
     Symmetrical<span className="text-accent-blue">Code</span>
@@ -42,14 +42,15 @@ All color is token-driven via CSS custom properties in `src/index.css`, switched
 | Token | Dark (`:root`, `html.dark`) | Light (`html.light`) | Role |
 |---|---|---|---|
 | `--bg` | `#05070b` | `#f5f7fa` | Page background |
-| `--surface` | `#0a0e16` | `#ffffff` | Card/panel background (`CutCard` uses this) |
+| `--surface` | `#0a0e16` | `#ffffff` | Card/panel background  |
 | `--raised` | `#121a28` | `#e9eef5` | Elevated surface |
 | `--line` | `rgba(214,226,245,.09)` | `rgba(10,22,46,.1)` | Hairline dividers |
 | `--line-2` | `rgba(214,226,245,.19)` | `rgba(10,22,46,.2)` | Stronger hairline / default ring |
 | `--text` | `#e6ecf5` | `#0a0f1a` | Primary text |
 | `--muted` | `#8c97aa` | `#566175` | Secondary text |
-| `--subtle` | `#5e687b` | `#8a93a4` | Tertiary text (meta lines) |
-| `--brand-blue` | `#005cfd` | `#0052e6` | Primary accent |
+| `--subtle` | `#7c879c` | `#5f687a` | Tertiary text (meta lines) — both ≥ 4.5:1 on `--bg` |
+| `--brand-blue` | `#005cfd` | `#0052e6` | Primary accent: fills, borders, large display text |
+| `--brand-blue-text` | `#3b82ff` | `#0052e6` | Brand blue for text. `text-accent-blue` maps here (5.6:1 on dark `--bg`); `#005cfd` is only 3.8:1 |
 | `--brand-blue-hover` | `#1f70ff` | `#0046c8` | Primary hover |
 | `--brand-cyan` | `#02e0fb` | `#0089b8` | Secondary accent (focus ring, links) |
 | `--brand-deep` | `#003aae` | `#003aae` | Primary active/pressed |
@@ -83,9 +84,13 @@ const rootStyle = { '--svc-accent': svcAccent, ... };
 | `diseno-ui-ux` | `#f43f5e` | `#be123c` | `rgba(244,63,94,.25)` |
 | `automatizacion-analitica` | `#f97316` | `#c2410c` | `rgba(249,115,22,.25)` |
 
-`--svc-accent` drives the eyebrow color, deliverable check icons, breadcrumb current-item text, and `CutCard`'s hover ring/corner accent on that page only — the rest of the site stays on `--brand-blue`. `ServiceDetailPage.tsx` also derives `--svc-glow-tint`/`--svc-glow-2-tint` by mixing the accent into the ambient `--glow`/`--glow-2` for a tinted hero backdrop.
+On service pages `--accent` is the vivid tone (with black text on it, in both themes) and `--accent-ink` the tone for small marks on the page. See `ServiceDetailPage.css`.
 
 `services.ts` is the single source for these colors: the landing service cards and the service pages both read `accentColor`/`accentColorLight`, so a change there updates both.
+
+**Service flowers.** Each service is identified by a real-life flower, not by a color (`src/data/flowers.ts`): lily (enterprise software), Phalaenopsis orchid (AI), sunflower (web & mobile), rose (cybersecurity), cherry blossom (UI/UX), lotus (AWS cloud). The accents above are sampled from each flower's palette (anthers, petals) and kept at ≥ 4.5:1 on both themes.
+- Models are procedural Blender scenes in `scripts/flora` (`species/<name>.py` on the shared `flora.py` toolkit). `blender -b --factory-startup --python-exit-code 1 -P scripts/flora/build.py -- <name>` writes `public/flora/<name>.glb` (with a "Bud" morph target) and a Cycles still; `node scripts/flora/stills.mjs` converts the stills to `public/flora/<name>{,-640w}.webp`.
+- Service pages mount `FlowerStage` inside the pinned hero: on ≥1024px with motion allowed it lazy-loads three.js and the model when idle, and the scroll opens the bud. It renders only while the scroll moves it and ignores the cursor. Smaller screens and reduced motion get the static still.
 
 ### 3.4 Dark-mode logo inversion
 
@@ -164,22 +169,6 @@ Sizes: `sm` (36px), `md` (44px, default), `lg` (52px) — height, cut, and paddi
 
 Focus state: `:focus-visible` sets `--ring: var(--focus)` and doubles `--bw` to 2px — no `outline`, the ring *is* the focus indicator.
 
-### 7.2 CutCard (`src/components/ui/CutCard.tsx` + `.css`)
-
-Polymorphic (`as="div"|"article"|...`) cut-corner card. `--cc-accent` defaults to `--brand-blue`, overridable via `accentColor` prop (service pages pass `--svc-accent`). On hover/`:focus-within`: ring becomes the accent color, lifts 2px (`translateY(-2px)`), and the two corner gradients (`.cc-card__corner`) go from 40% to full opacity.
-
-```tsx
-<CutCard as="article" accentColor={svcAccent}>{...}</CutCard>
-```
-
-### 7.3 SectionHeading (`src/components/ui/SectionHeading.tsx` + `.css`)
-
-Canonical `eyebrow` (mono, uppercase, `--muted` or an `eyebrowColor` override) + `title` (Syne 800, see §4) + optional `description` (capped `max-w-[60ch]`). `align` is `left` (default) or `center`; `size` is `lg` (default, inner pages) or `xl` (home sections).
-
-### 7.4 SymmetryBackdrop (`src/components/ui/SymmetryBackdrop.tsx` + `.css`)
-
-CSS-only hero backdrop: a 48px grid (`--grid`, radial-masked) plus two radial glows (`--glow`, `--glow-2`). Explicitly replaces a former WebGL/Aurora canvas — **no JS, no continuous animation**, `aria-hidden`. Requires a `position: relative` parent.
-
 ### 7.5 Navbar (`src/components/layout/Navbar.tsx`)
 
 Fixed, 64px tall, `bg-[color-mix(in_srgb,var(--bg)_88%,transparent)]` with `backdrop-blur-[8px]`; bottom border appears only after 8px of scroll (`border-line` vs `border-transparent`). Desktop nav links (`lg:flex`, i.e. ≥1024px) vs. a full-screen mobile sheet below that breakpoint, with scroll-lock, Escape-to-close, and focus trap-in/return-on-close. Active section is tracked by scroll position on the home route only.
@@ -231,12 +220,12 @@ Verified patterns already in the codebase — reuse them, don't reinvent:
 - One `primary` button per view; everything else `secondary`/`link`.
 - Hairline (`border-line`) section separators.
 - Syne 800 for section-level titles only; Geist for everything else; Geist Mono for labels/eyebrows.
-- Cut-corner shape only on `Button` and `CutCard`.
+- Cut-corner shape only on `Button`.
 - Self-host new assets/icons to satisfy the CSP (see below).
 
 **Don't**
 - No glassmorphism beyond the one place it already exists in source (`orbit-card` light-mode `backdrop-filter: blur(20px) saturate(180%)` in `src/index.css`) — don't add new blur/glass treatments elsewhere.
-- No WebGL/canvas backgrounds — `SymmetryBackdrop` deliberately replaced one.
+- No WebGL/canvas backgrounds — the only WebGL is `FluteCanvas`, `Logo3D` and the service `FlowerStage`, both lazy-loaded, on-demand, with static fallbacks.
 - No rainbow/multi-accent treatments outside a service-detail page's single `--svc-accent` override.
 - No uppercase section titles as authored copy (uppercase is a display-only CSS transform on eyebrows/labels, never the `SectionHeading` title).
 - No borrowed brand logos — a tech without its own mark in `techLogos.tsx` renders as text, never a look-alike icon.
@@ -251,8 +240,6 @@ Verified patterns already in the codebase — reuse them, don't reinvent:
 | Theme state (dark/light, persistence) | `src/context/ThemeContext.tsx` |
 | Font loading | `src/main.tsx` |
 | Button | `src/components/ui/Button.tsx`, `Button.css` |
-| Card | `src/components/ui/CutCard.tsx`, `CutCard.css` |
-| Section heading | `src/components/ui/SectionHeading.tsx`, `SectionHeading.css` |
 | Hero backdrop | `src/components/ui/SymmetryBackdrop.tsx`, `SymmetryBackdrop.css` |
 | Navbar | `src/components/layout/Navbar.tsx` |
 | Scroll reset | `src/components/layout/ScrollToTop.tsx` |
@@ -267,10 +254,45 @@ Verified patterns already in the codebase — reuse them, don't reinvent:
 | i18n copy (ES/EN) | `src/i18n/locales/es.json`, `en.json` |
 | Security headers / CSP | `vercel.json` |
 | Meta/OG/JSON-LD | `index.html` |
-| Static brand assets | `public/logo.webp`, `favicon.svg`, `favicon-*.png`, `apple-touch-icon.png`, `android-chrome-*.png`, `og-image.jpg` |
+| Static brand assets | `brand/logo-mark.svg`, `brand/symmetrical-code-logo.glb`, `public/logo-mark-3d.webp`, `public/logo.webp`, `favicon.ico`, `favicon-*.png`, `apple-touch-icon.png`, `android-chrome-*.png`, `og-image.jpg` |
 
 ---
 
 ### A note on new external assets and the CSP
 
 `vercel.json`'s `Content-Security-Policy` is strict: `script-src 'self' https://va.vercel-scripts.com`, `style-src 'self' 'unsafe-inline'`, `img-src 'self' data: blob:`, `font-src 'self' data:`, `connect-src 'self' https://va.vercel-scripts.com`. Any new external font, script, image host, or analytics/API call **must** either be self-hosted (bundled the way icons and fonts already are) or explicitly added to the matching `*-src` directive in `vercel.json` — otherwise the browser will silently block it in production.
+
+## Landing (reconstrucción C2, dic-2026)
+
+Esta sección manda sobre lo anterior para la ruta `/`.
+
+- **Regla:** simetría de rotación de 180°, la misma del logo. El vidrio del hero y del cierre, el titular y el proceso la siguen.
+- **Color:** oscuro = negro, azul, cian y blanco. Claro = blanco, cian, azul y negro. Los tokens están en `src/index.css`; `--cyan-pure` es solo decorativo.
+- **Tipografía:** Mona Sans variable (peso y ancho) para títulos y texto. Syne queda solo en el nombre de marca.
+- **Rendimiento del vidrio:** la luz se calcula una vez por cuadro en una textura chica (`LIGHT_FRAGMENT`) y el vidrio solo la refracta. El lienzo no es opaco a propósito, para que el navegador siempre repinte el fondo. Medir siempre con la gráfica integrada, no solo con la dedicada. Los cuadros por segundo no bastan: si el vidrio cuesta más que un cuadro, el trabajo se acumula sin que `requestAnimationFrame` lo note y la página se congela al primer scroll. Medir también cuánto tarda `readPixels` después de unos segundos en reposo (hoy, entre 1 y 5 ms).
+- **Vidrio:** `FluteCanvas` dibuja solo cuando está en pantalla y muestra un cuadro fijo con `prefers-reduced-motion`. `channelProfile` debe conservar la simetría (hay prueba).
+- **Movimiento del vidrio:** en reposo las columnas no se mueven, solo fluye la luz. Suben y bajan únicamente con el scroll, a través de `createFollower` (`src/lib/flute/follow.ts`), y sus bordes se dibujan con precisión menor a un píxel. No animarlas con el tiempo ni redondear sus bordes a píxeles enteros: eso produce saltos.
+- **Bordes entre secciones:** el vidrio nunca termina en un corte recto. Acaba en escalones (`releaseBorders` y los perfiles) y el resplandor se apaga con `frame.fade`. El halo del logo termina en cero antes del borde del lienzo.
+- **Cursor:** el vidrio y el logo del hero son solo diseño; no reaccionan al cursor.
+- **Logo y nombre del hero:** `HeroLockup` apila SYMMETRICAL, el logo y CODE. El vidrio forma el logo y, al quedar plano, lo reemplaza el SVG de marca (`.hero__mark`). Las letras salen del lado del logo y CODE se abre con el scroll hasta medir lo mismo que SYMMETRICAL. Un solo eje cruza el asta de la T, el vértice del logo y el hueco entre la O y la D.
+- **Letras del nombre:** son trazos generados en `src/data/wordmark.ts`; no se editan a mano. Se regeneran con `python scripts/brand/wordmark.py > src/data/wordmark.ts` (necesita `fonttools` y `brotli`).
+- **Servicios (Escenario):** la sección queda fija mientras se recorren los seis servicios, medio alto de pantalla por cada uno. Los seis nombres están siempre a la vista; el activo se marca con `aria-current`, color de texto y subrayado del color de su flor. El vidrio nunca ocupa las columnas del texto.
+- **Cambio de servicio:** el scroll solo elige el servicio; `createShutter` (`src/lib/flute/shutter.ts`) cierra el vidrio, cambia la flor detrás y lo abre siempre hasta el final. No atar el cierre a la posición del scroll: quedaría cerrado al frenar a mitad de camino. Cerca del siguiente servicio el vidrio apenas se asoma (`LEAN`).
+- **Servicios sin escenario:** con `prefers-reduced-motion`, sin JavaScript o con menos de 500 px de alto se muestra una lista simple con todo visible. La consulta de medios está repetida en `ServicesSection.tsx` (`PINNED`) y en su CSS: cambiarlas juntas. Sin WebGL2 se ven las imágenes de las flores.
+- **Imágenes detrás del vidrio:** `FluteCanvas` recibe `pictures` y el driver las coloca con `frame.pictures` (dos como máximo). Compila una variante aparte del shader, así las demás escenas no pagan nada. El motor se prepara cuando la sección está a 1.5 pantallas y `createFrameQueue` evita entregar más cuadros de los que la gráfica termina.
+- **Proyectos:** `src/data/featuredProjects.ts` usa capturas reales, no banners.
+- **`ProximityText`:** adaptado de React Bits (MIT + Commons Clause); conservar la atribución.
+
+## Proyectos y servicios (dic-2026)
+
+**Proyectos** (`src/pages/ProjectsPage.tsx`, `src/components/projects/`)
+- El hero repite la composición de columnas de la landing, hecha con las portadas de los proyectos (`ProjectWall`, solo CSS).
+- Los proyectos con `cover` (captura real) van en la cuadrícula 7 + 5 / 5 + 7. Los que solo tienen ilustración van en "Más proyectos", y la página lo dice.
+- `StripImage` arma cada captura en tiras la primera vez que entra en pantalla. `ProjectViewer` es un `<dialog>` nativo: Escape cierra, las flechas cambian de pantalla.
+- `githubUrl` y `demoUrl` solo si el enlace es público y corresponde al proyecto.
+
+**Servicios** (`src/pages/ServiceDetailPage.tsx`, `src/components/service/`)
+- Hero fijo: el vidrio (`bloomProfile`) rodea a la flor y se abre con el scroll. `frame.accent` tiñe las columnas cercanas a la flor; las lejanas siguen azul y cian.
+- El color del servicio aparece en el vidrio, las líneas, el bloque `AccentField` y los signos de las preguntas. Los botones siguen en azul de marca.
+- `ServiceGarden` muestra los otros servicios: cada flor sobre una columna de su color, empezando por el siguiente.
+- Las líneas y los escalones se dibujan con `animation-timeline: view()`; sin soporte se ven completos.

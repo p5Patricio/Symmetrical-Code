@@ -34,10 +34,16 @@ export default {
           deep: 'var(--brand-deep)',
         },
       },
+      // text-accent-blue uses the AA-contrast text token; bg-/border-accent-blue keep the brand blue.
+      textColor: {
+        accent: {
+          blue: 'var(--brand-blue-text)',
+        },
+      },
       fontFamily: {
         syne: ['Syne Variable', 'Syne', 'Geist Variable', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['Syne Variable', 'Syne', 'Geist Variable', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        sans: ['Geist Variable', 'Geist', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        display: ['Mona Sans Variable', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['Mona Sans Variable', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         mono: ['Geist Mono Variable', 'Geist Mono', 'ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
       },
       keyframes: {

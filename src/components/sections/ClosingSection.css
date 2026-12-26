@@ -1,0 +1,65 @@
+.end {
+  --in: 1;
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  margin-top: clamp(130px, 22svh, 260px);
+  overflow: hidden;
+}
+
+.end__title {
+  font: 400 clamp(44px, min(5.5vw, 11svh), 112px) / 0.98 var(--ff-display);
+  font-stretch: 116%;
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+
+.end__half {
+  position: absolute;
+  display: block;
+  max-width: 6.8em;
+  text-wrap: balance;
+  opacity: var(--in);
+}
+
+.end__half--in {
+  top: clamp(92px, 12.5svh, 140px);
+  right: var(--gutter);
+  text-align: right;
+}
+
+.end__half--out {
+  left: var(--gutter);
+  bottom: clamp(220px, 28svh, 270px);
+}
+
+.end__actions {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(64px, 10svh, 104px);
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  font-size: 16px;
+  color: var(--text);
+  opacity: var(--in);
+}
+
+.end__actions a:not(.sc-btn) {
+  display: block;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+@media (max-width: 767px) {
+  .end__title {
+    font-size: clamp(38px, 12vw, 60px);
+  }
+
+  .end__half--in {
+    top: 72px;
+  }
+  .end__half--out {
+    bottom: 232px;
+  }
+}

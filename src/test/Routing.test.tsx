@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import ProjectsPage from '../pages/ProjectsPage';
 
@@ -20,7 +21,7 @@ vi.mock('react-i18next', () => ({
 vi.mock('../data/projects', () => ({
   projects: [
     { 
-      id: '1', titleEs: 'Test Proj', descriptionEs: 'Desc', 
+      title: 'Test Proj', titleEs: 'Test Proj', summaryEs: 'Desc', descriptionEs: 'Desc', category: 'web',
       tags: ['React'], ogImageUrl: '', galleryImages: [] 
     }
   ],
@@ -32,13 +33,15 @@ vi.mock('../data/projects', () => ({
 describe('Navegación y Enrutamiento', () => {
   it('debe renderizar la ProjectsPage en la ruta /proyectos', () => {
     render(
-      <MemoryRouter initialEntries={['/proyectos']}>
-        <Routes>
-          <Route path="/proyectos" element={<ProjectsPage isFullPage={true} />} />
-        </Routes>
-      </MemoryRouter>
+      <HelmetProvider>
+        <MemoryRouter initialEntries={['/proyectos']}>
+          <Routes>
+            <Route path="/proyectos" element={<ProjectsPage />} />
+          </Routes>
+        </MemoryRouter>
+      </HelmetProvider>
     );
     // Verificamos que aparezca el título de la galería
-    expect(screen.getByText('projects.gallery_title')).toBeInTheDocument();
+    expect(screen.getByText('projects.page_line_in')).toBeInTheDocument();
   });
 });

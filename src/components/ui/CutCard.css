@@ -66,6 +66,18 @@
   transform: translateY(-2px);
 }
 
+/* Static variant: same cut and ring, no lift or accent ring on hover/focus. */
+.cc-card--static:hover,
+.cc-card--static:focus-within {
+  --cc-ring: var(--line-2);
+  transform: none;
+}
+
+.cc-card--static:hover .cc-card__corner,
+.cc-card--static:focus-within .cc-card__corner {
+  opacity: 0.4;
+}
+
 /* Small refined detail: a thin accent-colored diagonal stroke riding the cut
    edge, ~40% opacity at rest, full strength on hover/focus. */
 .cc-card__corner {

@@ -2,6 +2,8 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <!-- Sets the stored theme before first paint (no flash). Its hash is allowed in the CSP (vercel.json); update both together. -->
+    <script>try{var t=localStorage.getItem('sc-theme')==='light'?'light':'dark',r=document.documentElement;r.classList.add(t);r.setAttribute('data-theme',t)}catch(e){document.documentElement.classList.add('dark')}</script>
     <meta name="google-site-verification" content="AfP4JqvqnFu3QM1rdYC7LZzCGo9RDrYExVA7mJaqQRI" />
     <meta name="msvalidate.01" content="8961588B657CEC3689129FF8909767BF" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,6 +16,7 @@
     <link rel="canonical" href="https://www.symmetricalcode.com/" />
 
     <!-- Favicons & Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -122,8 +125,8 @@
                 "@type": "Offer",
                 "itemOffered": {
                   "@type": "Service",
-                  "name": "Automatización & Analítica",
-                  "url": "https://www.symmetricalcode.com/servicios/automatizacion-analitica"
+                  "name": "Implementaciones en la nube de AWS",
+                  "url": "https://www.symmetricalcode.com/servicios/nube-aws"
                 }
               }
             ]

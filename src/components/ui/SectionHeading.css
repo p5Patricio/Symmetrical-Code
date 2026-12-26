@@ -23,8 +23,9 @@
 
 .sh-title {
   font-family: var(--ff-display, 'Syne Variable', 'Syne', 'Geist Variable', ui-sans-serif, system-ui, sans-serif);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 450;
+  font-stretch: 114%;
+  letter-spacing: -0.04em;
   line-height: 1.08;
   overflow-wrap: break-word;
 }

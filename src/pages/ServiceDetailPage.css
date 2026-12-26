@@ -1,0 +1,472 @@
+/* Each service keeps its colour. The vivid tone carries black text in both themes;
+   --accent-ink is the tone that stays legible as a small mark on the page. */
+.sv,
+.garden > li {
+  --accent: var(--a-dark);
+  --accent-ink: var(--a-dark);
+}
+
+html.light .sv {
+  --accent-ink: var(--a-light);
+}
+
+.sv ::selection {
+  background: var(--accent);
+  color: #000;
+}
+
+.sv .lp-link {
+  text-decoration-color: var(--accent-ink);
+}
+
+/* ── Hero ── */
+.sv-hero {
+  position: relative;
+}
+
+.sv-hero__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.sv-hero__text {
+  position: relative;
+  margin-top: max(-100svh, -100vh);
+  padding-inline: var(--gutter);
+  pointer-events: none;
+}
+
+.sv-hero__text a {
+  pointer-events: auto;
+}
+
+.sv-hero__intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+  height: 100svh;
+  min-height: 600px;
+  max-width: 46vw;
+  padding-top: 64px;
+}
+
+.sv-hero__title {
+  font: 400 clamp(40px, min(4.9vw, 9.4svh), 96px) / 1 var(--ff-display);
+  font-stretch: 116%;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  color: var(--text);
+}
+
+.sv-hero__lead {
+  max-width: 40ch;
+  margin-top: 26px;
+  font-size: clamp(17px, 1.25vw, 20px);
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.sv-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.sv-hero__statement {
+  display: flex;
+  align-items: center;
+  height: 100svh;
+  min-height: 600px;
+  max-width: 41vw;
+  font: 400 clamp(20px, min(1.95vw, 3.6svh), 36px) / 1.38 var(--ff-text);
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.flower-stage,
+.flower-stage__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.flower-stage__still {
+  position: absolute;
+  top: 52%;
+  left: 75%;
+  width: min(44vw, 82svh);
+  height: auto;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.6s ease;
+}
+
+.flower-stage__canvas {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.flower-stage[data-live='true'] .flower-stage__canvas {
+  opacity: 1;
+}
+
+.flower-stage[data-live='true'] .flower-stage__still {
+  opacity: 0;
+}
+
+/* ── Title on one side, content on the other ── */
+.sv-split {
+  display: grid;
+  gap: clamp(32px, 5svh, 56px) clamp(40px, 6vw, 120px);
+  padding: clamp(80px, 13svh, 160px) var(--gutter);
+}
+
+.sv .lp-title {
+  font-size: clamp(38px, 4.9vw, 96px);
+}
+
+.sv-solve__item {
+  position: relative;
+  padding: 26px 0 clamp(36px, 5.5svh, 60px);
+}
+
+.sv-solve__item::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+.sv-solve__item h3 {
+  font: 400 clamp(25px, 2.35vw, 44px) / 1.1 var(--ff-display);
+  font-stretch: 110%;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--text);
+}
+
+.sv-solve__item p {
+  max-width: 60ch;
+  margin-top: 14px;
+  font-size: clamp(17px, 1.2vw, 20px);
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.sv-for li {
+  padding: 20px 0;
+  font-size: clamp(19px, 1.55vw, 27px);
+  line-height: 1.4;
+  color: var(--text);
+  border-top: 1px solid var(--line-2);
+}
+
+/* ── Deliverables on the service's colour ── */
+.field {
+  color: #000;
+}
+
+.field__edge {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  height: clamp(120px, 26svh, 300px);
+}
+
+.field__edge span {
+  height: var(--height);
+  margin-right: -1px;
+  background: var(--accent);
+}
+
+.field__edge--top {
+  align-items: end;
+  margin-bottom: -1px;
+}
+
+.field__edge--top span {
+  transform-origin: bottom;
+}
+
+.field__edge--bottom {
+  align-items: start;
+  margin-top: -1px;
+}
+
+.field__edge--bottom span {
+  transform-origin: top;
+}
+
+.field__body {
+  padding: clamp(24px, 5svh, 64px) var(--gutter);
+  background: var(--accent);
+}
+
+.field .lp-title {
+  color: inherit;
+}
+
+.field__list {
+  display: grid;
+  gap: 0 clamp(32px, 5vw, 100px);
+  margin-top: clamp(32px, 6svh, 72px);
+}
+
+.field__list li {
+  padding: 20px 0 24px;
+  font: 450 clamp(20px, 1.7vw, 31px) / 1.3 var(--ff-display);
+  letter-spacing: -0.02em;
+  border-top: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+}
+
+/* ── Tools ── */
+.sv-stack {
+  padding: 0 var(--gutter) clamp(60px, 9svh, 110px);
+}
+
+.sv-stack ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px clamp(28px, 3.4vw, 64px);
+  margin-top: clamp(32px, 6svh, 64px);
+}
+
+.sv-stack li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font: 400 clamp(21px, 2.1vw, 40px) / 1.2 var(--ff-display);
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.sv-stack svg {
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+}
+
+/* ── Questions ── */
+.sv-faq {
+  border-top: 1px solid var(--line-2);
+}
+
+.sv-faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0;
+  font: 400 clamp(20px, 1.7vw, 31px) / 1.25 var(--ff-display);
+  letter-spacing: -0.025em;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.sv-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.sv-faq summary::after {
+  content: '';
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.2em;
+  background:
+    linear-gradient(var(--accent-ink) 0 0) center / 100% 3px no-repeat,
+    linear-gradient(var(--accent-ink) 0 0) center / 3px 100% no-repeat;
+  transition: transform 0.25s ease;
+}
+
+.sv-faq[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.sv-faq summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.sv-faq p {
+  max-width: 62ch;
+  padding: 0 44px 30px 0;
+  font-size: clamp(17px, 1.2vw, 20px);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* ── Other services ── */
+.sv-others {
+  padding-top: clamp(40px, 8svh, 100px);
+}
+
+.sv-others .lp-title {
+  padding-inline: var(--gutter);
+}
+
+.garden__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px var(--gutter);
+  color: #000;
+  background: var(--accent);
+}
+
+.garden {
+  margin-top: 36px;
+}
+
+.garden__link img {
+  flex: none;
+  width: 84px;
+  height: 84px;
+}
+
+.garden__name {
+  font: 450 clamp(19px, 1.55vw, 28px) / 1.15 var(--ff-display);
+  letter-spacing: -0.025em;
+}
+
+.garden__link:hover .garden__name {
+  text-decoration: underline 2px;
+  text-underline-offset: 0.18em;
+}
+
+.garden__link:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: -7px;
+}
+
+@media (min-width: 768px) {
+  .field__list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .garden {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    margin-top: 0;
+  }
+  .garden__link {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    height: calc(200px + var(--rise) * 24svh);
+    margin-right: -1px;
+    padding: calc(5vw + 22px) clamp(14px, 1.5vw, 28px) 24px;
+    transition: height 0.45s cubic-bezier(0.2, 0.75, 0.15, 1);
+  }
+  .garden__link:hover,
+  .garden__link:focus-visible {
+    height: calc(244px + var(--rise) * 24svh);
+  }
+  .garden > li {
+    padding-top: 15vw;
+  }
+  .garden__link img {
+    position: absolute;
+    bottom: calc(100% - 5vw);
+    left: 0;
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sv-split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .sv-split .lp-title {
+    position: sticky;
+    top: 120px;
+    align-self: start;
+  }
+}
+
+@media (max-width: 1023px) {
+  .sv-hero__stage {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+  .sv-hero__text {
+    margin-top: 0;
+  }
+  .sv-hero__intro {
+    justify-content: flex-start;
+    max-width: 620px;
+    padding-top: 96px;
+  }
+  .sv-hero__title {
+    font-size: clamp(35px, 9.6vw, 64px);
+  }
+  .sv-hero__lead {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+  .sv-hero__actions {
+    margin-top: 20px;
+  }
+  .sv-hero__statement {
+    display: block;
+    height: auto;
+    min-height: 0;
+    max-width: 640px;
+    padding-top: 56px;
+  }
+  .flower-stage__still {
+    top: 76%;
+    left: 50%;
+    width: min(76vw, 44svh);
+  }
+}
+
+/* Drawn by the scroll itself, without scripts. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sv-solve__item::before {
+      animation: sv-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+    .field__edge span {
+      animation: sv-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+}
+
+@keyframes sv-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes sv-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden__link,
+  .sv-faq summary::after,
+  .flower-stage__still,
+  .flower-stage__canvas {
+    transition: none;
+  }
+}

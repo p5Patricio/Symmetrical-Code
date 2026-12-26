@@ -1,16 +1,16 @@
 # Symmetrical Code — Estudio de Desarrollo de Software
 
-> Symmetrical Code es un estudio de desarrollo de software especializado en soluciones digitales a medida con altos estándares de arquitectura limpia, diseño y rendimiento en México.
+> Symmetrical Code es un estudio de desarrollo de software en Guanajuato, México, especializado en soluciones digitales a medida con arquitectura limpia, diseño cuidado y código de tu propiedad.
 
 ## Servicios Principales
-- [Desarrollo Web Moderno](https://www.symmetricalcode.com/servicios/desarrollo-web-moderno): Aplicaciones web de alto impacto construidas con React, TypeScript y arquitecturas modulares.
-- [Desarrollo Móvil](https://www.symmetricalcode.com/servicios/desarrollo-movil): Aplicaciones móviles optimizadas con rendimiento nativo y diseño responsivo.
-- [Sistemas Cloud & Backend](https://www.symmetricalcode.com/servicios/sistemas-cloud-backend): Infraestructura escalable, APIs robustas y arquitecturas serverless.
-- [Integración de Inteligencia Artificial](https://www.symmetricalcode.com/servicios/inteligencia-artificial): Automatización agéntica, integración de modelos de lenguaje (LLMs) y flujos inteligentes.
-- [Diseño UI/UX de Alta Fidelidad](https://www.symmetricalcode.com/servicios/diseno-ui-ux): Sistemas de diseño, maquetación atómica y experiencias de usuario premium.
-- [Consultoría & Auditoría Técnica](https://www.symmetricalcode.com/servicios/consultoria-auditoria): Evaluación arquitectónica, seguridad y optimización de rendimiento.
+- [Software Empresarial y Modernización de Sistemas](https://www.symmetricalcode.com/servicios/software-empresarial): Digitalización de operaciones, ERPs y CRMs a medida, y modernización de sistemas heredados sin perder datos históricos.
+- [Implementación de IA a tu Negocio](https://www.symmetricalcode.com/servicios/inteligencia-artificial): Asistentes inteligentes (RAG), lectura automática de documentos y automatización con IA basada en tus datos reales.
+- [Desarrollo Web, Apps Móviles y Venta en Línea](https://www.symmetricalcode.com/servicios/desarrollo-web-movil): Sitios web rápidos, experiencias y visores 3D interactivos en web, tiendas en línea, plataformas SaaS y aplicaciones móviles iOS y Android.
+- [Seguridad, Infraestructura y Soporte](https://www.symmetricalcode.com/servicios/ciberseguridad): Blindaje de software existente, auditorías de vulnerabilidades, infraestructura en la nube y soporte continuo.
+- [Diseño de Interfaces y Experiencia de Usuario (UI/UX)](https://www.symmetricalcode.com/servicios/diseno-ui-ux): Prototipos navegables en Figma, sistemas de diseño reutilizables e interfaces accesibles pensadas para móvil.
+- [Implementaciones en la nube de AWS](https://www.symmetricalcode.com/servicios/nube-aws): Reportes y tableros (QuickSight, Athena), seguridad (IAM, WAF, GuardDuty), desarrollo y despliegue de IA (Bedrock, SageMaker), automatizaciones (Lambda, Step Functions, EventBridge), infraestructura como código y migraciones con control de costos.
 
 ## Casos de Estudio y Enlaces
-- [Proyectos](https://www.symmetricalcode.com/proyectos): Galería de casos de éxito y soluciones digitales creadas por el equipo.
+- [Proyectos](https://www.symmetricalcode.com/proyectos): Galería de soluciones digitales y sistemas desarrollados por el equipo.
 - [Términos del Servicio](https://www.symmetricalcode.com/terminos): Condiciones de servicio y marcos contractuales.
 - [Aviso de Privacidad](https://www.symmetricalcode.com/privacidad): Política de tratamiento de datos personales y seguridad.

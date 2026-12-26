@@ -13,19 +13,15 @@
     "language_toggle": "Cambiar idioma"
   },
   "hero": {
-    "label": "Estudio de Desarrollo de Software",
     "cta_primary": "Cotizar Proyecto",
-    "cta_secondary": "Explorar servicios",
-    "stat_1_label": "Aterrizamos tu idea antes de construir",
-    "stat_2_label": "Diseño útil + código limpio",
-    "stat_3_label": "Base preparada para crecer",
-    "location": "Guanajuato, México · Remoto",
-    "availability": "Abiertos a nuevos proyectos"
+    "line_in": "Entra una idea.",
+    "line_out": "Sale software.",
+    "lead": "Somos un estudio de Guanajuato. Diseñamos y programamos sistemas, sitios web y apps a la medida de tu negocio.",
+    "cta_projects": "Ver proyectos"
   },
   "services": {
-    "label": "Nuestros Servicios",
-    "title": "Servicios de Desarrollo a Medida",
-    "subtitle": "Del código al despliegue: los servicios que tu negocio necesita para crecer.",
+    "title": "Seis formas de ponerlo a trabajar",
+    "subtitle": "Elige la que se parezca a lo que necesitas. Si no estás seguro, pregúntanos.",
     "items": [
       {
         "slug": "software-empresarial",
@@ -43,12 +39,13 @@
           "Migración de Datos",
           "Control de Roles",
           "Gestión Centralizada"
-        ]
+        ],
+        "short": "Sistemas internos"
       },
       {
         "slug": "inteligencia-artificial",
         "title": "Implementación de IA a tu Negocio",
-        "description": "Asistentes inteligentes 24/7, lectura automática de facturas/documentos y automatización con IA basada en tus datos.",
+        "description": "Asistentes que responden con la información de tu negocio, lectura automática de facturas y documentos, y tareas que dejan de hacerse a mano.",
         "longDescription": "Integramos modelos de lenguaje de última generación y modelos privados entrenados con los manuales, catálogos y políticas de tu empresa. Respuestas precisas basadas en tus documentos, extracción automática de datos de facturas o contratos, y visión por computadora.",
         "highlights": [
           "Atención al cliente 24/7 con tus datos reales (RAG)",
@@ -57,29 +54,33 @@
           "Visión por computadora y control de calidad"
         ],
         "bullets": [
-          "Agentes IA 24/7",
+          "Agentes de IA",
           "Lectura de PDFs/Facturas",
           "Modelos Privados",
           "Respuestas Basadas en tus Documentos"
-        ]
+        ],
+        "short": "Inteligencia artificial"
       },
       {
         "slug": "desarrollo-web-movil",
         "title": "Desarrollo de Páginas Web y Apps Móviles",
-        "description": "Sitios web de carga instantánea que generan ventas, pasarelas de pago y aplicaciones móviles en iOS y Android.",
-        "longDescription": "Construimos experiencias digitales modernas, desde landing pages que convierten visitantes en clientes hasta plataformas web complejas (SaaS) y aplicaciones móviles en iOS y Android con una sola base de código optimizada.",
+        "description": "Sitios web rápidos, experiencias 3D interactivas en web, pasarelas de pago y apps móviles para iOS y Android.",
+        "longDescription": "Construimos experiencias digitales modernas, desde landing pages que convierten visitantes en clientes hasta plataformas web complejas (SaaS), visores 3D interactivos en web y aplicaciones móviles en iOS y Android con una sola base de código optimizada.",
         "highlights": [
           "Carga rápida optimizada para cualquier pantalla",
           "Apps móviles para iOS y Android en Flutter y React",
+          "Experiencias y visores 3D interactivos en web (Three.js / WebGL)",
           "Integración de pagos (Mercado Pago, Stripe, transferencias)",
           "Arquitectura optimizada para posicionar en Google (SEO)"
         ],
         "bullets": [
           "Webs de Alta Conversión",
           "Apps iOS y Android",
+          "3D Interactivo en Web",
           "Pagos en Línea",
-          "SEO Técnico Impecable"
-        ]
+          "SEO Técnico"
+        ],
+        "short": "Web y apps"
       },
       {
         "slug": "ciberseguridad",
@@ -97,7 +98,8 @@
           "Cifrado de Datos",
           "Copias de Seguridad",
           "Consultoría Senior"
-        ]
+        ],
+        "short": "Ciberseguridad"
       },
       {
         "slug": "diseno-ui-ux",
@@ -115,147 +117,136 @@
           "Experiencia sin Fricción",
           "Diseño Mobile-First",
           "Design Systems"
-        ]
+        ],
+        "short": "Diseño UI/UX"
       },
       {
-        "slug": "automatizacion-analitica",
-        "title": "Automatización, Analítica y Reportes",
-        "description": "Automatización de WhatsApp, conexión entre plataformas, eliminación de tareas manuales y dashboards en vivo.",
-        "longDescription": "Hacemos que los sistemas de tu empresa se comuniquen automáticamente entre sí. Conectamos tu web con WhatsApp, pasarelas de pago, facturación e inventario para que las ventas se procesen solas, y construimos tableros interactivos para que tomes decisiones con datos precisos.",
+        "slug": "nube-aws",
+        "title": "Implementaciones en la nube de AWS",
+        "description": "Reportes, seguridad, desarrollo y despliegue de IA, automatizaciones y migraciones en Amazon Web Services.",
+        "longDescription": "Diseñamos e implementamos infraestructura y servicios en Amazon Web Services: tableros con QuickSight y Athena, seguridad con IAM, WAF y GuardDuty, soluciones de IA en Bedrock o SageMaker y automatizaciones con Lambda, Step Functions y EventBridge.",
         "highlights": [
-          "Automatización de mensajes y avisos por WhatsApp",
-          "Eliminación de tareas repetitivas de captura manual",
-          "Dashboards y gráficas de ventas en tiempo real",
-          "Conexión entre tus herramientas con APIs y Webhooks"
+          "Reportes y tableros en la nube con QuickSight y Athena",
+          "Seguridad con IAM, WAF, GuardDuty y redes privadas",
+          "Desarrollo y despliegue de IA con Bedrock y SageMaker",
+          "Automatizaciones con Lambda, Step Functions y EventBridge"
         ],
         "bullets": [
-          "WhatsApp Automático",
-          "Workflows sin Fricción",
-          "Dashboards en Vivo",
-          "Integración de APIs"
-        ]
+          "Reportes y Datos",
+          "Seguridad en AWS",
+          "IA en la Nube",
+          "Automatización Serverless"
+        ],
+        "short": "Nube AWS"
       }
-    ]
+    ],
+    "view_detail": "Ver servicio completo"
   },
   "projects": {
-    "label": "Nuestro trabajo",
-    "title": "Proyectos",
-    "subtitle": "Soluciones reales para problemas reales. Cada proyecto es una oportunidad de superar expectativas.",
-    "view_demo": "Ver demo",
-    "view_detail": "Ver detalle",
-    "view_all": "Galería completa",
-    "gallery": "Galería",
-    "source": "Código",
-    "gallery_label": "Portafolio completo",
-    "gallery_title": "Todos los proyectos",
-    "filter_all": "Todos",
+    "source": "Ver código",
     "back": "Volver al sitio",
-    "case_label": "Caso de proyecto",
-    "prev_short": "Anterior",
-    "next_short": "Siguiente"
+    "landing_title": "Lo que ya salió",
+    "landing_subtitle": "Pantallas reales de proyectos que diseñamos y programamos.",
+    "visit": "Visitar sitio",
+    "view_all_count": "Ver los {{count}} proyectos",
+    "page_line_in": "Estas fueron ideas.",
+    "page_line_out": "Ya son software.",
+    "page_lead": "{{count}} proyectos entre sitios web, apps, sistemas internos, juegos e inteligencia artificial.",
+    "filter_aria": "Filtrar proyectos por tipo",
+    "category": {
+      "all": "Todos",
+      "web": "Web",
+      "mobile": "Apps móviles",
+      "system": "Sistemas",
+      "ai": "Inteligencia artificial",
+      "game": "Juegos"
+    },
+    "more_title": "Más proyectos",
+    "more_note": "Las portadas de estos proyectos son ilustraciones.",
+    "open": "Ver proyecto",
+    "screens": "{{count}} pantallas",
+    "screen_alt": "{{title}}, pantalla {{n}} de {{total}}",
+    "art_alt": "Ilustración de {{title}}",
+    "viewer_close": "Cerrar proyecto",
+    "prev_screen": "Pantalla anterior",
+    "next_screen": "Pantalla siguiente",
+    "prev_project": "Proyecto anterior",
+    "next_project": "Proyecto siguiente",
+    "source_backend": "Ver código del servidor"
   },
   "team": {
-    "label": "Nuestro Equipo",
-    "title": "¿Por qué Symmetrical Code?",
-    "subtitle": "Combinamos ingeniería de software de alto nivel con un enfoque integral orientado a potenciar tu negocio.",
-    "workflow_label": "METODOLOGÍA // INGENIERÍA EN 4 ETAPAS",
-    "workflow_title": "Cómo llevamos tus proyectos a la realidad",
-    "workflow_subtitle": "Un proceso de ingeniería transparente y estructurado: cero ambigüedad, presupuestos blindados y avances funcionales cada dos semanas.",
+    "title": "Hablas con quien lo construye",
+    "subtitle": "Somos tres ingenieros. Quien escucha tu idea es quien escribe el código.",
+    "workflow_title": "Mitad tuya, mitad nuestra",
+    "workflow_subtitle": "Cuatro fases. En cada una sabes qué te toca y qué recibes.",
     "workflow_phase_label": "Fase",
-    "workflow_touchpoint_label": "Tu participación",
-    "workflow_deliverables_label": "Qué recibes",
+    "workflow_touchpoint_label": "Lo que haces tú",
+    "workflow_deliverables_label": "Lo que recibes",
     "workflow_steps": [
       {
         "id": "analysis",
-        "step": "FASE_01",
-        "status": "DIAGNÓSTICO",
-        "title": "Análisis y Requerimientos",
-        "tagline": "Diagnóstico profundo y viabilidad técnica",
-        "description": "Deconstruimos tu problema operativo. Analizamos tus flujos de trabajo actuales y traducimos necesidades de negocio en especificaciones técnicas de software sin ambigüedades.",
+        "title": "Entender el problema",
+        "description": "Revisamos cómo trabajas hoy y convertimos lo que necesitas en requisitos claros, por escrito.",
+        "touchpoint": "Una sesión de descubrimiento con nosotros",
         "deliverables": [
-          "Documento SRS Técnico",
-          "Diagrama de Flujo de Datos (DFD)",
-          "Matriz de Viabilidad & Stack"
-        ],
-        "touchpoint": "Taller 1-a-1 de Descubrimiento",
-        "badge": "0% Ambigüedad"
+          "Documento de requisitos",
+          "Diagrama de tus procesos",
+          "Propuesta técnica"
+        ]
       },
       {
         "id": "scope",
-        "step": "FASE_02",
-        "status": "BLUEPRINT",
-        "title": "Definición de Alcance y Diseño",
-        "tagline": "Arquitectura de datos y presupuesto cerrado",
-        "description": "Modelamos las bases de datos y diseñamos la experiencia interactiva en Figma. Pactamos un cronograma por sprints con un costo blindado: sabes qué recibirás, cuándo y por qué costo.",
+        "title": "Diseñar y acordar",
+        "description": "Pruebas un prototipo antes de que exista el código. Acordamos alcance, calendario y costo.",
+        "touchpoint": "Pruebas el prototipo y apruebas el alcance",
         "deliverables": [
-          "Prototipo Interactivo Figma",
-          "Modelo Entidad-Relación (ERD)",
-          "Cronograma de Sprints Cerrado"
-        ],
-        "touchpoint": "Aprobación de Prototipo y Alcance",
-        "badge": "Presupuesto Fijo"
+          "Prototipo navegable en Figma",
+          "Modelo de datos",
+          "Calendario y costo"
+        ]
       },
       {
         "id": "development",
-        "step": "FASE_03",
-        "status": "EN SPRINTS",
-        "title": "Desarrollo e Ingeniería",
-        "tagline": "Código modular, CI/CD y demos quincenales",
-        "description": "Programamos con arquitectura limpia y pruebas automatizadas. Desplegamos en entornos de Staging para que pruebes avances funcionales cada 14 días sin esperar al final del proyecto.",
+        "title": "Construir",
+        "description": "Programamos por partes y con pruebas automatizadas. Ves avances que funcionan cada dos semanas.",
+        "touchpoint": "Pruebas cada avance y nos dices qué ajustar",
         "deliverables": [
-          "Repositorio de Código Limpio",
-          "Entorno Privado de Staging",
-          "Pruebas Unitarias & de Seguridad"
-        ],
-        "touchpoint": "Demos quincenales en vivo",
-        "badge": "Sprints Funcionales"
+          "Entorno de pruebas privado",
+          "Avances cada dos semanas",
+          "Código revisado y probado"
+        ]
       },
       {
         "id": "delivery",
-        "step": "FASE_04",
-        "status": "PRODUCCIÓN",
-        "title": "Entrega Final y Despliegue",
-        "tagline": "Puesta en marcha, código 100% tuyo y garantía",
-        "description": "Lanzamiento a servidores cloud con SSL y monitoreo con alertas automáticas. Te entregamos la propiedad total del repositorio, capacitamos a tu equipo y respaldamos el sistema con garantía de corrección de errores definida en el contrato.",
+        "title": "Entregar",
+        "description": "Publicamos el sistema, capacitamos a tu equipo y te entregamos el repositorio completo.",
+        "touchpoint": "Capacitación con tu equipo",
         "deliverables": [
-          "Despliegue Cloud en Producción",
-          "100% Transferencia de Código",
-          "Garantía Definida en Contrato & Soporte"
-        ],
-        "touchpoint": "Go-Live + Sesión de Capacitación",
-        "badge": "100% Tu Código"
+          "Sistema en producción",
+          "100% del código es tuyo",
+          "Garantía definida en contrato"
+        ]
       }
     ],
-    "institutions_label": "FORMACIÓN & PREPARACIÓN TÉCNICA",
-    "institutions_title": "Formación técnica",
-    "institutions_desc": "Nuestro equipo combina el rigor de la ingeniería formal con la experiencia práctica en tecnologías líderes de la industria.",
+    "institutions_title": "Dónde nos formamos",
     "institutions": [
       {
         "id": "ugto",
-        "name": "Universidad de Guanajuato",
-        "badge": "Alma Máter · Ingeniería",
-        "description": "Bases matemáticas, ciencias de la computación, algoritmia de alto rendimiento y pensamiento formal en ingeniería de software."
+        "name": "Universidad de Guanajuato"
       },
       {
         "id": "santander",
-        "name": "Santander Open Academy",
-        "badge": "Especialización & Becas",
-        "description": "Programas internacionales de excelencia técnica, ciberseguridad y metodologías ágiles avaladas por Santander Universidades."
+        "name": "Santander Open Academy"
       },
       {
         "id": "aws",
-        "name": "Amazon Web Services",
-        "badge": "Cloud & Infraestructura",
-        "description": "Arquitectura distribuida en la nube, alta disponibilidad, microservicios, seguridad perimetral y despliegues serverless."
+        "name": "Amazon Web Services"
       },
       {
         "id": "udemy",
-        "name": "Udemy",
-        "badge": "Especialización Continua",
-        "description": "Capacitación y dominio constante de los frameworks más modernos, patrones avanzados de arquitectura y ecosistemas full-stack."
+        "name": "Udemy"
       }
     ],
-    "members_label": "Conoce al equipo",
     "members_link_aria": "Portafolio de {{name}} (se abre en una pestaña nueva)",
     "members": [
       {
@@ -279,23 +270,20 @@
     ]
   },
   "serviceDetail": {
-    "breadcrumb_aria": "Ruta de navegación",
+    "flower_alt": "{{name}} en 3D, la flor que representa este servicio",
     "not_found_title": "Servicio no encontrado",
     "not_found_desc": "El servicio que buscas no existe o fue reubicado.",
     "not_found_cta": "Volver a servicios",
     "cta_whatsapp": "Cotizar por WhatsApp",
     "cta_deliverables": "Qué incluye",
-    "next_service": "Siguiente servicio",
-    "next_service_aria": "Siguiente servicio: {{name}}",
     "whatsapp_quote_message": "Hola, me interesa cotizar el servicio de {{title}}.",
-    "solutions_eyebrow": "En Lo Que Nos Enfocamos",
-    "solutions_title": "En lo que nos enfocamos para tu negocio",
-    "deliverables_eyebrow": "Qué Recibes",
-    "deliverables_title": "Lo que recibes al trabajar con nosotros",
-    "stack_eyebrow": "Stack Tecnológico",
-    "stack_title": "Tecnología y herramientas",
-    "stack_description": "Trabajamos con tecnología de nivel productivo, con alta escalabilidad y soporte a largo plazo.",
-    "other_services_eyebrow": "Otros Servicios"
+    "solutions_title": "Qué resolvemos",
+    "deliverables_title": "Lo que recibes",
+    "stack_title": "Con qué lo construimos",
+    "for_title": "Para quién es",
+    "faq_title": "Antes de empezar",
+    "others_title": "Otros servicios",
+    "all_services": "Ver todos los servicios"
   },
   "legal": {
     "eyebrow": "Legal",
@@ -312,80 +300,131 @@
         {
           "title": "Responsables del tratamiento",
           "blocks": [
-            { "type": "p", "text": "Patricio Antonio García Pérez Vela, Mario Jesús Delgado Hernández y Eduardo Estrada Estrada, quienes operan bajo el nombre comercial Symmetrical Code, son responsables del tratamiento de tus datos personales." },
-            { "type": "p", "text": "Correo de contacto: {{email}}." }
+            {
+              "type": "p",
+              "text": "Patricio Antonio García Pérez Vela, Mario Jesús Delgado Hernández y Eduardo Estrada Estrada, quienes operan bajo el nombre comercial Symmetrical Code, son responsables del tratamiento de tus datos personales."
+            },
+            {
+              "type": "p",
+              "text": "Correo de contacto: {{email}}."
+            }
           ]
         },
         {
           "title": "Datos personales que tratamos",
           "blocks": [
-            { "type": "p", "text": "Solo tratamos los datos que tú decides compartirnos cuando nos escribes por WhatsApp o por correo electrónico: nombre, número de teléfono, correo electrónico, nombre de tu empresa (si lo compartes) y la información de tu proyecto que incluyas en la conversación. No solicitamos datos personales sensibles; te pedimos no enviarlos en tus mensajes. Al navegar el sitio también se generan datos técnicos de la visita, descritos en la sección 6." }
+            {
+              "type": "p",
+              "text": "Solo tratamos los datos que tú decides compartirnos cuando nos escribes por WhatsApp o por correo electrónico: nombre, número de teléfono, correo electrónico, nombre de tu empresa (si lo compartes) y la información de tu proyecto que incluyas en la conversación. No solicitamos datos personales sensibles; te pedimos no enviarlos en tus mensajes. Al navegar el sitio también se generan datos técnicos de la visita, descritos en la sección 6."
+            }
           ]
         },
         {
           "title": "Finalidades",
           "blocks": [
-            { "type": "p", "text": "Usamos tus datos para: (a) responder tus consultas; (b) preparar y enviarte cotizaciones; (c) coordinar, desarrollar y dar seguimiento a los proyectos que contrates con nosotros. Todas estas finalidades son necesarias para atender tu solicitud o la relación de servicio que establezcas con nosotros. No usamos tus datos para publicidad, boletines ni promociones. Si algún día quisiéramos hacerlo, actualizaremos este aviso y te pediremos tu consentimiento antes." }
+            {
+              "type": "p",
+              "text": "Usamos tus datos para: (a) responder tus consultas; (b) preparar y enviarte cotizaciones; (c) coordinar, desarrollar y dar seguimiento a los proyectos que contrates con nosotros. Todas estas finalidades son necesarias para atender tu solicitud o la relación de servicio que establezcas con nosotros. No usamos tus datos para publicidad, boletines ni promociones. Si algún día quisiéramos hacerlo, actualizaremos este aviso y te pediremos tu consentimiento antes."
+            }
           ]
         },
         {
           "title": "Dónde se guardan tus datos y quién más participa",
           "blocks": [
-            { "type": "p", "text": "No mantenemos bases de datos de clientes ni de prospectos. Tus datos permanecen únicamente:" },
-            { "type": "ul", "items": [
-              "en las conversaciones de WhatsApp, un servicio de Meta. Al escribirnos por WhatsApp, tu comunicación también se rige por el aviso de privacidad de WhatsApp;",
-              "en nuestro correo: {{email}} es un reenvío que administra nuestro proveedor de dominio, Porkbun, hacia los buzones de correo de los responsables."
-            ] },
-            { "type": "p", "text": "Estos proveedores, algunos ubicados fuera de México, tratan la información solo para prestar su servicio. No vendemos, rentamos ni transferimos tus datos a terceros para sus propios fines; solo los compartiríamos si una autoridad competente lo requiere conforme a la ley." }
+            {
+              "type": "p",
+              "text": "No mantenemos bases de datos de clientes ni de prospectos. Tus datos permanecen únicamente:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "en las conversaciones de WhatsApp, un servicio de Meta. Al escribirnos por WhatsApp, tu comunicación también se rige por el aviso de privacidad de WhatsApp;",
+                "en nuestro correo: {{email}} es un reenvío que administra nuestro proveedor de dominio, Porkbun, hacia los buzones de correo de los responsables."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Estos proveedores, algunos ubicados fuera de México, tratan la información solo para prestar su servicio. No vendemos, rentamos ni transferimos tus datos a terceros para sus propios fines; solo los compartiríamos si una autoridad competente lo requiere conforme a la ley."
+            }
           ]
         },
         {
           "title": "Conservación",
           "blocks": [
-            { "type": "p", "text": "Conservamos tus conversaciones mientras sean necesarias para atender tu solicitud o tu proyecto, y por el tiempo que exijan las obligaciones legales aplicables. Puedes pedirnos en cualquier momento que las eliminemos (sección 7)." }
+            {
+              "type": "p",
+              "text": "Conservamos tus conversaciones mientras sean necesarias para atender tu solicitud o tu proyecto, y por el tiempo que exijan las obligaciones legales aplicables. Puedes pedirnos en cualquier momento que las eliminemos (sección 7)."
+            }
           ]
         },
         {
           "title": "Tecnologías en tu navegador y analítica",
           "blocks": [
-            { "type": "p", "text": "Este sitio no usa cookies. Usamos:" },
-            { "type": "ul", "items": [
-              "almacenamiento local del navegador (localStorage) para recordar tu tema claro u oscuro y tu idioma;",
-              "almacenamiento de sesión (sessionStorage) para no repetir el aviso de WhatsApp durante tu visita;",
-              "Vercel Web Analytics y Speed Insights, que miden visitas y rendimiento de forma agregada y sin cookies: identifican la visita con un valor calculado a partir de la solicitud, que se descarta a las 24 horas y no permite identificarte."
-            ] },
-            { "type": "p", "text": "El sitio está alojado en Vercel, que procesa datos técnicos de conexión, como la dirección IP, para entregar el sitio y protegerlo. Puedes borrar el almacenamiento local desde la configuración de tu navegador." }
+            {
+              "type": "p",
+              "text": "Este sitio no usa cookies. Usamos:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "almacenamiento local del navegador (localStorage) para recordar tu tema claro u oscuro y tu idioma;",
+                "almacenamiento de sesión (sessionStorage) para no repetir el aviso de WhatsApp durante tu visita;",
+                "Vercel Web Analytics y Speed Insights, que miden visitas y rendimiento de forma agregada y sin cookies: identifican la visita con un valor calculado a partir de la solicitud, que se descarta a las 24 horas y no permite identificarte."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "El sitio está alojado en Vercel, que procesa datos técnicos de conexión, como la dirección IP, para entregar el sitio y protegerlo. Puedes borrar el almacenamiento local desde la configuración de tu navegador."
+            }
           ]
         },
         {
           "title": "Derechos ARCO y revocación del consentimiento",
           "blocks": [
-            { "type": "p", "text": "Puedes acceder a tus datos, rectificarlos, cancelarlos u oponerte a su tratamiento (derechos ARCO), o revocar tu consentimiento, escribiendo a {{email}}. Tu solicitud debe incluir:" },
-            { "type": "ul", "items": [
-              "tu nombre y un medio para responderte;",
-              "un documento que acredite tu identidad o, en su caso, la de tu representante;",
-              "la descripción clara de los datos y del derecho que quieres ejercer;",
-              "cualquier elemento que nos ayude a localizar tus datos."
-            ] },
-            { "type": "p", "text": "Te responderemos en un plazo máximo de 20 días hábiles y, si procede, lo haremos efectivo dentro de los 15 días hábiles siguientes a nuestra respuesta. Estos plazos pueden ampliarse una sola vez por un periodo igual cuando el caso lo justifique." }
+            {
+              "type": "p",
+              "text": "Puedes acceder a tus datos, rectificarlos, cancelarlos u oponerte a su tratamiento (derechos ARCO), o revocar tu consentimiento, escribiendo a {{email}}. Tu solicitud debe incluir:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "tu nombre y un medio para responderte;",
+                "un documento que acredite tu identidad o, en su caso, la de tu representante;",
+                "la descripción clara de los datos y del derecho que quieres ejercer;",
+                "cualquier elemento que nos ayude a localizar tus datos."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Te responderemos en un plazo máximo de 20 días hábiles y, si procede, lo haremos efectivo dentro de los 15 días hábiles siguientes a nuestra respuesta. Estos plazos pueden ampliarse una sola vez por un periodo igual cuando el caso lo justifique."
+            }
           ]
         },
         {
           "title": "Cómo limitar el uso de tus datos",
           "blocks": [
-            { "type": "p", "text": "Puedes pedirnos en cualquier momento que dejemos de contactarte o que eliminemos tu conversación, por correo a {{email}} o en el mismo chat de WhatsApp." }
+            {
+              "type": "p",
+              "text": "Puedes pedirnos en cualquier momento que dejemos de contactarte o que eliminemos tu conversación, por correo a {{email}} o en el mismo chat de WhatsApp."
+            }
           ]
         },
         {
           "title": "Cambios a este aviso",
           "blocks": [
-            { "type": "p", "text": "Publicaremos cualquier cambio en esta página con su fecha de actualización. Si un cambio implica nuevas finalidades, te lo informaremos por el medio con el que nos contactaste." }
+            {
+              "type": "p",
+              "text": "Publicaremos cualquier cambio en esta página con su fecha de actualización. Si un cambio implica nuevas finalidades, te lo informaremos por el medio con el que nos contactaste."
+            }
           ]
         },
         {
           "title": "Autoridad",
           "blocks": [
-            { "type": "p", "text": "Si consideras que se vulneró tu derecho a la protección de datos personales, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno, autoridad competente en la materia." }
+            {
+              "type": "p",
+              "text": "Si consideras que se vulneró tu derecho a la protección de datos personales, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno, autoridad competente en la materia."
+            }
           ]
         }
       ]
@@ -397,62 +436,91 @@
         {
           "title": "Quiénes somos",
           "blocks": [
-            { "type": "p", "text": "Symmetrical Code es el nombre comercial bajo el que operan Patricio Antonio García Pérez Vela, Mario Jesús Delgado Hernández y Eduardo Estrada Estrada. Contacto: {{email}}." }
+            {
+              "type": "p",
+              "text": "Symmetrical Code es el nombre comercial bajo el que operan Patricio Antonio García Pérez Vela, Mario Jesús Delgado Hernández y Eduardo Estrada Estrada. Contacto: {{email}}."
+            }
           ]
         },
         {
           "title": "Uso del sitio",
           "blocks": [
-            { "type": "p", "text": "El sitio es informativo: presenta nuestros servicios, proyectos y medios de contacto. Te comprometes a usarlo de forma lícita y a no intentar dañarlo ni acceder sin autorización a sus sistemas." }
+            {
+              "type": "p",
+              "text": "El sitio es informativo: presenta nuestros servicios, proyectos y medios de contacto. Te comprometes a usarlo de forma lícita y a no intentar dañarlo ni acceder sin autorización a sus sistemas."
+            }
           ]
         },
         {
           "title": "Cotizaciones y contratos",
           "blocks": [
-            { "type": "p", "text": "La información del sitio no es una oferta vinculante. Precios, alcances, plazos, entregables, garantías y la propiedad de lo que desarrollemos para ti se definen por escrito en la cotización o el contrato de cada proyecto, que prevalecen sobre lo publicado aquí." }
+            {
+              "type": "p",
+              "text": "La información del sitio no es una oferta vinculante. Precios, alcances, plazos, entregables, garantías y la propiedad de lo que desarrollemos para ti se definen por escrito en la cotización o el contrato de cada proyecto, que prevalecen sobre lo publicado aquí."
+            }
           ]
         },
         {
           "title": "Propiedad intelectual",
           "blocks": [
-            { "type": "p", "text": "Los textos, el diseño, los logotipos y las imágenes de este sitio pertenecen a Symmetrical Code o a sus respectivos titulares y no pueden reproducirse sin autorización. Las marcas de terceros que aparecen en el sitio, como tecnologías o instituciones, pertenecen a sus dueños." }
+            {
+              "type": "p",
+              "text": "Los textos, el diseño, los logotipos y las imágenes de este sitio pertenecen a Symmetrical Code o a sus respectivos titulares y no pueden reproducirse sin autorización. Las marcas de terceros que aparecen en el sitio, como tecnologías o instituciones, pertenecen a sus dueños."
+            }
           ]
         },
         {
           "title": "Enlaces a terceros",
           "blocks": [
-            { "type": "p", "text": "El sitio incluye enlaces a servicios de terceros, como WhatsApp, redes sociales y portafolios. No somos responsables de su contenido ni de sus políticas." }
+            {
+              "type": "p",
+              "text": "El sitio incluye enlaces a servicios de terceros, como WhatsApp, redes sociales y portafolios. No somos responsables de su contenido ni de sus políticas."
+            }
           ]
         },
         {
           "title": "Disponibilidad y responsabilidad",
           "blocks": [
-            { "type": "p", "text": "Procuramos que la información sea correcta y que el sitio esté disponible, pero puede contener errores o cambiar sin aviso. En la medida que lo permita la ley, no somos responsables por daños derivados del uso del sitio." }
+            {
+              "type": "p",
+              "text": "Procuramos que la información sea correcta y que el sitio esté disponible, pero puede contener errores o cambiar sin aviso. En la medida que lo permita la ley, no somos responsables por daños derivados del uso del sitio."
+            }
           ]
         },
         {
           "title": "Privacidad",
           "blocks": [
-            { "type": "p-link", "before": "El tratamiento de tus datos se describe en nuestro ", "linkLabel": "Aviso de privacidad", "to": "/privacidad", "after": "." }
+            {
+              "type": "p-link",
+              "before": "El tratamiento de tus datos se describe en nuestro ",
+              "linkLabel": "Aviso de privacidad",
+              "to": "/privacidad",
+              "after": "."
+            }
           ]
         },
         {
           "title": "Ley aplicable y jurisdicción",
           "blocks": [
-            { "type": "p", "text": "Estos términos se rigen por las leyes de México. Para cualquier controversia, te sometes a los tribunales competentes de Guanajuato, Guanajuato." }
+            {
+              "type": "p",
+              "text": "Estos términos se rigen por las leyes de México. Para cualquier controversia, te sometes a los tribunales competentes de Guanajuato, Guanajuato."
+            }
           ]
         },
         {
           "title": "Cambios",
           "blocks": [
-            { "type": "p", "text": "Podemos actualizar estos términos. La versión vigente es la publicada en esta página con su fecha de actualización." }
+            {
+              "type": "p",
+              "text": "Podemos actualizar estos términos. La versión vigente es la publicada en esta página con su fecha de actualización."
+            }
           ]
         }
       ]
     }
   },
   "footer": {
-    "tagline": "Convertimos ideas claras en productos digitales listos para crecer.",
     "follow": "Síguenos",
     "contact_title": "Contacto",
     "schedule": "Lun - Vie: 9:00 - 18:00",
@@ -469,11 +537,21 @@
     "contact_email_label": "Email",
     "contact_schedule_label": "Horario",
     "contact_location_label": "Ubicación",
-    "contact_copy_email": "Copiar email"
+    "contact_copy_email": "Copiar email",
+    "email_copied": "Correo copiado"
   },
   "contact": {
     "whatsapp_tooltip": "Contáctanos por WhatsApp",
     "whatsapp_aria": "Chatear por WhatsApp",
     "dismiss_tooltip": "Cerrar aviso"
+  },
+  "closing": {
+    "line_in": "¿Qué tienes en mente?",
+    "line_out": "Cuéntanos.",
+    "cta": "Escribir por WhatsApp",
+    "email": "O por correo:"
+  },
+  "a11y": {
+    "skip": "Saltar al contenido"
   }
 }

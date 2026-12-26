@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flora look lab</title>
+    <style>
+      :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+      body { margin: 0; background: #07080b; color: #e8eaf0; overflow: hidden; }
+      body.light { background: #f6f5f2; color: #14161c; }
+      canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; }
+      .panel { position: fixed; left: 16px; top: 16px; display: grid; gap: 10px; padding: 14px;
+        background: rgb(20 22 28 / 0.85); border: 1px solid #2a2e38; border-radius: 8px; font-size: 13px; z-index: 1; }
+      body.light .panel { background: rgb(255 255 255 / 0.9); border-color: #d9d6cf; }
+      .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+      button { font: inherit; padding: 4px 9px; border-radius: 6px; border: 1px solid #3a3f4b; background: transparent; color: inherit; cursor: pointer; }
+      button[aria-pressed='true'] { background: #2f6bff; border-color: #2f6bff; color: #fff; }
+      label { display: grid; grid-template-columns: 60px 180px; align-items: center; gap: 8px; }
+      body.shot .panel { display: none; }
+      body.transparent { background: transparent; }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <div class="panel">
+      <div class="row" id="flowers"></div>
+      <div class="row" id="looks"></div>
+      <label>Open <input id="bud" type="range" min="0" max="1" step="0.01" /></label>
+      <label>Spin <input id="spin" type="range" min="-3.14" max="3.14" step="0.01" /></label>
+      <label>Tilt <input id="tilt" type="range" min="0" max="1.5" step="0.01" /></label>
+      <div class="row"><button id="theme">Toggle light / dark</button></div>
+    </div>
+    <script type="module">
+      import { createFlowerStage } from '/src/lib/flora/stage.ts';
+      import { FLOWER_LOOKS } from '/src/lib/flora/looks.ts';
+      import { FLOWER_BY_SERVICE } from '/src/data/flowers.ts';
+
+      const flowers = Object.values(FLOWER_BY_SERVICE);
+      const params = new URLSearchParams(location.search);
+      const state = {
+        flower: params.get('flower') ?? 'rose',
+        look: params.get('look') ?? 'toon',
+        bud: Number(params.get('bud') ?? 0),
+        spin: Number(params.get('spin') ?? 0.4),
+        tilt: Number(params.get('tilt') ?? 1.0),
+      };
+      if (params.get('bg') === 'light') document.body.classList.add('light');
+      if (params.has('shot')) document.body.classList.add('shot');
+      if (params.has('transparent')) document.body.classList.add('transparent');
+
+      const canvas = document.getElementById('c');
+      let stage = null;
+      let loading = 0;
+
+      const draw = () => {
+        if (!stage) return;
+        // 1 = closed bud in the stage; the slider reads as "open".
+        stage.update({ bud: 1 - state.bud, spin: state.spin, tilt: state.tilt, x: 0, y: 0, scale: Number(params.get("scale") ?? 1.6) });
+        stage.render();
+      };
+
+      const load = async () => {
+        const id = ++loading;
+        window.__ready = false;
+        const flower = flowers.find((f) => f.species === state.flower);
+        const next = await createFlowerStage({
+          canvas, url: flower.model, width: innerWidth, height: innerHeight,
+          pixelRatio: Math.min(devicePixelRatio, 2), sheenColor: flower.sheen, look: state.look,
+        });
+        if (id !== loading) return next.dispose();
+        stage?.dispose();
+        stage = next;
+        draw();
+        requestAnimationFrame(() => { window.__ready = true; });
+      };
+
+      const buttons = (host, items, key) => {
+        host.innerHTML = '';
+        items.forEach((item) => {
+          const b = document.createElement('button');
+          b.textContent = item;
+          b.setAttribute('aria-pressed', String(state[key] === item));
+          b.onclick = () => { state[key] = item; render(); load(); };
+          host.append(b);
+        });
+      };
+      const render = () => {
+        buttons(document.getElementById('flowers'), flowers.map((f) => f.species), 'flower');
+        buttons(document.getElementById('looks'), FLOWER_LOOKS, 'look');
+      };
+      for (const key of ['bud', 'spin', 'tilt']) {
+        const input = document.getElementById(key);
+        input.value = String(state[key]);
+        input.oninput = () => { state[key] = Number(input.value); draw(); };
+      }
+      document.getElementById('theme').onclick = () => document.body.classList.toggle('light');
+      addEventListener('resize', () => { stage?.setSize(innerWidth, innerHeight); draw(); });
+      render();
+      load();
+    </script>
+  </body>
+</html>

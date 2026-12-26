@@ -1,0 +1,130 @@
+.flow {
+  padding-top: clamp(130px, 22svh, 260px);
+}
+
+.flow__list {
+  position: relative;
+  padding-inline: var(--gutter);
+}
+
+/* The axis: a faint line that fills with light as the block is read. */
+.flow__list::before,
+.flow__list::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: var(--gutter);
+  width: 1px;
+  background: var(--line-2);
+}
+
+.flow__list::after {
+  width: 3px;
+  margin-left: -1px;
+  background: linear-gradient(var(--text), var(--cyan-pure), var(--brand-blue));
+  transform-origin: top;
+}
+
+.flow__step {
+  display: grid;
+  gap: 26px;
+  padding: 0 0 72px 28px;
+}
+
+.flow__step:last-child {
+  padding-bottom: 0;
+}
+
+.flow__phase {
+  font-size: 15px;
+  color: var(--brand-blue-text);
+}
+
+.flow__name {
+  margin-top: 6px;
+  font: 400 clamp(32px, 4.2vw, 68px) / 1 var(--ff-display);
+  font-stretch: 112%;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+
+.flow__desc {
+  max-width: 40ch;
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.flow__share {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+
+.flow__share dt {
+  margin-bottom: 4px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.flow__share dd {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+@media (min-width: 900px) {
+  .flow__list::before,
+  .flow__list::after {
+    left: 50%;
+  }
+
+  .flow__step {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0 0 clamp(80px, 13svh, 150px);
+  }
+
+  .flow__what,
+  .flow__share {
+    padding-inline: clamp(36px, 5vw, 88px);
+  }
+
+  .flow__step[data-side='a'] .flow__what {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-left: 0;
+    text-align: right;
+  }
+
+  .flow__step[data-side='b'] .flow__what {
+    order: 2;
+    padding-right: 0;
+  }
+
+  .flow__step[data-side='b'] .flow__share {
+    text-align: right;
+  }
+
+  .flow__share {
+    padding-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .flow__list::after {
+      animation: flow-axis linear both;
+      animation-timeline: view();
+      animation-range: entry 45% exit 45%;
+    }
+  }
+}
+
+@keyframes flow-axis {
+  from {
+    transform: scaleY(0);
+  }
+}

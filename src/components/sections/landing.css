@@ -1,0 +1,79 @@
+/* Shared pieces of the landing: section heads and text links. */
+:root {
+  --gutter: clamp(20px, 6.5vw, 112px);
+}
+
+.lp-head {
+  display: grid;
+  gap: 20px;
+  padding: 0 var(--gutter) clamp(44px, 7svh, 84px);
+}
+
+.lp-title {
+  max-width: 12em;
+  font: 400 clamp(40px, 6vw, 104px) / 0.98 var(--ff-display);
+  font-stretch: 116%;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  color: var(--text);
+}
+
+.lp-sub {
+  max-width: 36ch;
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.lp-link {
+  display: inline-block;
+  font-size: 17px;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--brand-blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+  transition: text-underline-offset 0.2s ease;
+}
+
+.lp-link:hover {
+  text-underline-offset: 4px;
+}
+
+.lp-link:focus-visible,
+.end__actions a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+@media (min-width: 1024px) {
+  .lp-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-link {
+    transition: none;
+  }
+}
+
+/* Keeps the links readable while bright glass moves behind the transparent bar. */
+[data-bar]::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -28px;
+  z-index: -1;
+  background: linear-gradient(color-mix(in srgb, var(--bg) 88%, transparent) 45%, transparent);
+  pointer-events: none;
+}
+
+[data-bar].bg-ink::before {
+  display: none;
+}
+
+/* The bar floats over moving light until the page scrolls: its small controls get a solid base. */
+[data-bar] .sc-btn--icon {
+  background: var(--bg);
+}

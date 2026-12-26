@@ -1,0 +1,140 @@
+.work {
+  position: relative;
+  padding-top: clamp(110px, 18svh, 220px);
+}
+
+.work__grid {
+  display: grid;
+}
+
+.work__stage {
+  position: sticky;
+  top: 64px;
+  z-index: 1;
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.work__strips {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+}
+
+.work__strip {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Each strip is a window onto the same picture. */
+.work__strip img {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * -100%);
+  width: 800%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.work__strips[data-moving='true'] img {
+  animation: work-strip 0.85s cubic-bezier(0.7, 0, 0.15, 1) var(--delay) both;
+}
+
+@keyframes work-strip {
+  from {
+    transform: translate3d(0, var(--from), 0);
+  }
+}
+
+.work__item {
+  padding: 44px var(--gutter) 72px;
+}
+
+.work__name {
+  font: 400 clamp(34px, 9vw, 48px) / 1.02 var(--ff-display);
+  font-stretch: 112%;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+
+.work__desc {
+  max-width: 40ch;
+  margin-top: 18px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.work__tags {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.work__links {
+  display: flex;
+  gap: 26px;
+  margin-top: 24px;
+}
+
+.work__more {
+  display: flex;
+  justify-content: center;
+  padding: 24px var(--gutter) 0;
+}
+
+@media (min-width: 1024px) {
+  .work__grid {
+    grid-template-columns: minmax(0, 1fr) 58vw;
+  }
+
+  .work__stage {
+    grid-column: 2;
+    grid-row: 1;
+    top: calc((100svh - 58vw / 1.9 + 64px) / 2);
+    height: calc(58vw / 1.9);
+    aspect-ratio: auto;
+  }
+
+  .work__list {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .work__item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 88svh;
+    padding: 0 48px 0 var(--gutter);
+    opacity: 0.28;
+    transition: opacity 0.5s ease;
+  }
+
+  .work__item[data-active='true'],
+  .work__item:focus-within {
+    opacity: 1;
+  }
+
+  .work__name {
+    font-size: clamp(40px, 4.3vw, 72px);
+  }
+
+  .work__more {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work__strips[data-moving='true'] img {
+    animation: none;
+  }
+  .work__item {
+    transition: none;
+  }
+}

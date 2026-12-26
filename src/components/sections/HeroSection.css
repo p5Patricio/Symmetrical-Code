@@ -1,43 +1,150 @@
-/* Hero entrance — ONE orchestrated reveal (fade + 12px rise), 80ms stagger
-   per element. No scramble/shuffle. Honors prefers-reduced-motion. */
-
-/* H1 font-size. Syne 800 renders "Symmetrical" at ~10.04x its font-size
-   (measured in-browser: 401.6px wide at 40px). The original
-   clamp(40px, 7vw, 80px) floors at a flat 40px for any viewport under
-   ~571px, so "Symmetrical" stayed ~402px wide even at 320px — wider than
-   the viewport itself, and section#home's overflow-hidden clipped it plus
-   everything below it in the centered column.
-   min(40px, calc((100vw - 40px) / 10.04)) keeps the rendered word inside
-   (100vw - 40px) — the section's ~32px horizontal padding below `sm` plus
-   an 8px safety margin — for any viewport under ~442px, then saturates at
-   the original 40px for 442-571px (identical to before) and hands off to
-   the untouched 7vw / 80px curve above that, so the approved desktop look
-   is unchanged. */
-.hero-title {
-  font-size: clamp(min(40px, calc((100vw - 40px) / 10.04)), 7vw, 80px);
+/* The hero is point-symmetric: every offset on the "in" half has the same offset,
+   turned 180°, on the "out" half. */
+.hero {
+  --out: 0;
+  --mark: 0;
+  --name: 0;
+  --open: 0;
+  --edge: clamp(20px, 6.5vw, 112px);
+  position: relative;
+  height: 290svh;
 }
 
-@keyframes hero-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.hero__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
 }
 
-.hero-reveal {
-  opacity: 0;
-  animation: hero-reveal 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: var(--reveal-delay, 0ms);
+.hero__title {
+  font: 400 clamp(44px, min(6.6vw, 11.5svh), 124px) / 0.98 var(--ff-display);
+  font-stretch: 116%;
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+
+.hero__half {
+  position: absolute;
+  display: block;
+  max-width: 6.6em;
+  text-wrap: balance;
+  opacity: calc(1 - var(--out));
+}
+
+.hero__half--in {
+  top: clamp(92px, 12.5svh, 140px);
+  left: var(--edge);
+  transform: translate3d(calc(var(--out) * -9vw), 0, 0);
+}
+
+.hero__half--out {
+  right: var(--edge);
+  bottom: clamp(148px, 21svh, 210px);
+  text-align: right;
+  transform: translate3d(calc(var(--out) * 9vw), 0, 0);
+}
+
+.hero__lead {
+  position: absolute;
+  left: var(--edge);
+  top: calc(clamp(92px, 12.5svh, 140px) + 2 * clamp(44px, min(6.6vw, 11.5svh), 124px) + 22px);
+  max-width: min(58ch, 42vw);
+  text-wrap: balance;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.5;
+  color: var(--text);
+  opacity: calc(1 - var(--out));
+}
+
+.hero__actions {
+  position: absolute;
+  right: var(--edge);
+  bottom: clamp(64px, 9svh, 100px);
+  display: flex;
+  gap: 12px;
+  opacity: calc(1 - var(--out));
+}
+
+/* Logo and name share one axis and one measure: both rows are as wide as each other, and
+   the logo takes the height they leave free. */
+.lockup {
+  --air: clamp(20px, 4.4svh, 52px);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 78vw) auto;
+  align-content: center;
+  justify-items: center;
+  gap: var(--air);
+  padding: calc(68px + var(--air)) var(--edge) var(--air);
+  color: var(--text);
+  pointer-events: none;
+}
+
+.lockup__row {
+  width: min(100%, 205svh);
+  height: auto;
+  overflow: hidden;
+}
+
+/* Each letter waits behind the side of its row that faces the logo and comes out of it,
+   from the axis outwards. */
+.lockup__row path {
+  --there: clamp(0, var(--name) * 1.5 - var(--order) * 0.1, 1);
+  --left: calc(1 - var(--there));
+  fill: currentColor;
+  transform: translate(
+    calc(var(--closed) * (1 - var(--open)) * 1px),
+    calc(var(--left) * var(--left) * var(--left) * var(--from) * 1px)
+  );
+}
+
+.lockup__row--top {
+  --from: 100;
+}
+
+.lockup__row--bottom {
+  --from: -100;
+}
+
+.hero__mark {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  opacity: var(--mark);
+}
+
+@media (max-width: 767px) {
+  .hero {
+    height: 250svh;
+  }
+  .hero__title {
+    font-size: clamp(40px, 13vw, 64px);
+  }
+  .hero__half--in {
+    top: 88px;
+  }
+  .hero__half--out {
+    bottom: 168px;
+  }
+  .hero__lead {
+    top: calc(88px + 2 * clamp(40px, 13vw, 64px) + 14px);
+    max-width: 25ch;
+    text-wrap: wrap;
+  }
+  .hero__actions {
+    left: var(--edge);
+    bottom: 88px;
+    justify-content: flex-end;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-reveal {
-    opacity: 1;
-    animation: none;
-    transform: none;
+  .hero {
+    height: 100svh;
+    min-height: 600px;
   }
 }

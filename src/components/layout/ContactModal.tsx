@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import IconFacebook from '~icons/lucide/facebook';
@@ -17,13 +17,15 @@ interface ContactModalProps {
   onClose: () => void;
 }
 
+const subscribeToNothing = () => () => {};
+
 export default function ContactModal({ onClose }: ContactModalProps) {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  // False on the server and during hydration, true afterwards: the portal needs document.body.
+  const mounted = useSyncExternalStore(subscribeToNothing, () => true, () => false);
 
   useEffect(() => {
-    setMounted(true);
     document.body.style.overflow = 'hidden';
 
     return () => {
@@ -91,7 +93,7 @@ export default function ContactModal({ onClose }: ContactModalProps) {
       <div className="contact-modal-container" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
         <div className="contact-modal-header">
           <div className="contact-modal-logo">
-            <img src="/favicon.svg" alt="Symmetrical Code" />
+            <img src="/logo-mark-3d.webp" alt="Symmetrical Code" />
           </div>
           <div className="contact-modal-title-section">
             <h2 id="contact-modal-title">{t('footer.contact_title')}</h2>
@@ -173,7 +175,7 @@ export default function ContactModal({ onClose }: ContactModalProps) {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @keyframes fadeIn {
           from { opacity: 0; }
           to { opacity: 1; }
@@ -612,7 +614,7 @@ export default function ContactModal({ onClose }: ContactModalProps) {
             font-size: 13px;
           }
         }
-      `}</style>
+      ` }} />
     </>,
     document.body
   );

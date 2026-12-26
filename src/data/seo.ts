@@ -39,7 +39,7 @@ export const routeSeo: Record<string, RouteSeoData> = {
   '/servicios/desarrollo-web-movil': {
     title: 'Desarrollo Web & Móvil de Alto Rendimiento | Symmetrical Code',
     description:
-      'Desarrollo de aplicaciones web y móviles modernas, rápidas, escalables y con arquitectura limpia orientada a resultados comerciales.',
+      'Desarrollo de sitios web, experiencias 3D interactivas en web, tiendas en línea y apps móviles iOS y Android con arquitectura limpia.',
     canonical: 'https://www.symmetricalcode.com/servicios/desarrollo-web-movil',
   },
   '/servicios/ciberseguridad': {
@@ -54,11 +54,11 @@ export const routeSeo: Record<string, RouteSeoData> = {
       'Interfaces intuitivas, sistemas de diseño escalables y experiencias de usuario centradas en la conversión y la usabilidad.',
     canonical: 'https://www.symmetricalcode.com/servicios/diseno-ui-ux',
   },
-  '/servicios/automatizacion-analitica': {
-    title: 'Automatización & Analítica de Datos | Symmetrical Code',
+  '/servicios/nube-aws': {
+    title: 'Implementaciones en la nube de AWS | Symmetrical Code',
     description:
-      'Pipelines de datos, dashboards ejecutivos en tiempo real y automatizaciones que eliminan fricción operativa.',
-    canonical: 'https://www.symmetricalcode.com/servicios/automatizacion-analitica',
+      'Arquitectura, reportes, seguridad, desarrollo y despliegue de IA, automatizaciones y migraciones en Amazon Web Services con control de costos.',
+    canonical: 'https://www.symmetricalcode.com/servicios/nube-aws',
   },
   '/privacidad': {
     title: 'Política de Privacidad | Symmetrical Code',

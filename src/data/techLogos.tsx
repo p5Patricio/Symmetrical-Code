@@ -53,6 +53,13 @@ import IconPandas from '~icons/logos/pandas-icon';
 import IconMetabase from '~icons/logos/metabase';
 import IconGrafana from '~icons/logos/grafana';
 import IconAws from '~icons/logos/aws';
+import IconAwsQuicksight from '~icons/logos/aws-quicksight';
+import IconAwsIam from '~icons/logos/aws-iam';
+import IconAwsLambda from '~icons/logos/aws-lambda';
+import IconAwsEventbridge from '~icons/logos/aws-eventbridge';
+import IconAwsCloudformation from '~icons/logos/aws-cloudformation';
+import IconAwsS3 from '~icons/logos/aws-s3';
+import IconAwsCloudwatch from '~icons/logos/aws-cloudwatch';
 import IconDigitalOcean from '~icons/logos/digital-ocean-icon';
 import IconCloudflare from '~icons/logos/cloudflare-icon';
 import IconJwt from '~icons/logos/jwt-icon';
@@ -186,6 +193,13 @@ const SERVICE_TECH_KEYWORDS: Array<[string, LogoComponent]> = [
   ['pandas', IconPandas],
   ['metabase', IconMetabase],
   ['grafana', IconGrafana],
+  ['aws iam', IconAwsIam],
+  ['aws lambda', IconAwsLambda],
+  ['aws cloudformation', IconAwsCloudformation],
+  ['quicksight', IconAwsQuicksight],
+  ['eventbridge', IconAwsEventbridge],
+  ['amazon s3', IconAwsS3],
+  ['cloudwatch', IconAwsCloudwatch],
   ['aws', IconAws],
   ['digitalocean', IconDigitalOcean],
   ['jwt', IconJwt],

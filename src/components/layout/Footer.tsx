@@ -1,212 +1,236 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import IconFacebook from '~icons/lucide/facebook';
-import IconInstagram from '~icons/lucide/instagram';
-import IconLinkedin from '~icons/lucide/linkedin';
-import IconWhatsapp from '~icons/logos/whatsapp-icon';
-import IconMapPin from '~icons/lucide/map-pin';
+import { Link, useLocation } from 'react-router-dom';
 import IconMail from '~icons/lucide/mail';
 import IconClock from '~icons/lucide/clock';
+import IconMapPin from '~icons/lucide/map-pin';
 import IconCopy from '~icons/lucide/copy';
 import IconCheck from '~icons/lucide/check';
+import { CONTACT_EMAIL, WHATSAPP_URL } from '../../data/contact';
 import Button from '../ui/Button';
+import Logo3D from '../ui/Logo3D';
+
+const EMAIL = CONTACT_EMAIL;
+
+/** Brand icons from svgl.app, self-hosted in public/icons/social (strict CSP). */
+const SOCIAL_LINKS = [
+  { label: 'Instagram', href: 'https://www.instagram.com/symmetrical.code', icon: '/icons/social/instagram-icon.svg' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/symmetrical-code', icon: '/icons/social/linkedin.svg' },
+  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61591503452553', icon: '/icons/social/facebook-icon.svg' },
+  { label: 'WhatsApp', href: WHATSAPP_URL, icon: '/icons/social/whatsapp-icon.svg' },
+];
 
 export default function Footer() {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
   const [copiedEmail, setCopiedEmail] = useState(false);
-
-  const socialLinks = [
-    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61591503452553', icon: IconFacebook },
-    { label: 'Instagram', href: 'https://www.instagram.com/symmetrical.code', icon: IconInstagram },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/symmetrical-code', icon: IconLinkedin },
-  ];
-
-  const contactItems = [
-    { icon: IconMail, text: 'contacto@symmetricalcode.com' },
-    { icon: IconClock, text: t('footer.schedule') },
-    { icon: IconMapPin, text: t('footer.location') },
-  ];
-
-  const whatsappUrl = 'https://wa.me/524737374224';
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('contacto@symmetricalcode.com');
+      await navigator.clipboard.writeText(EMAIL);
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
-      // fallback
+      // Clipboard unavailable: the address stays visible and selectable.
     }
   };
 
+  const contactItems = [
+    { icon: IconMail, text: EMAIL, copy: true },
+    { icon: IconClock, text: t('footer.schedule'), copy: false },
+    { icon: IconMapPin, text: t('footer.location'), copy: false },
+  ];
+
   return (
-    <footer id="footer" className="relative border-t border-line bg-transparent" style={{ marginTop: 'auto' }}>
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-14 sm:py-16 relative z-10">
+    <footer id="footer" className="footer" style={{ marginTop: 'auto' }}>
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <div className="footer-grid">
-          <div className="footer-col">
-            <div className="flex items-center gap-3 mb-5">
-              <img src="/favicon.svg" alt="Symmetrical Code" className="h-9 w-auto" />
-              <span className="font-syne font-bold text-lg text-text tracking-tight">
-                Symmetrical<span className="text-accent-blue">Code</span>
-              </span>
-            </div>
-
-            <p className="text-sm text-muted leading-relaxed mb-6">
-              {t('footer.tagline')}
-            </p>
-
-            <div>
-              <p className="font-mono text-[11px] font-semibold tracking-[0.1em] uppercase text-accent-blue mb-3.5">
-                {t('footer.follow')}
-              </p>
-              <div className="flex gap-2.5 flex-wrap">
-                {socialLinks.map((social) => {
-                  const Icon = social.icon;
-                  return (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.label}
-                      className="footer-social-link flex items-center justify-center w-9 h-9 border border-line text-muted transition-all duration-200 hover:text-on-brand hover:bg-accent-blue hover:border-accent-blue"
-                    >
-                      <Icon width={14} height={14} />
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
+          {/* Brand */}
+          <div className="footer-brand">
+            <Logo3D
+              alt="Symmetrical Code"
+              className="cursor-pointer"
+              style={{ width: 96, height: 96 }}
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            />
           </div>
 
-          <div className="footer-col">
-            <p className="font-mono text-[11px] font-semibold tracking-[0.1em] uppercase text-accent-blue mb-5">
-              {t('footer.contact_title')}
-            </p>
-
-            <div className="flex flex-col gap-4">
-              {contactItems.map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <div key={idx} className="flex items-center gap-3 py-1.5">
-                    <Icon width={16} height={16} className="text-accent-blue shrink-0" />
-                    <div className="footer-contact-text text-[13px] font-medium text-text">
-                      {item.text}
-                    </div>
-                    {idx === 0 && (
+          {/* Contact */}
+          <div>
+            <h2 className="footer-heading">{t('footer.contact_title')}</h2>
+            <ul className="flex flex-col gap-4">
+              {contactItems.map(({ icon: Icon, text, copy }) => (
+                <li key={text} className="flex items-center gap-3">
+                  <Icon width={16} height={16} className="text-accent-blue shrink-0" aria-hidden="true" />
+                  {copy ? (
+                    <a href={`mailto:${text}`} className="footer-contact-text footer-contact-link">
+                      {text}
+                    </a>
+                  ) : (
+                    <span className="footer-contact-text">{text}</span>
+                  )}
+                  {copy && (
+                    <>
                       <button
+                        type="button"
                         onClick={handleCopyEmail}
-                        title={copiedEmail ? t('footer.contact_copy_email') : t('footer.contact_copy_email')}
-                        className={`ml-auto inline-flex items-center gap-1.5 px-2 py-1 text-[11px] font-mono border transition-all duration-200 ${
-                          copiedEmail
-                            ? 'text-accent-blue border-accent-blue bg-[color-mix(in_srgb,var(--brand-blue)_12%,transparent)]'
-                            : 'text-muted border-line hover:text-text hover:border-line-2'
-                        }`}
+                        aria-label={t('footer.contact_copy_email')}
+                        title={t('footer.contact_copy_email')}
+                        className={`footer-copy ${copiedEmail ? 'is-copied' : ''}`}
                       >
                         {copiedEmail ? <IconCheck width={11} height={11} /> : <IconCopy width={11} height={11} />}
                       </button>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+                      <span className="sr-only" aria-live="polite">
+                        {copiedEmail ? t('footer.email_copied') : ''}
+                      </span>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="footer-col">
-            <p className="font-mono text-[11px] font-semibold tracking-[0.1em] uppercase text-accent-blue mb-5">
-              {t('footer.project_title')}
-            </p>
+          {/* Project */}
+          <div className="flex flex-col">
+            <h2 className="footer-heading">{t('footer.project_title')}</h2>
+            <p className="text-lg font-bold text-text tracking-tight mb-1">{t('footer.project_headline')}</p>
+            <p className="text-[15px] font-semibold text-accent-blue mb-2">{t('footer.project_sub')}</p>
+            <p className="text-[13px] text-muted leading-relaxed mb-4">{t('footer.project_desc')}</p>
+            <Button
+              variant="primary"
+              size="md"
+              href={WHATSAPP_URL}
+              external
+              leadingIcon={<img src="/icons/social/whatsapp-icon.svg" alt="" width={16} height={16} />}
+              className="w-full mt-auto"
+            >
+              {t('footer.cta')}
+            </Button>
+          </div>
 
-            <div className="flex flex-col flex-1">
-              <p className="text-lg font-bold text-text mb-1 tracking-tight">
-                {t('footer.project_headline')}
-              </p>
-              <p className="text-[15px] font-semibold text-accent-blue mb-2.5">
-                {t('footer.project_sub')}
-              </p>
-              <p className="text-xs text-muted leading-relaxed mb-5">
-                {t('footer.project_desc')}
-              </p>
-
-              <Button
-                variant="primary"
-                size="md"
-                href={whatsappUrl}
-                external
-                leadingIcon={<IconWhatsapp width={16} height={16} />}
-                className="w-full mt-auto"
-              >
-                {t('footer.cta')}
-              </Button>
-            </div>
+          {/* Social */}
+          <div>
+            <h2 className="footer-heading">{t('footer.follow')}</h2>
+            <ul className="flex flex-wrap gap-2.5">
+              {SOCIAL_LINKS.map(({ label, href, icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
+                    className="footer-social"
+                  >
+                    <img src={icon} alt="" width={20} height={20} loading="lazy" decoding="async" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <div className="h-px bg-line my-10" />
-
-        <div className="flex flex-col items-center justify-center gap-4">
-          <div className="flex gap-x-8 gap-y-3 flex-wrap justify-center items-center">
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Symmetrical Code</span>
+          <div className="flex items-center gap-5">
             {(
               [
-                { to: '/privacidad', label: t('footer.privacy') },
                 { to: '/terminos', label: t('footer.terms') },
-              ] as { to: string; label: string }[]
+                { to: '/privacidad', label: t('footer.privacy') },
+              ] as const
             ).map(({ to, label }) => (
-              <Button key={to} variant="link" size="sm" to={to} className="footer-legal-link">
+              <Link key={to} to={to} className="footer-link" aria-current={pathname === to ? 'page' : undefined}>
                 {label}
-                <svg className="footer-legal-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4 12 12 4M6 4h6v6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </Button>
+              </Link>
             ))}
           </div>
-
-          <span className="font-mono text-[11px] text-subtle">
-            © Symmetrical Code {new Date().getFullYear()}
-          </span>
         </div>
       </div>
 
-      <style>{`
-        /* Same diagonal arrow and hover as the team portfolio links. */
-        .footer-legal-arrow {
-          flex: none;
-          color: var(--muted);
-          transition: transform 0.18s ease, color 0.18s ease;
+      <style dangerouslySetInnerHTML={{ __html: `
+        .footer {
+          border-top: 1px solid var(--line);
+          padding-top: 40px;
         }
-        .footer-legal-link:hover .footer-legal-arrow,
-        .footer-legal-link:focus-visible .footer-legal-arrow {
-          transform: translate(2px, -2px);
-          color: var(--brand-cyan);
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .footer-legal-arrow { transition: none; }
-        }
-
         .footer-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-          gap: 40px;
-          margin-bottom: 40px;
-          align-items: start;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 32px;
+          padding-bottom: 32px;
         }
-
-        .footer-col {
-          display: flex;
-          flex-direction: column;
+        @media (min-width: 640px) {
+          .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-
-        @media (max-width: 768px) {
+        @media (min-width: 1024px) {
           .footer-grid {
-            gap: 30px;
-            margin-bottom: 30px;
-          }
-
-          .footer-col {
-            min-width: 0;
+            grid-template-columns: auto minmax(0, 1.15fr) minmax(0, 1fr) auto;
+            gap: 56px;
+            align-items: start;
           }
         }
-      `}</style>
+        .footer-brand { display: flex; align-items: flex-start; }
+
+        .footer-heading {
+          font-family: var(--ff-mono);
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: var(--brand-blue-text);
+          margin-bottom: 18px;
+        }
+        .footer-contact-text { font-size: 13px; font-weight: 500; color: var(--text); }
+        .footer-contact-link:hover,
+        .footer-contact-link:focus-visible { color: var(--brand-blue-text); }
+
+        .footer-copy {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 26px;
+          height: 26px;
+          margin-left: auto;
+          border: 1px solid var(--line);
+          color: var(--muted);
+          transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        .footer-copy:hover { color: var(--text); border-color: var(--line-2); }
+        .footer-copy.is-copied { color: var(--brand-blue-text); border-color: var(--brand-blue); }
+
+        .footer-social {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 42px;
+          height: 42px;
+          border: 1px solid var(--line);
+          background: var(--surface, transparent);
+          transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .footer-social:hover,
+        .footer-social:focus-visible { border-color: var(--line-2); transform: translateY(-2px); }
+
+        .footer-bottom {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px 24px;
+          padding: 16px 0 20px;
+          border-top: 1px solid var(--line);
+          font-size: 12.5px;
+          color: var(--muted);
+        }
+        .footer-link { color: var(--muted); transition: color 0.18s ease; }
+        .footer-link:hover,
+        .footer-link:focus-visible,
+        .footer-link[aria-current='page'] { color: var(--text); }
+
+        @media (prefers-reduced-motion: reduce) {
+          .footer-copy, .footer-social, .footer-link { transition: none; }
+          .footer-social:hover { transform: none; }
+        }
+      ` }} />
     </footer>
   );
 }

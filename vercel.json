@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/servicios/automatizacion-analitica", "destination": "/servicios/nube-aws", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/proyectos", "destination": "/proyectos/index.html" },
     { "source": "/servicios/:slug", "destination": "/servicios/:slug/index.html" },
@@ -17,7 +20,7 @@
         { "key": "X-Frame-Options", "value": "DENY" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://va.vercel-scripts.com; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+          "value": "default-src 'self'; script-src 'self' 'sha256-9+xG90NRhoZgIBtKPSdQj8EBh+MZGPQHwjhPNTRofxU=' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://va.vercel-scripts.com; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
         }
       ]
     }

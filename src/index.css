@@ -16,17 +16,21 @@ html.dark {
   --card-bg: rgba(25, 95, 193, 0.03);
 
   /* Design-spec tokens (dark = default) */
-  --bg: #05070b;
-  --surface: #0a0e16;
-  --raised: #121a28;
+  --bg: #000000;
+  --surface: #050a14;
+  --raised: #0b1526;
   --line: rgba(214, 226, 245, 0.09);
   --line-2: rgba(214, 226, 245, 0.19);
-  --text: #e6ecf5;
-  --muted: #8c97aa;
-  --subtle: #5e687b;
+  --text: #ffffff;
+  --muted: #9aabc4;
+  --subtle: #7c879c;
   --brand-blue: #005cfd;
+  /* Brand blue for text: #005cfd is 3.8:1 on --bg, below the 4.5:1 minimum for small text. */
+  --brand-blue-text: #3b82ff;
   --brand-blue-hover: #1f70ff;
   --brand-cyan: #02e0fb;
+  /* Logo cyan for decoration only; light-theme text uses --brand-cyan. */
+  --cyan-pure: #02e0fb;
   --brand-deep: #003aae;
   --on-brand: #ffffff;
   --focus: #02e0fb;
@@ -34,21 +38,22 @@ html.dark {
   --glow: rgba(0, 92, 253, 0.45);
   --glow-2: rgba(2, 224, 251, 0.22);
 
-  --ff-display: 'Syne Variable', 'Syne', 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --ff-text: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ff-display: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --ff-text: 'Mona Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ff-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 }
 
 html.light {
-  --bg: #f5f7fa;
-  --surface: #ffffff;
+  --bg: #ffffff;
+  --surface: #f6faff;
   --raised: #e9eef5;
   --line: rgba(10, 22, 46, 0.1);
   --line-2: rgba(10, 22, 46, 0.2);
-  --text: #0a0f1a;
-  --muted: #566175;
-  --subtle: #8a93a4;
+  --text: #000000;
+  --muted: #4a5a74;
+  --subtle: #5f687a;
   --brand-blue: #0052e6;
+  --brand-blue-text: #0052e6;
   --brand-blue-hover: #0046c8;
   --brand-cyan: #0089b8;
   --brand-deep: #003aae;
@@ -65,15 +70,19 @@ html.light {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Theme "wave": the new snapshot is revealed by a clip-path circle animated from JS
+   (ThemeContext). Disable the default crossfade so it does not fight the reveal. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--ff-text);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::-webkit-scrollbar {
@@ -81,7 +90,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #020408;
+  background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -235,13 +244,13 @@ body {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.7rem;
   letter-spacing: 0.3em;
-  color: var(--cyan);
+  color: var(--brand-blue-text);
   text-transform: uppercase;
 }
 
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -291,13 +300,10 @@ main,
    LIGHT THEME (#F5F7FB base + #195fc1 blue)
    ============================================ */
 html.light body {
-  background-color: #F5F7FB !important;
-  color: #1e293b !important;
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
 }
 
-html.light ::-webkit-scrollbar-track {
-  background: #F5F7FB;
-}
 
 html.light ::-webkit-scrollbar-thumb {
   background: rgba(25, 95, 193, 0.4);
@@ -330,27 +336,11 @@ html.light .text-white\/5 {
   color: #94A3B8 !important;
 }
 
-/* Light Surface Cards (orbit-card is owned by ServicesSection.tsx). No
-   border override here anymore: the card's ring is the cut-corner CutCard
-   treatment (CutCard.css), driven by --line-2 / the per-service accent. */
-html.light .orbit-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 245, 255, 0.78) 100%) !important;
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-  box-shadow: 0 16px 40px -12px rgba(25, 95, 193, 0.12), inset 0 1.5px 0 0 rgba(255, 255, 255, 1), inset 0 -1px 0 0 rgba(25, 95, 193, 0.08) !important;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-
-html.light .orbit-card:hover {
-  box-shadow: 0 20px 48px -10px rgba(25, 95, 193, 0.22), inset 0 1.5px 0 0 rgba(255, 255, 255, 1), inset 0 0 15px rgba(25, 95, 193, 0.08) !important;
-}
-
 /* Light Project Card Hovers */
 html.light article:hover .font-syne,
 html.light article:hover h3,
 html.light article:hover h4,
-html.light .group:hover .group-hover\:text-\[\#195fc1\],
-html.light .group:hover [class*="group-hover:text-[#195fc1]"] {
+html.light .group:hover .group-hover\:text-accent-blue {
   color: #195fc1 !important;
 }
 
@@ -418,42 +408,25 @@ html.light .detail-modal-card p {
    now token-based (see TeamSection.tsx, ProjectWorkflow.tsx) — no
    light-theme override needed. */
 
-/* Light Services Section */
-html.light #services h2 {
-  color: #0B132B !important;
-}
-
-html.light #services p {
-  color: #334155 !important;
-}
-
-html.light .orbit-card h3 {
-  color: #0B132B !important;
-}
-
-html.light .orbit-card p {
-  color: #475569 !important;
-}
-
 /* Light Projects Section */
-html.light #projects h2,
-html.light #projects article h3 {
+html.light #projects:not(.work) h2,
+html.light #projects:not(.work) article h3 {
   color: #0B132B !important;
 }
 
-html.light #projects h2 .count-highlight {
+html.light #projects:not(.work) h2 .count-highlight {
   color: #195fc1 !important;
 }
 
-html.light #projects > div > div p,
-html.light #projects article p {
+html.light #projects:not(.work) > div > div p,
+html.light #projects:not(.work) article p {
   color: #475569 !important;
 }
 
-html.light #projects article:hover h3,
-html.light #projects article:hover h4,
-html.light #projects .group:hover h3,
-html.light #projects .group:hover h4,
+html.light #projects:not(.work) article:hover h3,
+html.light #projects:not(.work) article:hover h4,
+html.light #projects:not(.work) .group:hover h3,
+html.light #projects:not(.work) .group:hover h4,
 html.light #gallery-scroll article:hover h4 {
   color: #195fc1 !important;
 }
@@ -465,4 +438,23 @@ html.light #gallery-scroll article:hover h4 {
    already reads fine. */
 html.dark .logo--mono {
   filter: invert(1);
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 700;
+  padding: 12px 18px;
+  background: var(--brand-blue);
+  color: var(--on-brand);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
 }

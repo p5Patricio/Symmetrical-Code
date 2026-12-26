@@ -57,10 +57,20 @@ export default function ChatWidget({ forceVisible = false }: ChatWidgetProps) {
 
   useEffect(() => {
     if (dismissed) return;
-    const timer = setTimeout(() => {
-      setShowTooltip(true);
-    }, 2000);
-    return () => clearTimeout(timer);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    // Heroes fill the screen and offer WhatsApp themselves; the hint waits until they leave.
+    const waitForRoom = () => {
+      const hero = document.querySelector('.hero, .sv-hero');
+      if (hero && hero.getBoundingClientRect().bottom > window.innerHeight * 0.3) return;
+      window.removeEventListener('scroll', waitForRoom);
+      timer = setTimeout(() => setShowTooltip(true), 2000);
+    };
+    window.addEventListener('scroll', waitForRoom, { passive: true });
+    waitForRoom();
+    return () => {
+      window.removeEventListener('scroll', waitForRoom);
+      clearTimeout(timer);
+    };
   }, [dismissed]);
 
   const handleDismiss = (e: React.MouseEvent) => {

@@ -1,46 +1,88 @@
-import type { CSSProperties } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Button from '../ui/Button';
-import SymmetryBackdrop from '../ui/SymmetryBackdrop';
+import FluteCanvas, { type FluteTick } from '../flute/FluteCanvas';
+import FlowerStage from './FlowerStage';
+import type { Flower } from '../../data/flowers';
+import { tonesOf } from '../../lib/flute/accent';
+import { createFollower } from '../../lib/flute/follow';
+import { BLOOM, IN_VIEW, bloomProfile, releaseBorders, smooth } from '../../lib/flute/profiles';
+import type { FluteFrame } from '../../lib/flute/scene';
 
 interface ServiceHeroProps {
-  heroBadge: string;
   title: string;
-  tagline: string;
-  whatsappUrl: string;
+  lead: string;
+  statement: string;
+  whatsapp: string;
+  flower: Flower;
+  flowerAlt: string;
+  accent: string;
+  accentDeep: string;
 }
 
-/** Hero shared by every service page: single left-aligned column over the
- * symmetry-axis backdrop tinted with the service accent. */
-export default function ServiceHero({ heroBadge, title, tagline, whatsappUrl }: ServiceHeroProps) {
+/**
+ * The flower opens and pushes the glass aside as the page scrolls, and lends its colour
+ * to the columns around it. The text scrolls over the pinned scene.
+ */
+export default function ServiceHero(props: ServiceHeroProps) {
+  const { title, lead, statement, whatsapp, flower, flowerAlt, accent, accentDeep } = props;
   const { t } = useTranslation();
+  const ref = useRef<HTMLElement>(null);
+  const [follow] = useState(() => ({ open: createFollower(), below: createFollower() }));
+
+  const progress = useCallback(() => {
+    const hero = ref.current;
+    const travel = hero ? hero.offsetHeight - window.innerHeight : 0;
+    if (!hero || travel < 1) return 0;
+    return Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / travel));
+  }, []);
+
+  const driver = useCallback(
+    (frame: FluteFrame, tick: FluteTick) => {
+      const { width, height, dt, still } = tick;
+      const under = window.innerHeight - (ref.current?.getBoundingClientRect().bottom ?? 0);
+      const spot = width < BLOOM.breakpoint ? BLOOM.narrow : BLOOM.wide;
+      bloomProfile(frame, {
+        width,
+        height,
+        open: still ? 0.6 : smooth(0, 1, follow.open(progress(), dt)),
+        enter: still ? 1 : Math.min(1, tick.age / 1.5),
+      });
+      releaseBorders(frame, {
+        height,
+        below: still ? IN_VIEW : follow.below(Math.max(0, under), dt),
+        mirror: true,
+      });
+      frame.gain = 1;
+      frame.accent = {
+        ...tonesOf(accent, accentDeep),
+        box: [width * spot.x, height * spot.y, Math.max(width * 0.3, height * 0.62)],
+      };
+    },
+    [accent, accentDeep, follow, progress],
+  );
 
   return (
-    <div
-      className="relative isolate overflow-hidden max-w-[820px] py-10 sm:py-14"
-      style={{ '--glow': 'var(--svc-glow-tint)', '--glow-2': 'var(--svc-glow-2-tint)' } as CSSProperties}
-    >
-      <SymmetryBackdrop />
-      {/* The title scales with its own column (container query units), not the
-          viewport: 13.4em fits the widest word across all service titles
-          ("Implementación", 12.94em in Syne 800), so words never split. */}
-      <div className="relative z-10 min-w-0 [container-type:inline-size]">
-        <span className="block font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[var(--svc-accent)] mb-4">
-          {heroBadge}
-        </span>
-        <h1 className="font-syne font-extrabold text-text leading-[1.02] tracking-[-0.02em] text-balance [font-size:clamp(22px,calc(100cqi/13.4),64px)] [hyphens:manual] mb-5">
-          {title}
-        </h1>
-        <p className="text-muted text-lg sm:text-xl leading-relaxed max-w-[60ch] mb-8">{tagline}</p>
-        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-          <Button variant="primary" size="lg" href={whatsappUrl} external arrow>
-            {t('serviceDetail.cta_whatsapp')}
-          </Button>
-          <Button variant="secondary" size="lg" href="#deliverables">
-            {t('serviceDetail.cta_deliverables')}
-          </Button>
-        </div>
+    <header ref={ref} className="sv-hero">
+      <div className="sv-hero__stage">
+        <FluteCanvas driver={driver} />
+        <FlowerStage flower={flower} alt={flowerAlt} progress={progress} />
       </div>
-    </div>
+      <div className="sv-hero__text">
+        <div className="sv-hero__intro">
+          <h1 className="sv-hero__title">{title}</h1>
+          <p className="sv-hero__lead">{lead}</p>
+          <div className="sv-hero__actions">
+            <Button variant="primary" size="lg" href={whatsapp} external>
+              {t('serviceDetail.cta_whatsapp')}
+            </Button>
+            <Button variant="secondary" size="lg" href="#deliverables">
+              {t('serviceDetail.cta_deliverables')}
+            </Button>
+          </div>
+        </div>
+        <p className="sv-hero__statement">{statement}</p>
+      </div>
+    </header>
   );
 }

@@ -13,19 +13,15 @@
     "language_toggle": "Switch language"
   },
   "hero": {
-    "label": "Software Development Studio",
     "cta_primary": "Request a Quote",
-    "cta_secondary": "Explore services",
-    "stat_1_label": "We define the idea before building",
-    "stat_2_label": "Useful design + clean code",
-    "stat_3_label": "A foundation ready to grow",
-    "location": "Guanajuato, Mexico · Remote",
-    "availability": "Open to new projects"
+    "line_in": "An idea goes in.",
+    "line_out": "Software comes out.",
+    "lead": "We are a studio in Guanajuato, Mexico. We design and build systems, websites and apps around your business.",
+    "cta_projects": "See projects"
   },
   "services": {
-    "label": "Our Services",
-    "title": "Custom Development Services",
-    "subtitle": "From code to deployment: the services your business needs to grow.",
+    "title": "Six ways to put it to work",
+    "subtitle": "Pick the one closest to what you need. If you are not sure, ask us.",
     "items": [
       {
         "slug": "software-empresarial",
@@ -43,12 +39,13 @@
           "Data Migration",
           "Role Controls",
           "Centralized Hub"
-        ]
+        ],
+        "short": "Internal systems"
       },
       {
         "slug": "inteligencia-artificial",
         "title": "AI Implementation for Business",
-        "description": "24/7 intelligent assistants, automated invoice extraction, and custom AI automation grounded in your actual data.",
+        "description": "Assistants that answer from your own business information, automatic reading of invoices and documents, and fewer tasks done by hand.",
         "longDescription": "We integrate cutting-edge language models and private models grounded on your company manuals, catalogs, and policies. Accurate answers grounded in your documents, automated data extraction, and computer vision.",
         "highlights": [
           "24/7 customer support with your real knowledge base (RAG)",
@@ -57,34 +54,38 @@
           "Computer vision and automated quality control"
         ],
         "bullets": [
-          "24/7 AI Agents",
+          "AI agents",
           "PDF/Invoice OCR",
           "Private Models",
           "Answers Grounded in Your Documents"
-        ]
+        ],
+        "short": "Artificial intelligence"
       },
       {
         "slug": "desarrollo-web-movil",
         "title": "Web & Mobile App Development",
-        "description": "Sub-second load websites that convert visitors, payment gateways, and mobile apps for iOS and Android.",
-        "longDescription": "We build modern digital experiences, ranging from high-conversion landing pages to full SaaS platforms and mobile apps on iOS and Android with single-codebase efficiency.",
+        "description": "Fast websites, interactive 3D web experiences, payment gateways, and mobile apps for iOS and Android.",
+        "longDescription": "We build modern digital experiences, ranging from high-conversion landing pages to full SaaS platforms, interactive 3D web viewers, and mobile apps on iOS and Android with single-codebase efficiency.",
         "highlights": [
           "Fast loading optimized for every screen",
           "iOS and Android mobile apps in Flutter and React",
+          "Interactive 3D web experiences and product viewers (Three.js / WebGL)",
           "Payment checkout integration (Stripe, cards, bank transfers)",
           "Engineered for high search engine visibility (SEO)"
         ],
         "bullets": [
           "High-Converting Web",
           "iOS & Android Apps",
+          "Interactive 3D Web",
           "Online Payments",
           "Technical SEO"
-        ]
+        ],
+        "short": "Web and apps"
       },
       {
         "slug": "ciberseguridad",
         "title": "Cybersecurity & Tech Advisory",
-        "description": "Hardening for existing software, vulnerability auditing, automated offsite backups, and bank-grade data encryption.",
+        "description": "Hardening for existing software, vulnerability auditing, backups, and data encryption.",
         "longDescription": "Digital security is essential to safeguard your business from ransomware, database breaches, and regulatory fines. We audit existing systems, shield APIs, and advise leadership before major technical investments.",
         "highlights": [
           "Security auditing and hardening for existing systems",
@@ -97,7 +98,8 @@
           "Data Encryption",
           "Disaster Recovery",
           "Senior Advisory"
-        ]
+        ],
+        "short": "Cybersecurity"
       },
       {
         "slug": "diseno-ui-ux",
@@ -115,147 +117,136 @@
           "Frictionless UX",
           "Mobile-First",
           "Design Systems"
-        ]
+        ],
+        "short": "UI/UX design"
       },
       {
-        "slug": "automatizacion-analitica",
-        "title": "Automation, Analytics & Reporting",
-        "description": "WhatsApp automation, multi-tool API connections, manual task elimination, and live executive dashboards.",
-        "longDescription": "We bridge your business tools into seamless automated workflows. We connect your store with WhatsApp, payment gateways, electronic invoicing, and inventory so sales process automatically with real-time KPI visibility.",
+        "slug": "nube-aws",
+        "title": "AWS Cloud Implementations",
+        "description": "Reporting, security, AI development and deployment, serverless automation, and migrations on Amazon Web Services.",
+        "longDescription": "We design and build infrastructure and workloads on Amazon Web Services: dashboards with QuickSight and Athena, security with IAM, WAF, and GuardDuty, AI workloads on Bedrock or SageMaker, and automation with Lambda, Step Functions, and EventBridge.",
         "highlights": [
-          "Automated WhatsApp notifications and confirmations",
-          "Elimination of repetitive manual data entry",
-          "Real-time revenue and sales performance dashboards",
-          "Multi-tool connection using APIs and Webhooks"
+          "Cloud dashboards and reporting with QuickSight and Athena",
+          "Security with IAM, WAF, GuardDuty, and private networking",
+          "AI development and deployment on Bedrock and SageMaker",
+          "Serverless automation with Lambda, Step Functions, and EventBridge"
         ],
         "bullets": [
-          "WhatsApp Autopilot",
-          "Seamless Workflows",
-          "Live Dashboards",
-          "API Integrations"
-        ]
+          "Reporting & Data",
+          "AWS Security",
+          "Cloud AI",
+          "Serverless Automation"
+        ],
+        "short": "AWS cloud"
       }
-    ]
+    ],
+    "view_detail": "See the full service"
   },
   "projects": {
-    "label": "Our work",
-    "title": "Projects",
-    "subtitle": "Real solutions for real problems. Every project is an opportunity to exceed expectations.",
-    "view_demo": "View demo",
-    "view_detail": "View detail",
-    "view_all": "Full gallery",
-    "gallery": "Gallery",
-    "source": "Source",
-    "gallery_label": "Complete portfolio",
-    "gallery_title": "All projects",
-    "filter_all": "All",
+    "source": "View code",
     "back": "Back to site",
-    "case_label": "Project case",
-    "prev_short": "Previous",
-    "next_short": "Next"
+    "landing_title": "What has come out",
+    "landing_subtitle": "Real screens from projects we designed and built.",
+    "visit": "Visit site",
+    "view_all_count": "See all {{count}} projects",
+    "page_line_in": "These were ideas.",
+    "page_line_out": "Now they’re software.",
+    "page_lead": "{{count}} projects across websites, apps, internal systems, games and artificial intelligence.",
+    "filter_aria": "Filter projects by type",
+    "category": {
+      "all": "All",
+      "web": "Web",
+      "mobile": "Mobile apps",
+      "system": "Systems",
+      "ai": "Artificial intelligence",
+      "game": "Games"
+    },
+    "more_title": "More projects",
+    "more_note": "The covers of these projects are illustrations.",
+    "open": "View project",
+    "screens": "{{count}} screens",
+    "screen_alt": "{{title}}, screen {{n}} of {{total}}",
+    "art_alt": "Illustration for {{title}}",
+    "viewer_close": "Close project",
+    "prev_screen": "Previous screen",
+    "next_screen": "Next screen",
+    "prev_project": "Previous project",
+    "next_project": "Next project",
+    "source_backend": "View server code"
   },
   "team": {
-    "label": "Our Team",
-    "title": "Why Symmetrical Code?",
-    "subtitle": "We combine high-level software engineering with a comprehensive approach geared towards empowering your business.",
-    "workflow_label": "METHODOLOGY // 4-STAGE PIPELINE",
-    "workflow_title": "How we bring your projects to life",
-    "workflow_subtitle": "A transparent and structured engineering process: zero ambiguity, fixed budgets, and functional progress every two weeks.",
+    "title": "You talk to the people who build it",
+    "subtitle": "We are three engineers. Whoever hears your idea is whoever writes the code.",
+    "workflow_title": "Half yours, half ours",
+    "workflow_subtitle": "Four phases. In each one you know your part and what you get.",
     "workflow_phase_label": "Phase",
-    "workflow_touchpoint_label": "Your part",
+    "workflow_touchpoint_label": "What you do",
     "workflow_deliverables_label": "What you get",
     "workflow_steps": [
       {
         "id": "analysis",
-        "step": "STAGE_01",
-        "status": "DIAGNOSTIC",
-        "title": "Analysis & Requirements",
-        "tagline": "In-depth diagnostic & technical feasibility",
-        "description": "We deconstruct your operational bottleneck. We audit existing workflows and translate business needs into rigorous, unambiguous software engineering specifications.",
+        "title": "Understand the problem",
+        "description": "We look at how you work today and turn what you need into clear, written requirements.",
+        "touchpoint": "A discovery session with us",
         "deliverables": [
-          "Technical SRS Document",
-          "Data Flow Diagram (DFD)",
-          "Feasibility & Stack Matrix"
-        ],
-        "touchpoint": "1-on-1 Discovery Workshop",
-        "badge": "0% Ambiguity"
+          "Requirements document",
+          "Map of your processes",
+          "Technical proposal"
+        ]
       },
       {
         "id": "scope",
-        "step": "STAGE_02",
-        "status": "BLUEPRINT",
-        "title": "Scope Definition & Design",
-        "tagline": "Data architecture & fixed budget agreement",
-        "description": "We model relational databases and design interactive UX/UI prototypes in Figma. We lock in a sprint schedule with fixed costs: you know what you get, when, and at what price.",
+        "title": "Design and agree",
+        "description": "You try a prototype before any code exists. We agree on scope, schedule and cost.",
+        "touchpoint": "You try the prototype and approve the scope",
         "deliverables": [
-          "Interactive Figma Prototype",
-          "Entity-Relationship Model (ERD)",
-          "Locked Sprint Roadmap"
-        ],
-        "touchpoint": "Prototype Sign-off & Contract",
-        "badge": "Fixed Budget"
+          "Clickable Figma prototype",
+          "Data model",
+          "Schedule and cost"
+        ]
       },
       {
         "id": "development",
-        "step": "STAGE_03",
-        "status": "IN SPRINTS",
-        "title": "Development & Engineering",
-        "tagline": "Modular code, CI/CD & bi-weekly demos",
-        "description": "We build under clean architecture principles and automated testing. Continuous deployments to private staging environments allow you to validate real progress every 14 days.",
+        "title": "Build",
+        "description": "We build in parts, with automated tests. You see working progress every two weeks.",
+        "touchpoint": "You try each release and tell us what to adjust",
         "deliverables": [
-          "Modular Clean Codebase",
-          "Private Staging Environment",
-          "Unit & Security Test Suites"
-        ],
-        "touchpoint": "Bi-weekly live sprint demos",
-        "badge": "Working Sprints"
+          "Private test environment",
+          "Progress every two weeks",
+          "Reviewed, tested code"
+        ]
       },
       {
         "id": "delivery",
-        "step": "STAGE_04",
-        "status": "PRODUCTION",
-        "title": "Final Delivery & Deployment",
-        "tagline": "Cloud launch, 100% code ownership & warranty",
-        "description": "Production launch on high-availability cloud infrastructure with SSL and automated-alert monitoring. We transfer 100% intellectual property, train your team, and back the system with a warranty defined in the contract.",
+        "title": "Deliver",
+        "description": "We launch the system, train your team and hand over the whole repository.",
+        "touchpoint": "A training session with your team",
         "deliverables": [
-          "Production Cloud Deployment",
-          "100% Code Ownership Transfer",
-          "Contract-Defined Warranty & Support"
-        ],
-        "touchpoint": "Go-Live + Hands-on Training",
-        "badge": "100% Your Code"
+          "System in production",
+          "100% of the code is yours",
+          "Warranty defined in the contract"
+        ]
       }
     ],
-    "institutions_label": "TECHNICAL BACKGROUND & EDUCATION",
-    "institutions_title": "Technical training",
-    "institutions_desc": "Our team unites rigorous formal software engineering with hands-on mastery of industry-leading cloud and web technologies.",
+    "institutions_title": "Where we trained",
     "institutions": [
       {
         "id": "ugto",
-        "name": "Universidad de Guanajuato",
-        "badge": "Alma Mater · Engineering",
-        "description": "Mathematical foundations, computer science, high-performance algorithms, and formal software engineering principles."
+        "name": "Universidad de Guanajuato"
       },
       {
         "id": "santander",
-        "name": "Santander Open Academy",
-        "badge": "Specialization & Scholarships",
-        "description": "International technical excellence programs, cybersecurity, and agile development endorsed by Santander Universities."
+        "name": "Santander Open Academy"
       },
       {
         "id": "aws",
-        "name": "Amazon Web Services",
-        "badge": "Cloud & Infrastructure",
-        "description": "Distributed cloud architecture, high availability, microservices, perimeter security, and resilient serverless setups."
+        "name": "Amazon Web Services"
       },
       {
         "id": "udemy",
-        "name": "Udemy",
-        "badge": "Continuous Mastery",
-        "description": "Continuous specialized training across cutting-edge frameworks, advanced architectural patterns, and modern full-stack tools."
+        "name": "Udemy"
       }
     ],
-    "members_label": "Meet the team",
     "members_link_aria": "{{name}}'s portfolio (opens in a new tab)",
     "members": [
       {
@@ -279,23 +270,20 @@
     ]
   },
   "serviceDetail": {
-    "breadcrumb_aria": "Breadcrumb",
+    "flower_alt": "3D {{name}}, the flower that represents this service",
     "not_found_title": "Service not found",
     "not_found_desc": "The service you are looking for does not exist or was moved.",
     "not_found_cta": "Back to services",
     "cta_whatsapp": "Quote via WhatsApp",
     "cta_deliverables": "What's included",
-    "next_service": "Next service",
-    "next_service_aria": "Next service: {{name}}",
     "whatsapp_quote_message": "Hello, I would like to request a quote for {{title}}.",
-    "solutions_eyebrow": "What We Focus On",
-    "solutions_title": "What we focus on for your business",
-    "deliverables_eyebrow": "What You Get",
-    "deliverables_title": "What you receive when working with us",
-    "stack_eyebrow": "Tech Stack",
-    "stack_title": "Technology & tools",
-    "stack_description": "We work with production-grade technology built for high scalability and long-term support.",
-    "other_services_eyebrow": "Other Services"
+    "solutions_title": "What we solve",
+    "deliverables_title": "What you get",
+    "stack_title": "What we build it with",
+    "for_title": "Who it’s for",
+    "faq_title": "Before we start",
+    "others_title": "Other services",
+    "all_services": "See all services"
   },
   "legal": {
     "eyebrow": "Legal",
@@ -312,80 +300,131 @@
         {
           "title": "Data controllers",
           "blocks": [
-            { "type": "p", "text": "Patricio Antonio García Pérez Vela, Mario Jesús Delgado Hernández and Eduardo Estrada Estrada, who operate under the trade name Symmetrical Code, are the controllers responsible for processing your personal data." },
-            { "type": "p", "text": "Contact email: {{email}}." }
+            {
+              "type": "p",
+              "text": "Patricio Antonio García Pérez Vela, Mario Jesús Delgado Hernández and Eduardo Estrada Estrada, who operate under the trade name Symmetrical Code, are the controllers responsible for processing your personal data."
+            },
+            {
+              "type": "p",
+              "text": "Contact email: {{email}}."
+            }
           ]
         },
         {
           "title": "Personal data we process",
           "blocks": [
-            { "type": "p", "text": "We only process the data you decide to share with us when you write to us on WhatsApp or by email: name, phone number, email address, your company's name (if you share it), and the project information you include in the conversation. We do not request sensitive personal data; please do not send it in your messages. Browsing the site also generates technical visit data, described in section 6." }
+            {
+              "type": "p",
+              "text": "We only process the data you decide to share with us when you write to us on WhatsApp or by email: name, phone number, email address, your company's name (if you share it), and the project information you include in the conversation. We do not request sensitive personal data; please do not send it in your messages. Browsing the site also generates technical visit data, described in section 6."
+            }
           ]
         },
         {
           "title": "Purposes",
           "blocks": [
-            { "type": "p", "text": "We use your data to: (a) respond to your inquiries; (b) prepare and send you quotes; (c) coordinate, develop, and follow up on the projects you contract with us. All of these purposes are necessary to handle your request or the service relationship you establish with us. We do not use your data for advertising, newsletters, or promotions. If we ever wanted to, we would update this notice and ask for your consent beforehand." }
+            {
+              "type": "p",
+              "text": "We use your data to: (a) respond to your inquiries; (b) prepare and send you quotes; (c) coordinate, develop, and follow up on the projects you contract with us. All of these purposes are necessary to handle your request or the service relationship you establish with us. We do not use your data for advertising, newsletters, or promotions. If we ever wanted to, we would update this notice and ask for your consent beforehand."
+            }
           ]
         },
         {
           "title": "Where your data is stored and who else is involved",
           "blocks": [
-            { "type": "p", "text": "We do not keep client or prospect databases. Your data lives only:" },
-            { "type": "ul", "items": [
-              "in WhatsApp conversations, a Meta service. When you write to us on WhatsApp, your communication is also governed by WhatsApp's privacy notice;",
-              "in our email: {{email}} is a forwarding address managed by our domain provider, Porkbun, to the controllers' personal mailboxes."
-            ] },
-            { "type": "p", "text": "These providers, some located outside Mexico, process the information only to provide their service. We do not sell, rent, or transfer your data to third parties for their own purposes; we would only share it if a competent authority requires it by law." }
+            {
+              "type": "p",
+              "text": "We do not keep client or prospect databases. Your data lives only:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "in WhatsApp conversations, a Meta service. When you write to us on WhatsApp, your communication is also governed by WhatsApp's privacy notice;",
+                "in our email: {{email}} is a forwarding address managed by our domain provider, Porkbun, to the controllers' personal mailboxes."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "These providers, some located outside Mexico, process the information only to provide their service. We do not sell, rent, or transfer your data to third parties for their own purposes; we would only share it if a competent authority requires it by law."
+            }
           ]
         },
         {
           "title": "Retention",
           "blocks": [
-            { "type": "p", "text": "We keep your conversations for as long as necessary to handle your request or your project, and for as long as applicable legal obligations require. You can ask us to delete them at any time (section 7)." }
+            {
+              "type": "p",
+              "text": "We keep your conversations for as long as necessary to handle your request or your project, and for as long as applicable legal obligations require. You can ask us to delete them at any time (section 7)."
+            }
           ]
         },
         {
           "title": "Technologies in your browser and analytics",
           "blocks": [
-            { "type": "p", "text": "This site does not use cookies. We use:" },
-            { "type": "ul", "items": [
-              "browser local storage (localStorage) to remember your light or dark theme and your language;",
-              "session storage (sessionStorage) so the WhatsApp notice does not repeat during your visit;",
-              "Vercel Web Analytics and Speed Insights, which measure visits and performance in an aggregated, cookieless way: they identify the visit with a value calculated from the request, which is discarded after 24 hours and cannot identify you."
-            ] },
-            { "type": "p", "text": "The site is hosted on Vercel, which processes technical connection data, such as the IP address, to deliver and protect the site. You can clear local storage from your browser settings." }
+            {
+              "type": "p",
+              "text": "This site does not use cookies. We use:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "browser local storage (localStorage) to remember your light or dark theme and your language;",
+                "session storage (sessionStorage) so the WhatsApp notice does not repeat during your visit;",
+                "Vercel Web Analytics and Speed Insights, which measure visits and performance in an aggregated, cookieless way: they identify the visit with a value calculated from the request, which is discarded after 24 hours and cannot identify you."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The site is hosted on Vercel, which processes technical connection data, such as the IP address, to deliver and protect the site. You can clear local storage from your browser settings."
+            }
           ]
         },
         {
           "title": "ARCO rights and withdrawal of consent",
           "blocks": [
-            { "type": "p", "text": "You can access, rectify, or cancel your data, or object to its processing (ARCO rights), or withdraw your consent, by writing to {{email}}. Your request must include:" },
-            { "type": "ul", "items": [
-              "your name and a way to respond to you;",
-              "a document proving your identity or, where applicable, your representative's;",
-              "a clear description of the data and the right you want to exercise;",
-              "anything that helps us locate your data."
-            ] },
-            { "type": "p", "text": "We will respond within a maximum of 20 business days and, if applicable, make it effective within the following 15 business days after our response. These periods may be extended once for an equal period when the case justifies it." }
+            {
+              "type": "p",
+              "text": "You can access, rectify, or cancel your data, or object to its processing (ARCO rights), or withdraw your consent, by writing to {{email}}. Your request must include:"
+            },
+            {
+              "type": "ul",
+              "items": [
+                "your name and a way to respond to you;",
+                "a document proving your identity or, where applicable, your representative's;",
+                "a clear description of the data and the right you want to exercise;",
+                "anything that helps us locate your data."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "We will respond within a maximum of 20 business days and, if applicable, make it effective within the following 15 business days after our response. These periods may be extended once for an equal period when the case justifies it."
+            }
           ]
         },
         {
           "title": "How to limit the use of your data",
           "blocks": [
-            { "type": "p", "text": "You can ask us at any time to stop contacting you or to delete your conversation, by email to {{email}} or in the same WhatsApp chat." }
+            {
+              "type": "p",
+              "text": "You can ask us at any time to stop contacting you or to delete your conversation, by email to {{email}} or in the same WhatsApp chat."
+            }
           ]
         },
         {
           "title": "Changes to this notice",
           "blocks": [
-            { "type": "p", "text": "We will publish any changes on this page along with its update date. If a change involves new purposes, we will inform you through the channel you used to contact us." }
+            {
+              "type": "p",
+              "text": "We will publish any changes on this page along with its update date. If a change involves new purposes, we will inform you through the channel you used to contact us."
+            }
           ]
         },
         {
           "title": "Authority",
           "blocks": [
-            { "type": "p", "text": "If you believe your right to personal data protection has been violated, you can turn to the Secretaría Anticorrupción y Buen Gobierno (Mexico's data protection authority), the competent authority on the matter." }
+            {
+              "type": "p",
+              "text": "If you believe your right to personal data protection has been violated, you can turn to the Secretaría Anticorrupción y Buen Gobierno (Mexico's data protection authority), the competent authority on the matter."
+            }
           ]
         }
       ]
@@ -397,62 +436,91 @@
         {
           "title": "Who we are",
           "blocks": [
-            { "type": "p", "text": "Symmetrical Code is the trade name under which Patricio Antonio García Pérez Vela, Mario Jesús Delgado Hernández and Eduardo Estrada Estrada operate. Contact: {{email}}." }
+            {
+              "type": "p",
+              "text": "Symmetrical Code is the trade name under which Patricio Antonio García Pérez Vela, Mario Jesús Delgado Hernández and Eduardo Estrada Estrada operate. Contact: {{email}}."
+            }
           ]
         },
         {
           "title": "Use of the site",
           "blocks": [
-            { "type": "p", "text": "The site is informational: it presents our services, projects, and contact channels. You agree to use it lawfully and not to attempt to damage it or access its systems without authorization." }
+            {
+              "type": "p",
+              "text": "The site is informational: it presents our services, projects, and contact channels. You agree to use it lawfully and not to attempt to damage it or access its systems without authorization."
+            }
           ]
         },
         {
           "title": "Quotes and contracts",
           "blocks": [
-            { "type": "p", "text": "The information on the site is not a binding offer. Prices, scope, timelines, deliverables, warranties, and ownership of what we develop for you are defined in writing in each project's quote or contract, which prevail over what is published here." }
+            {
+              "type": "p",
+              "text": "The information on the site is not a binding offer. Prices, scope, timelines, deliverables, warranties, and ownership of what we develop for you are defined in writing in each project's quote or contract, which prevail over what is published here."
+            }
           ]
         },
         {
           "title": "Intellectual property",
           "blocks": [
-            { "type": "p", "text": "The text, design, logos, and images on this site belong to Symmetrical Code or their respective owners and may not be reproduced without authorization. Third-party trademarks that appear on the site, such as technologies or institutions, belong to their owners." }
+            {
+              "type": "p",
+              "text": "The text, design, logos, and images on this site belong to Symmetrical Code or their respective owners and may not be reproduced without authorization. Third-party trademarks that appear on the site, such as technologies or institutions, belong to their owners."
+            }
           ]
         },
         {
           "title": "Third-party links",
           "blocks": [
-            { "type": "p", "text": "The site includes links to third-party services, such as WhatsApp, social media, and portfolios. We are not responsible for their content or policies." }
+            {
+              "type": "p",
+              "text": "The site includes links to third-party services, such as WhatsApp, social media, and portfolios. We are not responsible for their content or policies."
+            }
           ]
         },
         {
           "title": "Availability and liability",
           "blocks": [
-            { "type": "p", "text": "We try to keep the information accurate and the site available, but it may contain errors or change without notice. To the extent permitted by law, we are not liable for damages arising from the use of the site." }
+            {
+              "type": "p",
+              "text": "We try to keep the information accurate and the site available, but it may contain errors or change without notice. To the extent permitted by law, we are not liable for damages arising from the use of the site."
+            }
           ]
         },
         {
           "title": "Privacy",
           "blocks": [
-            { "type": "p-link", "before": "The processing of your data is described in our ", "linkLabel": "Privacy Notice", "to": "/privacidad", "after": "." }
+            {
+              "type": "p-link",
+              "before": "The processing of your data is described in our ",
+              "linkLabel": "Privacy Notice",
+              "to": "/privacidad",
+              "after": "."
+            }
           ]
         },
         {
           "title": "Governing law and jurisdiction",
           "blocks": [
-            { "type": "p", "text": "These terms are governed by the laws of Mexico. For any dispute, you submit to the competent courts of Guanajuato, Guanajuato." }
+            {
+              "type": "p",
+              "text": "These terms are governed by the laws of Mexico. For any dispute, you submit to the competent courts of Guanajuato, Guanajuato."
+            }
           ]
         },
         {
           "title": "Changes",
           "blocks": [
-            { "type": "p", "text": "We may update these terms. The current version is the one published on this page along with its update date." }
+            {
+              "type": "p",
+              "text": "We may update these terms. The current version is the one published on this page along with its update date."
+            }
           ]
         }
       ]
     }
   },
   "footer": {
-    "tagline": "We turn clear ideas into digital products ready to grow.",
     "follow": "Follow us",
     "contact_title": "Contact",
     "schedule": "Mon - Fri: 9:00 AM - 6:00 PM",
@@ -469,11 +537,21 @@
     "contact_email_label": "Email",
     "contact_schedule_label": "Hours",
     "contact_location_label": "Location",
-    "contact_copy_email": "Copy email"
+    "contact_copy_email": "Copy email",
+    "email_copied": "Email copied"
   },
   "contact": {
     "whatsapp_tooltip": "Contact us on WhatsApp",
     "whatsapp_aria": "Chat on WhatsApp",
     "dismiss_tooltip": "Dismiss notice"
+  },
+  "closing": {
+    "line_in": "What do you have in mind?",
+    "line_out": "Tell us.",
+    "cta": "Message us on WhatsApp",
+    "email": "Or by email:"
+  },
+  "a11y": {
+    "skip": "Skip to content"
   }
 }

@@ -25,3 +25,6 @@ dist-ssr
 .env
 .env.*
 .vercel
+
+__pycache__/
+*.blend1
